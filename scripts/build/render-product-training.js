@@ -1,3 +1,4 @@
+const academySources = require('../../content/academy-sources.js');
 const training = require('../../content/product-training.js');
 const baseCopy = require('../../content/product-education.js');
 const structure = require('../../site/assets/js/site-structure.js');
@@ -43,9 +44,11 @@ module.exports = function renderTraining(product, lang, catalog, academyUrl) {
     return `<a href="${url(id)}">${escape(item.name[lang])} ↗</a>`;
   }).join('');
   const sources = copy.sources.map(id => {
-    const source = training.sources[id];
+    // Verified Academy references first; the old map keeps only entries that were checked.
+    const ref = academySources[id];
+    const source = ref ? {url: ref.url, label: `${ref.org}${ref.year ? ' ' + ref.year : ''}: ${ref.title}`} : training.sources[id] && {url: training.sources[id].url, label: training.sources[id].label[lang]};
     if (!source) throw Error('Unknown training source: ' + id);
-    return `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label[lang])} ↗</a></li>`;
+    return `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer" dir="auto">${escape(source.label)} ↗</a></li>`;
   }).join('');
   return `<section class="wathba-product-education" aria-labelledby="equipment-guide-title"><div class="wathba-product-wrap">
     <span class="wathba-product-eyebrow">WATHBA / ${text('دليل المعدّة والاستخدام', 'Equipment and use guide')}</span>
