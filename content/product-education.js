@@ -6,14 +6,14 @@ module.exports = {
       intent: "عقلة حائط للكاليستنكس في الأردن: السحب والتعلّق وتدريب الجذع في المنزل.",
       use: "بار الحائط يعطيك نقطة تدريب للعقلة والتعلّق ورفع الركبتين. تستطيع البدء بالتعلّق المدعوم والسحب بمساعدة قبل أداء أول عقلة كاملة. افحص تثبيت البار ونوع الجدار والمسافة أمامه قبل تحميل وزن جسمك.",
       levels: ["مبتدئ: تعلّق مدعوم والقدمان على الأرض أو منصة ثابتة.", "متوسط: عقلة بتحكم وسحب مساعد لإكمال التمرين.", "متقدم: تدرّجات قوة وتعلّق أكثر صعوبة مع مساحة حركة مناسبة."],
-      choose: "يوجد خيارا بروز 60 و90 سم عن الحائط. هذا القياس يصف بعد البار عن الجدار، ولا يحدد مستوى اللاعب أو يضمن مساحة كافية لأي مهارة. قِس الارتفاع والمسافة الحرة واسأل عن التثبيت المناسب لجدارك.",
+      choose: "يوجد خياران: Home 60 بذراع 60 سم وبروز 63 سم من وجه الحائط، وSkill 90 بذراع 90 سم وبروز 93 سم. هذا القياس يصف بعد البار عن الجدار، ولا يحدد مستوى اللاعب أو يضمن مساحة كافية لأي مهارة. قِس الارتفاع والمسافة الحرة واسأل عن التثبيت المناسب لجدارك.",
       question: "هل أحتاج لعقلة كاملة قبل شراء البار؟", answer: "لا. يمكن استخدام بار ثابت ومثبت جيدًا للتعلّق المدعوم والتدرّج نحو أول عقلة."
     },
     en: {
       intent: "Wall-mounted calisthenics pull-up bar for hanging, pulling and core work in Jordan.",
       use: "A wall bar creates a station for pull-ups, hangs and knee raises. Supported hangs and assisted pulls can precede a full pull-up. Check the mounting surface, attachment and forward clearance before loading your weight.",
       levels: ["Beginner: supported hang with feet on the floor or a stable step.", "Intermediate: controlled pull-ups with assistance for extra work.", "Advanced: harder strength and hanging variations with suitable clearance."],
-      choose: "WATHBA lists 60 and 90 cm wall projections. Projection measures distance from the wall; it does not define an athlete's level or guarantee clearance for a skill. Measure available space and ask about mounting for your wall.",
+      choose: "There are two options: Home 60 with a 60 cm arm and 63 cm projection from the wall face, and Skill 90 with a 90 cm arm and 93 cm projection. Projection measures distance from the wall; it does not define an athlete's level or guarantee clearance for a skill. Measure available space and ask about mounting for your wall.",
       question: "Do I need a full pull-up before buying a bar?", answer: "No. A properly installed bar can support assisted hanging and progressions toward a first pull-up."
     }
   },
