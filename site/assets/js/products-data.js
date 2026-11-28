@@ -16,18 +16,18 @@ const products = [
         },
         "image": "assets/images/products/wall-pull-up-bar/1.webp?v=146bdefe36f3",
         "description": {
-            "ar": "عقلة حائط قوية لتدريب السحب، التعلق، الكور، والمهارات الأساسية. متوفرة ببروز 60 سم أو 90 سم حسب المساحة والهدف.",
-            "en": "A strong wall-mounted pull-up bar for pulling, hanging, core work, and essential skills. Available in 60cm or 90cm wall projection."
+            "ar": "عقلة حائط قوية لتدريب السحب، التعلق، الكور، والمهارات الأساسية. متوفرة بنسختين: Home 60 ببروز 63 سم وSkill 90 ببروز 93 سم من وجه الحائط، حسب المساحة والهدف.",
+            "en": "A strong wall-mounted pull-up bar for pulling, hanging, core work, and essential skills. Available as Home 60 with a 63 cm projection or Skill 90 with a 93 cm projection from the wall face."
         },
         "variants": [
             {
-                "ar": "بروز 60 سم من الحائط",
-                "en": "60cm wall projection",
+                "ar": "Home 60: بروز 63 سم من الحائط",
+                "en": "Home 60: 63 cm wall projection",
                 "price": null
             },
             {
-                "ar": "بروز 90 سم من الحائط",
-                "en": "90cm wall projection",
+                "ar": "Skill 90: بروز 93 سم من الحائط",
+                "en": "Skill 90: 93 cm wall projection",
                 "price": null
             }
         ]

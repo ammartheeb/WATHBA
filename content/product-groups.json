@@ -3,8 +3,8 @@
     "wall-pull-up-bar": {
       "variesBy": ["size"],
       "variants": [
-        {"index": 0, "sku": "wall-pull-up-bar-home-60", "size": {"ar": "بروز 60 سم من الحائط", "en": "60cm wall projection"}},
-        {"index": 1, "sku": "wall-pull-up-bar-skill-90", "size": {"ar": "بروز 90 سم من الحائط", "en": "90cm wall projection"}}
+        {"index": 0, "sku": "wall-pull-up-bar-home-60", "size": {"ar": "Home 60: بروز 63 سم من الحائط", "en": "Home 60: 63 cm wall projection"}},
+        {"index": 1, "sku": "wall-pull-up-bar-skill-90", "size": {"ar": "Skill 90: بروز 93 سم من الحائط", "en": "Skill 90: 93 cm wall projection"}}
       ]
     },
     "steel-wood-parallettes": {

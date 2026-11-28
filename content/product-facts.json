@@ -1,5 +1,5 @@
 {
-  "reviewDate": "2026-10-21",
+  "reviewDate": "2026-11-28",
   "products": {
     "wall-pull-up-bar": {
       "rows": [
@@ -9,8 +9,8 @@
             "en": "Options"
           },
           "value": {
-            "ar": "Home 60: بروز 60 سم؛ Skill 90: بروز 90 سم. البروز مسافة عن الحائط.",
-            "en": "Home 60: 60 cm projection; Skill 90: 90 cm projection. Projection is distance from the wall."
+            "ar": "Home 60: ذراع 60 سم وبروز 63 سم من وجه الحائط. Skill 90: ذراع 90 سم وبروز 93 سم. البروز مسافة المسكة عن الحائط.",
+            "en": "Home 60: 60 cm arm and 63 cm projection from the wall face. Skill 90: 90 cm arm and 93 cm projection. Projection is the grip's distance from the wall."
           }
         },
         {
@@ -264,6 +264,16 @@
         },
         {
           "label": {
+            "ar": "الفك للنقل",
+            "en": "Takes apart for transport"
+          },
+          "value": {
+            "ar": "كل رجل ملحومة على صفيحة مثبتة ببرغيين M10 في القاعدة، فتنفك الماسورة عن القاعدة للنقل والشحن.",
+            "en": "Each leg is welded to a plate held by two M10 bolts in the base, so the frame comes off the base for transport and shipping."
+          }
+        },
+        {
+          "label": {
             "ar": "التشطيب المرجعي",
             "en": "Reference finish"
           },
@@ -339,6 +349,16 @@
         },
         {
           "label": {
+            "ar": "الفك للنقل",
+            "en": "Takes apart for transport"
+          },
+          "value": {
+            "ar": "كل رجل ملحومة على صفيحة مثبتة ببرغيين M10 في القاعدة، فتنفك الماسورة عن القاعدة للنقل والشحن.",
+            "en": "Each leg is welded to a plate held by two M10 bolts in the base, so the frame comes off the base for transport and shipping."
+          }
+        },
+        {
+          "label": {
             "ar": "التشطيب المرجعي",
             "en": "Reference finish"
           },
@@ -388,8 +408,8 @@
             "en": "Reference dimensions per unit"
           },
           "value": {
-            "ar": "ارتفاع نحو 50 سم؛ طول ماسورة المسكة 70 سم؛ فراغ أمامي لليد 30 سم.",
-            "en": "Approximately 50 cm high; grip tube length 70 cm, with 30 cm of front hand clearance."
+            "ar": "ارتفاع نحو 50 سم؛ طول ماسورة المسكة 70 سم وبروزها 73 سم من وجه الحائط؛ فراغ أمامي لليد نحو 33 سم.",
+            "en": "Approximately 50 cm high; 70 cm grip tube projecting 73 cm from the wall face, with about 33 cm of front hand clearance."
           }
         },
         {
@@ -602,6 +622,7 @@
   "manufacturingReference": {
     "excludeArchivedDirectory": "دليل قديم غير منقح",
     "steelWallThicknessMm": 2,
-    "confirmedBy": "User confirmation 2026-10-21"
+    "confirmedBy": "User confirmation 2026-10-21",
+    "operatorManual": "دليل المشغل النهائي 2026.11.25 (V2.1)"
   }
 }
