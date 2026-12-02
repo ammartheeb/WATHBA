@@ -51,6 +51,7 @@ This file is read automatically at the start of every Claude Code session in thi
 - "WATHBA SCROLL REVEAL" at the end of `site/assets/js/shared-ui.js` and `site/assets/css/shared-ui.css`, classes `wathba-sr-*`. An older reveal was disabled because it left content hidden on some devices; this one must never hide content that is on screen, without JavaScript or with reduced motion. Test phone and desktop after any change.
 
 ## Current status (2026-11-27)
+- 2026-12-02: trial homepage in the Reactive Resume scroll-story style, saved in `docs/experiments/scroll-lab/` (outside `site/`, not deployed) and as a private artifact. The owner liked it; nothing changed on the live site. Reminder set for 2026-12-05 to ask whether to adapt the real homepage.
 - 2026-11-28 (owner approved): product facts matched to operator manual V2.1: pull-up bar Home 60/Skill 90 = 60/90 cm arm, 63/93 cm projection; wall dips 73 cm projection, ~33 cm hand clearance; floor bars come apart from the base for transport. Wall-type, bolt count and curing details stay on WhatsApp (owner's choice).
 - 2026-11-28 (owner approved): the broken `fitbit` icon in THE WATHBA STANDARD is now `fitness_center` and sits first in its row like the others; English `index-033`/`index-037` now translate the Arabic.
 - 2026-11-27: academy phase B: 14 evidence-led guides (5 new, 9 rewritten), 32 verified sources, 56 named image slots with visible placeholders, hub grouped into start/pull/push/rings/grip, editorial note no longer says «no named reviewer».
@@ -63,6 +64,7 @@ This file is read automatically at the start of every Claude Code session in thi
 - A first trial YouTube Short was rendered outside the repo to show the video workflow.
 
 ## Next steps
+3. Scroll-lab trial (`docs/experiments/scroll-lab/README.md`): ask the owner whether to bring it into the real homepage on a branch with a Vercel preview, and how many factory drawings to show publicly.
 4. YouTube channel (@WATHBA-Calisthenics): the owner records the voice; new poses follow reference 2.1 without glow; build a repeatable video pipeline once the trial style is approved.
 5a. SEO/GEO phase B is done (14 guides). Next: remind the owner to make the 56 character images (docs/ACADEMY-IMAGES.md); recommended free tools: the Gemini app (Nano Banana) first, Leonardo AI free tier second. Phase D at domain launch: publish-seo.js, sitemap, Search Console, Bing Webmaster, IndexNow workflow like HIJAZI.
 5. Domain launch (the owner plans to buy it around 2026-11-28/29; recommended wathbacalisthenics.com, matching the social handles): follow `docs/SEO-LAUNCH.md` (publish the sitemap with the final domain, Search Console). Real product photos, confirmed specifications and prices are still pending (`docs/PRODUCT-DATA.md`).
