@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;800;900&family=Noto+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
 /* Layout: one scroll story. A blueprint sheet assembles in the hero, the sizes switch while the page is pinned,
-   the factory drawings peel off one by one, then the characters, the academy, questions and the closing call.
+   the product drawings peel off one by one, then the characters, the academy, questions and the closing call.
    Brand stays: dark ground, white ink, Anton. Drawings stay on white paper. */
 :root{
   --bg:#131313; --surface:#1c1b1b; --raised:#2a2a2a; --line:#2c2b2a; --line-2:#3e3d3c;
@@ -102,7 +102,7 @@ a{color:inherit}
 .k-mono{font:500 12px/1 var(--f-label);letter-spacing:.06em;color:var(--ink-3)}
 @media (max-width:899px){.frag.wide-only{display:none}}
 
-.hero-page{position:absolute;top:var(--pt);left:50%;width:var(--pw);aspect-ratio:1600/1665;max-width:100%;border-radius:2px;background:var(--paper);box-shadow:var(--shadow-paper);overflow:hidden;
+.hero-page{position:absolute;top:var(--pt);left:50%;width:var(--pw);aspect-ratio:1;max-width:100%;border-radius:2px;background:var(--paper);box-shadow:var(--shadow-paper);overflow:hidden;
   transform:translate(-50%,-50%) scale(calc(.62 + var(--e)*.38)) rotate(calc((1 - var(--e))*-5deg));transition:transform .45s var(--ease)}
 .hero-page img{width:100%;height:100%;object-fit:cover}
 .hero-page::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:calc(.55 - var(--e)*.55)}
@@ -151,7 +151,7 @@ a{color:inherit}
 .rows .meta{font-size:14px;text-align:left}
 .choose[data-step="0"] .rows li:nth-child(1),.choose[data-step="1"] .rows li:nth-child(2){color:var(--ink)}
 .choose[data-step="0"] .rows li:nth-child(1) .dot,.choose[data-step="1"] .rows li:nth-child(2) .dot{background:var(--ink);transform:scale(1.25)}
-.sheet-pair{position:relative;justify-self:center;width:min(78vw,40svh);aspect-ratio:1600/1640;max-width:100%}
+.sheet-pair{position:relative;justify-self:center;width:min(78vw,40svh);aspect-ratio:1;max-width:100%}
 @media (min-width:900px){.sheet-pair{width:min(38vw,70svh)}}
 .sheet-pair figure{position:absolute;inset:0;margin:0;background:var(--paper);border-radius:2px;box-shadow:var(--shadow-paper);overflow:hidden;transition:transform .6s var(--ease),opacity .45s var(--ease);cursor:zoom-in}
 .sheet-pair img{width:100%;height:100%;object-fit:contain}
@@ -163,7 +163,7 @@ a{color:inherit}
 .meter span{display:block;height:100%;background:var(--ink);transform-origin:right;transform:scaleX(var(--p,0))}
 @media (max-width:899px){.choose .scene-lede{display:none}.numeral b{font-size:min(24vw,15svh)}}
 
-/* ============ 02 BUILD (deck of factory drawings) ============ */
+/* ============ 02 BUILD (deck of product drawings) ============ */
 #build{padding-top:96px}
 .build-head{padding-bottom:28px}
 .deck-wrap{position:relative}
@@ -171,7 +171,7 @@ a{color:inherit}
 .deck::-webkit-scrollbar{display:none}
 .deck li{flex:0 0 82%;scroll-snap-align:center;min-width:0}
 .deck figure{margin:0}
-.deck .paper{background:var(--paper);border-radius:2px;box-shadow:var(--shadow-paper);aspect-ratio:4/3.3;overflow:hidden;cursor:zoom-in}
+.deck .paper{background:var(--paper);border-radius:2px;box-shadow:var(--shadow-paper);aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
 .deck .paper img{width:100%;height:100%;object-fit:contain}
 .deck figcaption{margin-top:14px;display:flex;gap:10px;align-items:baseline}
 .deck figcaption b{font:400 15px/1 var(--f-display);color:var(--ink-3);direction:ltr}
@@ -317,7 +317,7 @@ dialog.lb .bar span{font-weight:600}
 
     <div class="fragments" aria-hidden="true" id="fragments"></div>
 
-    <div class="hero-page"><img src="img/home60.webp" alt="مخطط تصنيع عقلة الحائط Home 60" width="1057" height="1100" fetchpriority="high"></div>
+    <div class="hero-page"><img src="img/home60.webp" alt="مخطط توضيحي لعقلة الحائط Home 60" width="1200" height="1200" fetchpriority="high"></div>
 
     <h1 id="hero-title" class="sr-only">ENGINEERED FOR POWER، معدات كاليسثنكس احترافية</h1>
     <div class="headline l" aria-hidden="true">ENGINEERED<small>معدات كاليسثنكس احترافية</small></div>
@@ -351,8 +351,8 @@ dialog.lb .bar span{font-weight:600}
       <div class="meter" aria-hidden="true"><span></span></div>
     </div>
     <div class="sheet-pair">
-      <figure data-full="img/home60.webp" data-cap="عقلة الحائط، Home 60"><img src="img/home60.webp" alt="مخطط عقلة الحائط Home 60" loading="lazy" width="1057" height="1100"></figure>
-      <figure data-full="img/skill90.webp" data-cap="عقلة الحائط، Skill 90"><img src="img/skill90.webp" alt="مخطط عقلة الحائط Skill 90" loading="lazy" width="1081" height="1100"></figure>
+      <figure data-full="img/home60.webp" data-cap="عقلة الحائط، Home 60"><img src="img/home60.webp" alt="مخطط عقلة الحائط Home 60" loading="lazy" width="1200" height="1200"></figure>
+      <figure data-full="img/skill90.webp" data-cap="عقلة الحائط، Skill 90"><img src="img/skill90.webp" alt="مخطط عقلة الحائط Skill 90" loading="lazy" width="1200" height="1200"></figure>
     </div>
   </div>
 </section>
@@ -362,11 +362,11 @@ dialog.lb .bar span{font-weight:600}
   <div class="stage">
     <div class="build-head wrap">
       <div class="scene-head"><span class="scene-num en">02</span><h2 class="scene-title" id="build-title">من المخطط للحديد</h2></div>
-      <p class="scene-lede">كل قطعة عندها مخطط تصنيع قبل ما تنقصّ أو تنلحم. هاي نفس الأوراق اللي بنشتغل منها.</p>
+      <p class="scene-lede">كل منتج إله مخطط بالمقاسات اللي بتهمك قبل ما تطلب: الارتفاع والبروز والطول والقطر. تفاصيل التصنيع بتضل عنّا بالورشة.</p>
       <ol class="index-list" id="indexList"></ol>
     </div>
     <div class="deck-wrap wrap">
-      <ul class="deck" id="deck" tabindex="0" aria-label="مخططات التصنيع"></ul>
+      <ul class="deck" id="deck" tabindex="0" aria-label="مخططات المنتجات"></ul>
       <div class="deck-ctrl">
         <button class="icon-btn" id="prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
         <button class="icon-btn" id="next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -488,7 +488,7 @@ dialog.lb .bar span{font-weight:600}
     ['DIPS','k-outline','39vw','3vh','5vw','1vh','-6deg',1,.8,'2.4vw'],
     ['حلقات جمباز','k-ar','-27vw','23vh','-5vw','8vh','3deg',1,.7,'1.8vw'],
     ['L-sit','k-pill solid','6vw','42vh','0vw','16vh','-5deg',1.1,1.1],
-    ['PL-12060-6','k-mono','25vw','29vh','4vw','9vh','2deg',1,.4],
+    ['ARM 60 · 90 CM','k-mono','25vw','29vh','4vw','9vh','2deg',1,.4],
     ['مونكي بار','k-ar','-44vw','38vh','-6vw','15vh','-7deg',1,.8,'2vw',1],
     ['93 CM','k-display','44vw','38vh','6vw','13vh','-4deg',1,1,'2.4vw'],
     ['متوازي 100 سم','k-ar','-38vw','-38vh','-5vw','-13vh','4deg',1,.5,'1.7vw'],
@@ -507,12 +507,11 @@ dialog.lb .bar span{font-weight:600}
 
   /* Drawings for the deck */
   const D = [
-    ['plate','المبسّطة الموحدة PL-12060-6'],
-    ['handle','وصلة مسكة العقلة بالذراع: سندويشة'],
-    ['floorbase','المتوازي الأرضي: وصلة الرجل بالقاعدة'],
-    ['parallettes','الباراليتس الأرضية: اتجاه الوصلة ومكان اللحام'],
-    ['wood_assembly','الباراليتس الخشبية: التجميع وضبط 30 سم'],
-    ['ring_dims','حلقات الجمباز: المقاسات المرجعية']
+    ['parallettes','باراليتس حديد بمقبض خشب: ثلاثة مقاسات'],
+    ['wood_parallettes','باراليتس خشب زان: 30 × 16 × 12 سم'],
+    ['floor_bars','المتوازي الأرضي: الكبير والصغير'],
+    ['wall_dips','متوازي الحائط: بروز 73 سم'],
+    ['rings_sheet','حلقات الجمباز: قطر داخلي 18 سم'],
   ];
   const deck = document.getElementById('deck'), idx = document.getElementById('indexList');
   const tilts = ['-1.5deg','1.2deg','-.6deg','2deg','-2.2deg','.8deg'];
