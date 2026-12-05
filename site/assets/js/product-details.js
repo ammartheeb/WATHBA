@@ -323,6 +323,7 @@ function renderProductDetails() {
     const requested = new URLSearchParams(window.location.search).get('variant');
     if (requested !== null && /^(0|[1-9]\d*)$/.test(requested)) {
       selectedVariant = product.variants[Number(requested)] || null;
+      if (Number.isInteger(selectedVariant?.imageIndex)) activeImageIndex = selectedVariant.imageIndex;
     }
     initialVariantApplied = true;
   }
@@ -461,6 +462,8 @@ function bindProductDetailsEvents() {
     button.addEventListener("click", () => {
       const index = Number(button.dataset.variantIndex);
       selectedVariant = product.variants[index];
+      // A variant with its own drawing (e.g. Home 60 / Skill 90) shows it in the gallery.
+      if (Number.isInteger(selectedVariant?.imageIndex)) activeImageIndex = selectedVariant.imageIndex;
       const location = new URL(window.location.href);
       location.searchParams.set('variant', String(index));
       window.history.replaceState(null, '', location.href);

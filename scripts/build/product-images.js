@@ -2,6 +2,7 @@
 // Check numbered WebP images; --write refreshes catalog URLs and gallery lists.
 // Optional drawing-card.webp: a square, product-only drawing shown on product cards and menus instead of 1.webp.
 // Images byte-identical to a file in assets/images/drawings/ are marked as drawings (shown whole on paper).
+// Optional English twins (N-en.webp, drawing-card-en.webp) replace their image on English pages (lang="en"); same size required.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -52,11 +53,20 @@ function scanImages(options = {}) {
       const foldedName = item.name.toLowerCase();
       if (folded.has(foldedName)) result.errors.push(relative + ': duplicate name on Windows: ' + item.name);
       folded.add(foldedName);
-      if (!item.isFile() || !/^([1-9]\d*|drawing-card)\.webp$/.test(item.name)) result.errors.push(relative + ': invalid filename: ' + item.name + ' (use 1.webp, 2.webp, ... and optionally drawing-card.webp)');
+      if (!item.isFile() || !/^([1-9]\d*|drawing-card)(-en)?\.webp$/.test(item.name)) result.errors.push(relative + ': invalid filename: ' + item.name + ' (use 1.webp, 2.webp, ... and optionally drawing-card.webp; add -en for an English twin)');
     }
     if (!names.includes('1.webp')) result.errors.push(relative + ': missing main image 1.webp');
     if (valid.some((name,index) => parseInt(name) !== index + 1)) result.errors.push(relative + ': numbering must be consecutive from 1 (no gaps)');
     result.images[product.id] = [];
+    const englishTwin = (name, size) => {
+      const twinName = name.replace(/\.webp$/, '-en.webp');
+      if (!names.includes(twinName)) return null;
+      const data = fs.readFileSync(path.join(folder, twinName));
+      const twinSize = dimensions(data);
+      if (!twinSize || twinSize[0] !== size[0] || twinSize[1] !== size[1]) {result.errors.push(relative + '/' + twinName + ': English twin must be a valid WebP the same size as ' + name); return null;}
+      return relative + '/' + twinName + '?v=' + crypto.createHash('sha256').update(data).digest('hex').slice(0,12);
+    };
+    for (const name of names.filter(n => n.endsWith('-en.webp'))) if (!names.includes(name.replace(/-en\.webp$/, '.webp'))) result.errors.push(relative + '/' + name + ': English twin without its main file');
     for (const name of valid) {
       const data = fs.readFileSync(path.join(folder, name));
       const size = dimensions(data);
@@ -65,15 +75,21 @@ function scanImages(options = {}) {
       if (data.length > 800 * 1024) result.warnings.push(relative + '/' + name + ': over 800 KB; compress if possible');
       const image = {src: relative + '/' + name + '?v=' + hash.slice(0,12), temporary: temporaryHashes.has(hash), width: size[0], height: size[1]};
       if (drawingHashes.has(hash)) image.drawing = true;
+      const twin = englishTwin(name, size);
+      if (twin) image.srcEn = twin;
       result.images[product.id].push(image);
     }
     if (names.includes('drawing-card.webp')) {
       const data = fs.readFileSync(path.join(folder, 'drawing-card.webp'));
       const size = dimensions(data);
       if (!size) result.errors.push(relative + '/drawing-card.webp: invalid/truncated WebP');
-      else result.cards[product.id] = {src: relative + '/drawing-card.webp?v=' + crypto.createHash('sha256').update(data).digest('hex').slice(0,12), temporary: false, drawing: true, width: size[0], height: size[1]};
+      else {
+        result.cards[product.id] = {src: relative + '/drawing-card.webp?v=' + crypto.createHash('sha256').update(data).digest('hex').slice(0,12), temporary: false, drawing: true, width: size[0], height: size[1]};
+        const twin = englishTwin('drawing-card.webp', size);
+        if (twin) result.cards[product.id].srcEn = twin;
+      }
     }
-    result.rows.push({Product: product.id, Name: product.name.ar, Photos: valid.length, Main: names.includes('1.webp') ? '1.webp' : 'MISSING', Temporary: result.images[product.id].filter(i => i.temporary).length, Drawings: result.images[product.id].filter(i => i.drawing).length, Card: result.cards[product.id] ? 'yes' : '-'});
+    result.rows.push({Product: product.id, Name: product.name.ar, Photos: valid.length, Main: names.includes('1.webp') ? '1.webp' : 'MISSING', Temporary: result.images[product.id].filter(i => i.temporary).length, Drawings: result.images[product.id].filter(i => i.drawing).length, Card: result.cards[product.id] ? 'yes' : '-', English: result.images[product.id].filter(i => i.srcEn).length + (result.cards[product.id]?.srcEn ? 1 : 0)});
   }
   return result;
 }
@@ -84,11 +100,17 @@ function updateImageCatalog(options = {}) {
   const before = fs.readFileSync(catalogPath, 'utf8');
   const responsivePath = path.join(__dirname,'../data/responsive-images.json');
   const responsive = fs.existsSync(responsivePath) ? JSON.parse(fs.readFileSync(responsivePath,'utf8')) : {};
+  const srcsetFor = src => {
+    const entry = responsive[src.split('?')[0]];
+    return entry && entry.sha256 === crypto.createHash('sha256').update(fs.readFileSync(path.join(root,src.split('?')[0]))).digest('hex') ? entry.srcset : undefined;
+  };
   for (const images of Object.values(result.images)) for (const image of images) {
-    const entry = responsive[image.src.split('?')[0]];
-    if (entry && entry.sha256 === crypto.createHash('sha256').update(fs.readFileSync(path.join(root,image.src.split('?')[0]))).digest('hex')) image.srcset = entry.srcset;
+    const srcset = srcsetFor(image.src);
+    if (srcset) image.srcset = srcset;
+    const srcsetEn = image.srcEn && srcsetFor(image.srcEn);
+    if (srcsetEn) image.srcsetEn = srcsetEn;
   }
-  const block = `${start}\n// Generated by node scripts/build/product-images.js --write. Edit image files, not this block.\nconst WATHBA_NUMBERED_IMAGES = ${JSON.stringify(result.images, null, 2)};\nconst WATHBA_CARD_IMAGES = ${JSON.stringify(result.cards, null, 2)};\nfor (const product of products) {\n    product.imageFolder = 'assets/images/products/' + product.id + '/';\n    product.images = WATHBA_NUMBERED_IMAGES[product.id] || [];\n    product.image = product.images[0]?.src || product.imageFolder + '1.webp';\n    product.gallery = product.images.slice(1).map(image => image.src);\n    product.cardImage = WATHBA_CARD_IMAGES[product.id] || null;\n}\n${end}`;
+  const block = `${start}\n// Generated by node scripts/build/product-images.js --write. Edit image files, not this block.\nconst WATHBA_NUMBERED_IMAGES = ${JSON.stringify(result.images, null, 2)};\nconst WATHBA_CARD_IMAGES = ${JSON.stringify(result.cards, null, 2)};\n// English pages (lang="en") use the English twin of an image when there is one.\nconst WATHBA_IMAGES_EN = /^en/i.test(globalThis.document?.documentElement?.lang || '');\nconst wathbaLocalImage = image => WATHBA_IMAGES_EN && image?.srcEn ? {...image, src: image.srcEn, srcset: image.srcsetEn} : image;\nfor (const product of products) {\n    product.imageFolder = 'assets/images/products/' + product.id + '/';\n    product.images = (WATHBA_NUMBERED_IMAGES[product.id] || []).map(wathbaLocalImage);\n    product.image = product.images[0]?.src || product.imageFolder + '1.webp';\n    product.gallery = product.images.slice(1).map(image => image.src);\n    product.cardImage = wathbaLocalImage(WATHBA_CARD_IMAGES[product.id]) || null;\n}\n${end}`;
   let after;
   if (before.includes(start)) {
     const from = before.indexOf(start), to = before.indexOf(end, from);

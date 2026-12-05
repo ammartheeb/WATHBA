@@ -23,12 +23,14 @@ const products = [
             {
                 "ar": "Home 60: بروز 63 سم من الحائط",
                 "en": "Home 60: 63 cm wall projection",
-                "price": null
+                "price": null,
+                "imageIndex": 2
             },
             {
                 "ar": "Skill 90: بروز 93 سم من الحائط",
                 "en": "Skill 90: 93 cm wall projection",
-                "price": null
+                "price": null,
+                "imageIndex": 1
             }
         ]
     },
@@ -438,7 +440,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1600,
       "height": 1200,
       "drawing": true,
-      "srcset": "assets/images/drawings/pullup-800-v6.webp 800w, assets/images/products/wall-pull-up-bar/1.webp 1600w"
+      "srcEn": "assets/images/products/wall-pull-up-bar/1-en.webp?v=8cb001cef247",
+      "srcset": "assets/images/drawings/pullup-800-v6.webp 800w, assets/images/products/wall-pull-up-bar/1.webp 1600w",
+      "srcsetEn": "assets/images/drawings/pullup-en-800-v6.webp 800w, assets/images/products/wall-pull-up-bar/1-en.webp 1600w"
     },
     {
       "src": "assets/images/products/wall-pull-up-bar/2.webp?v=3dc38e3667a2",
@@ -446,7 +450,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1400,
       "height": 1400,
       "drawing": true,
-      "srcset": "assets/images/drawings/skill90-720-v6.webp 720w, assets/images/products/wall-pull-up-bar/2.webp 1400w"
+      "srcEn": "assets/images/products/wall-pull-up-bar/2-en.webp?v=5a1c4265c23d",
+      "srcset": "assets/images/drawings/skill90-720-v6.webp 720w, assets/images/products/wall-pull-up-bar/2.webp 1400w",
+      "srcsetEn": "assets/images/drawings/skill90-en-720-v6.webp 720w, assets/images/products/wall-pull-up-bar/2-en.webp 1400w"
     },
     {
       "src": "assets/images/products/wall-pull-up-bar/3.webp?v=93e11faedbd7",
@@ -454,7 +460,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1400,
       "height": 1400,
       "drawing": true,
-      "srcset": "assets/images/drawings/home60-720-v6.webp 720w, assets/images/products/wall-pull-up-bar/3.webp 1400w"
+      "srcEn": "assets/images/products/wall-pull-up-bar/3-en.webp?v=ccc0c0121e95",
+      "srcset": "assets/images/drawings/home60-720-v6.webp 720w, assets/images/products/wall-pull-up-bar/3.webp 1400w",
+      "srcsetEn": "assets/images/drawings/home60-en-720-v6.webp 720w, assets/images/products/wall-pull-up-bar/3-en.webp 1400w"
     }
   ],
   "monkey-bars": [
@@ -480,7 +488,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1600,
       "height": 1200,
       "drawing": true,
-      "srcset": "assets/images/drawings/parallettes-800-v6.webp 800w, assets/images/products/steel-wood-parallettes/1.webp 1600w"
+      "srcEn": "assets/images/products/steel-wood-parallettes/1-en.webp?v=8bab10ade814",
+      "srcset": "assets/images/drawings/parallettes-800-v6.webp 800w, assets/images/products/steel-wood-parallettes/1.webp 1600w",
+      "srcsetEn": "assets/images/drawings/parallettes-en-800-v6.webp 800w, assets/images/products/steel-wood-parallettes/1-en.webp 1600w"
     }
   ],
   "full-wooden-parallettes": [
@@ -490,7 +500,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1600,
       "height": 1200,
       "drawing": true,
-      "srcset": "assets/images/drawings/wood-parallettes-800-v6.webp 800w, assets/images/products/full-wooden-parallettes/1.webp 1600w"
+      "srcEn": "assets/images/products/full-wooden-parallettes/1-en.webp?v=97b57c07fa19",
+      "srcset": "assets/images/drawings/wood-parallettes-800-v6.webp 800w, assets/images/products/full-wooden-parallettes/1.webp 1600w",
+      "srcsetEn": "assets/images/drawings/wood-parallettes-en-800-v6.webp 800w, assets/images/products/full-wooden-parallettes/1-en.webp 1600w"
     }
   ],
   "freestanding-parallel-bars-small": [
@@ -500,7 +512,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1600,
       "height": 1200,
       "drawing": true,
-      "srcset": "assets/images/drawings/floor-bars-800-v6.webp 800w, assets/images/products/freestanding-parallel-bars-small/1.webp 1600w"
+      "srcEn": "assets/images/products/freestanding-parallel-bars-small/1-en.webp?v=0821fe397c17",
+      "srcset": "assets/images/drawings/floor-bars-800-v6.webp 800w, assets/images/products/freestanding-parallel-bars-small/1.webp 1600w",
+      "srcsetEn": "assets/images/drawings/floor-bars-en-800-v6.webp 800w, assets/images/products/freestanding-parallel-bars-small/1-en.webp 1600w"
     }
   ],
   "freestanding-parallel-bars-large": [
@@ -510,7 +524,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1600,
       "height": 1200,
       "drawing": true,
-      "srcset": "assets/images/drawings/floor-bars-800-v6.webp 800w, assets/images/products/freestanding-parallel-bars-large/1.webp 1600w"
+      "srcEn": "assets/images/products/freestanding-parallel-bars-large/1-en.webp?v=0821fe397c17",
+      "srcset": "assets/images/drawings/floor-bars-800-v6.webp 800w, assets/images/products/freestanding-parallel-bars-large/1.webp 1600w",
+      "srcsetEn": "assets/images/drawings/floor-bars-en-800-v6.webp 800w, assets/images/products/freestanding-parallel-bars-large/1-en.webp 1600w"
     }
   ],
   "wall-mounted-dip-bars": [
@@ -520,7 +536,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1600,
       "height": 1200,
       "drawing": true,
-      "srcset": "assets/images/drawings/wall-dips-800-v6.webp 800w, assets/images/products/wall-mounted-dip-bars/1.webp 1600w"
+      "srcEn": "assets/images/products/wall-mounted-dip-bars/1-en.webp?v=b8e7b3c9ed44",
+      "srcset": "assets/images/drawings/wall-dips-800-v6.webp 800w, assets/images/products/wall-mounted-dip-bars/1.webp 1600w",
+      "srcsetEn": "assets/images/drawings/wall-dips-en-800-v6.webp 800w, assets/images/products/wall-mounted-dip-bars/1-en.webp 1600w"
     }
   ],
   "gymnastic-rings": [
@@ -530,7 +548,9 @@ const WATHBA_NUMBERED_IMAGES = {
       "width": 1600,
       "height": 1200,
       "drawing": true,
-      "srcset": "assets/images/drawings/rings-800-v6.webp 800w, assets/images/products/gymnastic-rings/1.webp 1600w"
+      "srcEn": "assets/images/products/gymnastic-rings/1-en.webp?v=247f9c157ffc",
+      "srcset": "assets/images/drawings/rings-800-v6.webp 800w, assets/images/products/gymnastic-rings/1.webp 1600w",
+      "srcsetEn": "assets/images/drawings/rings-en-800-v6.webp 800w, assets/images/products/gymnastic-rings/1-en.webp 1600w"
     }
   ],
   "hand-gripper": [
@@ -636,57 +656,67 @@ const WATHBA_CARD_IMAGES = {
     "temporary": false,
     "drawing": true,
     "width": 800,
-    "height": 800
+    "height": 800,
+    "srcEn": "assets/images/products/wall-pull-up-bar/drawing-card-en.webp?v=8e82107d3aad"
   },
   "steel-wood-parallettes": {
     "src": "assets/images/products/steel-wood-parallettes/drawing-card.webp?v=8df17495410e",
     "temporary": false,
     "drawing": true,
     "width": 800,
-    "height": 800
+    "height": 800,
+    "srcEn": "assets/images/products/steel-wood-parallettes/drawing-card-en.webp?v=c382cd0b090f"
   },
   "full-wooden-parallettes": {
     "src": "assets/images/products/full-wooden-parallettes/drawing-card.webp?v=67d9722ef436",
     "temporary": false,
     "drawing": true,
     "width": 800,
-    "height": 800
+    "height": 800,
+    "srcEn": "assets/images/products/full-wooden-parallettes/drawing-card-en.webp?v=82bf5dac4877"
   },
   "freestanding-parallel-bars-small": {
     "src": "assets/images/products/freestanding-parallel-bars-small/drawing-card.webp?v=4b130841a43e",
     "temporary": false,
     "drawing": true,
     "width": 800,
-    "height": 800
+    "height": 800,
+    "srcEn": "assets/images/products/freestanding-parallel-bars-small/drawing-card-en.webp?v=c0d7e1a66ff3"
   },
   "freestanding-parallel-bars-large": {
     "src": "assets/images/products/freestanding-parallel-bars-large/drawing-card.webp?v=1029706f6c9a",
     "temporary": false,
     "drawing": true,
     "width": 800,
-    "height": 800
+    "height": 800,
+    "srcEn": "assets/images/products/freestanding-parallel-bars-large/drawing-card-en.webp?v=2d85e363fce9"
   },
   "wall-mounted-dip-bars": {
     "src": "assets/images/products/wall-mounted-dip-bars/drawing-card.webp?v=f21b39c1a39a",
     "temporary": false,
     "drawing": true,
     "width": 800,
-    "height": 800
+    "height": 800,
+    "srcEn": "assets/images/products/wall-mounted-dip-bars/drawing-card-en.webp?v=493581f9bc18"
   },
   "gymnastic-rings": {
     "src": "assets/images/products/gymnastic-rings/drawing-card.webp?v=6d5a473f0ad4",
     "temporary": false,
     "drawing": true,
     "width": 800,
-    "height": 800
+    "height": 800,
+    "srcEn": "assets/images/products/gymnastic-rings/drawing-card-en.webp?v=de5fd861b9b5"
   }
 };
+// English pages (lang="en") use the English twin of an image when there is one.
+const WATHBA_IMAGES_EN = /^en/i.test(globalThis.document?.documentElement?.lang || '');
+const wathbaLocalImage = image => WATHBA_IMAGES_EN && image?.srcEn ? {...image, src: image.srcEn, srcset: image.srcsetEn} : image;
 for (const product of products) {
     product.imageFolder = 'assets/images/products/' + product.id + '/';
-    product.images = WATHBA_NUMBERED_IMAGES[product.id] || [];
+    product.images = (WATHBA_NUMBERED_IMAGES[product.id] || []).map(wathbaLocalImage);
     product.image = product.images[0]?.src || product.imageFolder + '1.webp';
     product.gallery = product.images.slice(1).map(image => image.src);
-    product.cardImage = WATHBA_CARD_IMAGES[product.id] || null;
+    product.cardImage = wathbaLocalImage(WATHBA_CARD_IMAGES[product.id]) || null;
 }
 // WATHBA_NUMBERED_IMAGES_END
 

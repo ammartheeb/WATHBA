@@ -4753,3 +4753,40 @@ html.wathba-sr-ready .wathba-sr-anim {
 
 /* Product drawings (assets/images/drawings and drawing-card.webp): show the whole sheet on its paper colour, never cropped. */
 img[data-wathba-drawing] { object-fit: contain !important; background: #f1efea; }
+
+/* ===== WATHBA MENU CATEGORY COLOURS (owner, 2026-12-05) =====
+   Each category in the desktop mega menu and the phone menu has its own muted colour: the category
+   pill is the strong shade, the card and the product thumbnails a darker shade of the same colour,
+   so the groups no longer blend. Colours stay soft on the dark brand background. */
+[data-wathba-cat="bars"]          { --wathba-cat: #8fb3c9; }
+[data-wathba-cat="parallettes"]   { --wathba-cat: #d6ac78; }
+[data-wathba-cat="parallel-bars"] { --wathba-cat: #9fc2a6; }
+[data-wathba-cat="rings"]         { --wathba-cat: #d39a86; }
+[data-wathba-cat="accessories"]   { --wathba-cat: #c3a3cf; }
+[data-wathba-cat="multi-rig"]     { --wathba-cat: #a3addb; }
+[data-wathba-cat="custom"]        { --wathba-cat: #e6dcc6; }
+.wathba-mega-category-card[data-wathba-cat],
+.wathba-mobile-menu .wathba-mobile-category-card[data-wathba-cat] {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--wathba-cat) 16%, #121212), #101010 75%) !important;
+  border-color: color-mix(in srgb, var(--wathba-cat) 38%, transparent) !important;
+}
+.wathba-mega-category-card[data-wathba-cat] .wathba-mega-category-pill,
+.wathba-mobile-menu .wathba-mobile-category-card[data-wathba-cat] .wathba-mobile-category-pill {
+  background: var(--wathba-cat) !important; border-color: var(--wathba-cat) !important; color: #121212 !important; font-weight: 700 !important;
+}
+.wathba-mega-category-card[data-wathba-cat] .wathba-mega-category-pill:hover,
+.wathba-mobile-menu .wathba-mobile-category-card[data-wathba-cat] .wathba-mobile-category-pill:hover {
+  background: color-mix(in srgb, var(--wathba-cat) 78%, #fff) !important;
+}
+.wathba-mega-category-card[data-wathba-cat] .wathba-mega-mini-thumb,
+.wathba-mobile-category-card[data-wathba-cat] .wathba-mobile-mini-thumb {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--wathba-cat) 55%, transparent);
+}
+.wathba-mega-category-card[data-wathba-cat] .wathba-mega-mini-product:hover .wathba-mega-mini-thumb,
+.wathba-mobile-category-card[data-wathba-cat] .wathba-mobile-mini-product:active .wathba-mobile-mini-thumb {
+  box-shadow: 0 0 0 2px var(--wathba-cat);
+}
+.wathba-mega-category-card[data-wathba-cat] .wathba-mega-mini-product > span:last-child,
+.wathba-mobile-category-card[data-wathba-cat] .wathba-mobile-mini-product > span:last-child {
+  color: color-mix(in srgb, var(--wathba-cat) 35%, #fff);
+}

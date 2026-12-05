@@ -3,11 +3,56 @@ Only overall sizes published in content/product-facts.json are labelled. No weld
 holes or brace positions: the brace and joints are drawn as generic shapes without numbers.
 Usage: python3 gen3d.py OUTDIR  -> OUTDIR/<name>.html (rendered by render.js)
        python3 gen3d.py OUTDIR --cards  -> square 1200 x 1200 card versions: the product and its
-       dimension lines only (no title, specs strip, notes or insets), used as product-card images."""
+       dimension lines only (no title, specs strip, notes or insets), used as product-card images.
+       Add --en (with or without --cards) for the English pages: every Arabic text in English, Latin fonts,
+       left-to-right specs strip. Untranslated Arabic stops the script."""
 import math, os, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'svg3'
 CARD = '--cards' in sys.argv[2:]
+EN = '--en' in sys.argv[2:]
+EN_TEXT = {
+    'ارتفاع الصغير': 'Small height', 'ارتفاع الكبير': 'Large height', 'الارتفاع': 'Height',
+    'الارتفاع تقريبًا': 'Height, approx.', 'الارتفاع على الحائط': 'Height on wall', 'البروز': 'Projection',
+    'البروز من الحائط': 'Wall projection', 'الجزء العمودي': 'Wall upright',
+    'الرقم الكبير: Skill 90   ·   الرقم الصغير: Home 60': 'Large number: Skill 90   ·   small number: Home 60',
+    'الصغير': 'Small', 'الوسط': 'Medium', 'المرتفع': 'Tall', 'الطول': 'Length', 'العرض الخارجي': 'Outer width',
+    'العمق السفلي': 'Base depth', 'العمق العلوي': 'Top depth', 'القطر الخارجي': 'Outer diameter',
+    'القطر الداخلي': 'Inner diameter', 'المتوازي الأرضي': 'Floor parallel bars', 'المقاس': 'Size',
+    'المقبض الظاهر': 'Exposed handle', 'باراليتس حديد ومقبض زان': 'Steel parallettes, beech handle',
+    'باراليتس خشب زان': 'Beech wood parallettes', 'بين المسكتين': 'Between grips',
+    'تثبيت المسكة: صفيحتان وبرغيان': 'Grip fixing: two plates, two bolts', 'جهتان منفصلتان': 'Separate sides',
+    'حزام 5 م بعرض 4 سم': '5 m strap, 4 cm wide', 'حلقات الجمباز': 'Gymnastic rings',
+    'حلقات جمباز معلّقة للمقارنة': 'Rings for scale', 'حلقتان': 'Rings', 'زوج': 'Pair',
+    'سماكة الجانب': 'Side thickness', 'طول الحزام': 'Strap length', 'طول الذراع': 'Arm length',
+    'طول القاعدة': 'Base length', 'طول المسكة': 'Grip length', 'عقلة الحائط': 'Wall pull-up bar',
+    'عمق القاعدة': 'Base depth', 'قبضة بقطر 2.8 سم': '2.8 cm grip diameter', 'قطر القبضة': 'Grip diameter',
+    'قطر الماسورة': 'Tube diameter', 'قطر المسكة': 'Grip diameter', 'قطر المقبض': 'Handle diameter',
+    'ماسورة بقطر 4 سم': '4 cm diameter tube', 'متوازي الحائط للديبس': 'Wall dip bars',
+    'مقبض زان بقطر 4 سم': '4 cm beech handle', 'مقطع الحديد': 'Steel section', 'مقطع القاعدة': 'Base section',
+    'تمرين الديبس بين المسكتين': 'Dips between the grips',
+    'مخطط توضيحي للعميل · القياسات المنشورة بالسنتيمتر · ليس للتصنيع': 'Illustrative customer drawing · published sizes in cm · not for manufacturing',
+}
+def tr(t): return EN_TEXT.get(t, t) if EN else t
+
+def english_svg(svg):
+    """English sheet: translate each text node, Latin fonts, and turn right-to-left text into left-to-right."""
+    import re
+    def node(m):
+        t = m.group(1)
+        if re.search('[\u0600-\u06FF]', t):
+            if t not in EN_TEXT: raise SystemExit('No English for: ' + t)
+            t = EN_TEXT[t]
+        return '>' + t + '<'
+    svg = re.sub('>([^<>]*)<', node, svg)
+    def tag(m):
+        t = m.group(0)
+        if 'direction="rtl"' not in t: return t
+        t = t.replace(' direction="rtl"', '')
+        return re.sub('text-anchor="(start|end)"', lambda a: 'text-anchor="%s"' % ('end' if a.group(1) == 'start' else 'start'), t)
+    svg = re.sub('<text\\b[^>]*>', tag, svg)
+    svg = svg.replace('font-family="Noto Kufi Arabic" font-weight="800" font-size="40"', 'font-family="Be Vietnam Pro" font-weight="600" font-size="34"')
+    return svg.replace('font-family="Noto Sans Arabic"', 'font-family="Be Vietnam Pro"')
 CARD_AREA = (200, 140, 1000, 1060)   # wide side margins: dimension labels sit outside the fitted box
 os.makedirs(OUT, exist_ok=True)
 
@@ -142,6 +187,7 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''
         out.append(f'<polygon points="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>')
     # dimensions: thin ink lines with 45° slashes, number in Anton with a small Arabic label
     for p0, p1, off, num, label, pos in sc.dims:
+        label = tr(label)   # before the width estimate that places the label
         a, b = T(p0), T(p1); A, B = T(add(p0, off)), T(add(p1, off))
         for e0, e1 in ((a, A), (b, B)):
             dx, dy = e1[0]-e0[0], e1[1]-e0[1]; L = math.hypot(dx, dy) or 1
@@ -181,7 +227,7 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''
     foot = [f'<path d="M80 {by} H{W-80}" stroke="{RULE}" stroke-width="1.5"/>']
     n = len(specs); cw = (W - 160) / n
     for i, (num, unit, lab) in enumerate(specs):
-        cx = W - 80 - cw*i - cw/2   # right to left, Arabic reading order
+        cx = (80 + cw*i + cw/2) if EN else (W - 80 - cw*i - cw/2)   # reading order: Arabic right to left
         if i: foot.append(f'<path d="M{W-80-cw*i:.1f} {by+28} V{by+128}" stroke="{RULE}" stroke-width="1.5"/>')
         foot.append(f'<text x="{cx:.1f}" y="{by+92}" font-family="Anton" font-size="58" fill="{INK}" text-anchor="middle">{esc(num)}<tspan font-family="Be Vietnam Pro" font-size="16" font-weight="600" fill="{GREY}" dx="6">{esc(unit)}</tspan></text>')
         foot.append(f'<text x="{cx:.1f}" y="{by+126}" font-family="Noto Sans Arabic" font-size="19" font-weight="500" fill="{GREY}" text-anchor="middle" direction="rtl">{esc(lab)}</text>')
@@ -430,6 +476,7 @@ SHEETS['rings_sheet'] = render(sc, 1600, 1200, 'RINGS', 'حلقات الجمبا
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@500;600&family=Noto+Kufi+Arabic:wght@800&family=Noto+Sans+Arabic:wght@500;600&display=block">'
 for n, svg in SHEETS.items():
+    if EN: svg = english_svg(svg)
     with open(os.path.join(OUT, n + '.html'), 'w', encoding='utf8') as f:
         f.write(f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>body{{margin:0}}</style></head><body>{svg}</body></html>')
 print(' '.join(SHEETS))

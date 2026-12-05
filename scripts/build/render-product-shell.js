@@ -3,7 +3,7 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 module.exports = function renderProductShell(root,id,lang) {
   const node = {innerHTML:''};
   const document = {
-    body:{dataset:{wathbaProductId:id}},
+    documentElement:{lang}, body:{dataset:{wathbaProductId:id}},
     getElementById:key=>key==='productDetailsRoot'?node:null,
     querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}
   };

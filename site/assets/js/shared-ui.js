@@ -383,7 +383,7 @@ function wathbaRenderMobileMenu() {
     if (!groupProducts.length) return "";
 
     return `
-            <div class="wathba-mobile-category-card">
+            <div class="wathba-mobile-category-card" data-wathba-cat="${group.key}">
               <a href="${window.WathbaStructure.categoryUrl(group.key, lang)}" class="wathba-mobile-category-pill">
                 ${wathbaMenuGroupLabel(group)}
               </a>
@@ -547,7 +547,7 @@ function wathbaRenderDesktopMegaMenu() {
       if (!groupProducts.length) return "";
 
       return `
-                <div class="wathba-mega-category-card">
+                <div class="wathba-mega-category-card" data-wathba-cat="${group.key}">
                   <a href="${window.WathbaStructure.categoryUrl(group.key, lang)}" class="wathba-mega-category-pill">
                     ${wathbaMenuGroupLabel(group)}
                   </a>
