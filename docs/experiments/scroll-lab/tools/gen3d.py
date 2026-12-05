@@ -27,7 +27,7 @@ class Scene:
         s.fy = -1 if front else 1               # front=True: camera on the +y side (in front of a wall at y=0)
         s.fwd = (s.sa*s.ce, s.fy*s.ca*s.ce, -s.se)   # direction the camera looks
         s.light = norm((LIGHT[0], LIGHT[1]*s.fy, LIGHT[2]))
-        s.faces = []; s.dims = []; s.notes = []; s.shadows = []
+        s.faces = []; s.dims = []; s.notes = []; s.shadows = []; s.logos = []
     def proj(s, p):
         x, y, z = p; y *= s.fy
         X = x*s.ca - y*s.sa; Y = x*s.sa + y*s.ca
@@ -96,6 +96,10 @@ class Scene:
         s.dims.append((p0, p1, off, num, label, pos))
     def note(s, p, dx, dy, text):
         s.notes.append((p, dx, dy, text))
+    def logo(s, o, u, v, h, text='WATHBA'):
+        """Burn `text` (h cm tall) on the surface at o; u runs along the text, v points down the letters."""
+        if s.proj(add(o, u))[0] < s.proj(o)[0]: u = mul(u, -1)
+        s.logos.append(((1, -s.depth(o) + 1.2), o, u, v, h, text))
     def shadow(s, cx, cy, rx, ry):
         s.shadows.append((cx, cy, rx, ry))
 
@@ -115,7 +119,15 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''
     for cx, cy, rx, ry in sc.shadows:
         a = sc.proj((cx - rx, cy, 0)); b = sc.proj((cx + rx, cy, 0)); c = T((cx, cy, 0))
         out.append(f'<ellipse cx="{c[0]:.1f}" cy="{c[1]+4:.1f}" rx="{k*rx*1.05:.1f}" ry="{k*ry*.42:.1f}" fill="#000" opacity=".16" filter="url(#blur)"/>')
-    for _, ps, col, smooth, edge in sorted(sc.faces, key=lambda f: f[0]):
+    items = [('f',) + f for f in sc.faces] + [('l',) + g for g in sc.logos]
+    for it in sorted(items, key=lambda f: f[1]):
+        if it[0] == 'l':
+            _, _, o, u, v, h, text = it
+            O = T(o); U = T(add(o, u)); V = T(add(o, v))
+            mtx = f'{U[0]-O[0]:.3f},{U[1]-O[1]:.3f},{V[0]-O[0]:.3f},{V[1]-O[1]:.3f},{O[0]:.1f},{O[1]:.1f}'
+            out.append(f'<text transform="matrix({mtx})" font-family="Anton" font-size="{h}" letter-spacing="{h*.06:.2f}" fill="#4a2a12" opacity=".78" text-anchor="middle" dominant-baseline="central">{esc(text)}</text>')
+            continue
+        _, _, ps, col, smooth, edge = it
         d = ' '.join(f'{x:.1f},{y:.1f}' for x, y in map(T, ps))
         fill = '#%02x%02x%02x' % col
         stroke = fill if smooth else '#%02x%02x%02x' % tuple(max(0, int(v*.72)) for v in col)
@@ -175,32 +187,81 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''
 
 SHEETS = {}
 
+def inset_svg(sc, cx, cy, R, title):
+    """Faces of `sc` fitted inside a circle: a close-up detail."""
+    pts = [sc.proj(p) for _, ps, *_ in sc.faces for p in ps]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    k = 1.85*R / max(max(xs)-min(xs), max(ys)-min(ys))
+    ox = cx - k*(max(xs)+min(xs))/2; oy = cy - k*(max(ys)+min(ys))/2
+    out = [f'<defs><clipPath id="ins"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath></defs>',
+           f'<circle cx="{cx}" cy="{cy}" r="{R+6}" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><g clip-path="url(#ins)">']
+    for _, ps, col, smooth, edge in sorted(sc.faces, key=lambda f: f[0]):
+        d = ' '.join(f'{ox+k*sc.proj(p)[0]:.1f},{oy+k*sc.proj(p)[1]:.1f}' for p in ps)
+        fill = '#%02x%02x%02x' % col
+        stroke = fill if smooth else '#%02x%02x%02x' % tuple(max(0, int(v*.72)) for v in col)
+        out.append(f'<polygon points="{d}" fill="{fill}" stroke="{stroke}" stroke-width="1" stroke-linejoin="round"/>')
+    out.append('</g>')
+    out.append(f'<text x="{cx}" y="{cy+R+40}" font-family="Noto Sans Arabic" font-size="21" font-weight="600" fill="{INK}" text-anchor="middle" direction="rtl">{esc(title)}</text>')
+    return ''.join(out)
+
+def sandwich(sc, x, sgn, hy, hz, vert, stub=True):
+    PLATE = (70, 70, 75); ZINC = (172, 174, 178)
+    xi0, xi1 = sorted((x - sgn*1.5, x - sgn*2.1)); xo0, xo1 = sorted((x + sgn*1.5, x + sgn*2.1))
+    sc.box(xi0, xi1, hy-6, hy+6, vert-6.5, vert+0.5, PLATE)
+    sc.box(xo0, xo1, hy-6, hy+6, vert-6.5, vert+0.5, PLATE)
+    for by in (hy-3.8, hy+3.8):
+        xo = x + sgn*2.1; xi = x - sgn*2.1
+        sc.cyl((xo, by, hz), (xo + sgn*0.25, by, hz), 1.05, ZINC, seg=20, up=(0, 1, 0))
+        sc.cyl((xo + sgn*0.25, by, hz), (xo + sgn*0.95, by, hz), 0.85, ZINC, seg=6, up=(0, 1, 0))
+        sc.cyl((xi, by, hz), (xi - sgn*0.25, by, hz), 1.05, ZINC, seg=20, up=(0, 1, 0))
+        sc.cyl((xi - sgn*0.25, by, hz), (xi - sgn*1.05, by, hz), 0.85, ZINC, seg=6, up=(0, 1, 0))
+
+
 # ---------------- wall pull-up bar ----------------
 # Layout as built: the grip sits BETWEEN the two arms at their outer ends (it does not pass through or
 # stick out past them); each arm has a diagonal brace underneath from the wall tube. Joint hardware is
 # left out on purpose. Brace points are approximate.
 def pullup(name, model, arm, proj, vert, grip, gtxt, idx, brace_low, brace_top, alt=None, legend=None):
-    sc = Scene(az=-34, el=20, front=True)
-    xa = grip/2 + 0.6 + 1.5             # arm centre: inner faces just clear the grip ends
-    sc.box(-xa-17, xa+17, -6, 0, -10, vert+12, WALL, layer=0)
-    for x in (-xa, xa):
+    sc = Scene(az=-44, el=14, front=True)
+    xa = grip/2 + 0.6 + 1.5             # arm centre: inner faces sit 0.6 cm (one plate) past the grip ends
+    sc.box(-xa-17, xa+17, -6, 0, -40, vert+12, WALL, layer=0)
+    hy = proj - 5; hz = vert - 3
+    for sgn in (-1, 1):
+        x = sgn*xa
         sc.box(x-3, x+3, 0, 3, 0, vert)                                  # wall tube 6 x 3
         sc.box(x-1.5, x+1.5, 3, proj, vert-6, vert)                      # arm 6 x 3 standing
-        sc.tube((x, 3, brace_low), (x, brace_top, vert-3), 3, 3, up=(1, 0, 0), caps=False)   # brace under the arm
-    hy = proj - 5
-    sc.cyl((-xa+1.5, hy, vert-3), (xa-1.5, hy, vert-3), 1.6, up=(0, 1, 0))
+        sc.tube((x, 3, brace_low), (x, brace_top, vert-3), 3, 3, up=(1, 0, 0), caps=False)
+        sandwich(sc, x, sgn, hy, hz, vert)
+    sc.cyl((-xa+2.1, hy, hz), (xa-2.1, hy, hz), 1.6, up=(0, 1, 0))
+    # gymnastic rings hanging from the grip, for scale (outer diameter 23.6 cm)
+    R, r = (18 + 2.8)/2, 1.4
+    for rx in (-36, 36):
+        cz = hz - 52
+        ring = [(rx + R*math.sin(2*math.pi*i/48), hy, cz + R*math.cos(2*math.pi*i/48)) for i in range(48)]
+        sc.pipe(ring, r, WOOD, seg=16, up=(0, 1, 0), closed=True)
+        sc.box(rx-1.9, rx+1.9, hy-0.3, hy+0.3, cz + R + r, hz - 1.6, STRAP)
+        sc.box(rx-2.4, rx+2.4, hy-1, hy+1, hz-22, hz-18, BUCKLE)
+        sc.logo((rx, hy - r - 0.02, cz - R), (1, 0, 0), (0, 0, -1), 1.15)
     A = alt or {}
     n = lambda k, v: (v, A[k]) if k in A else v
     sc.dim((-xa-1.5, 0, vert), (-xa-1.5, proj, vert), (0, 0, 16), n('proj', str(proj)), 'البروز من الحائط')
     sc.dim((xa+3, 3, 0), (xa+3, 3, vert), (14, 0, 0), n('vert', str(vert)), 'الارتفاع على الحائط')
-    sc.dim((-xa+1.5, hy, vert-3), (xa-1.5, hy, vert-3), (0, 12, -14), n('grip', gtxt), 'طول المسكة', pos=.5)
+    sc.dim((-xa+2.1, hy, hz), (xa-2.1, hy, hz), (0, 20, -6), n('grip', gtxt), 'طول المسكة', pos=.5)
+    sc.note((-36, hy, hz-52-R-1), -40, 60, 'حلقات جمباز معلّقة للمقارنة')
     specs = [(str(arm), 'CM', 'طول الذراع'), (str(proj), 'CM', 'البروز'), (str(vert), 'CM', 'الجزء العمودي'),
              (gtxt, 'CM', 'طول المسكة'), ('3.2', 'CM', 'قطر المسكة'), ('6×3', 'CM', 'مقطع الحديد')]
     if alt:
         specs = [('90 / 60', 'CM', 'طول الذراع'), ('93 / 63', 'CM', 'البروز'), ('70 / 50', 'CM', 'الجزء العمودي'),
                  ('3.2', 'CM', 'قطر المسكة'), ('6×3', 'CM', 'مقطع الحديد')]
-    SHEETS[name] = render(sc, 1600, 1600 if not alt else 1200, model, 'عقلة الحائط', 'WALL PULL-UP BAR', specs, idx,
-                          area=None if not alt else (150, 270, 1450, 930), legend=legend)
+    d = Scene(az=-62, el=18, front=True)
+    d.box(xa-1.5, xa+1.5, hy-11, hy+7, vert-6, vert)
+    sandwich(d, xa, 1, hy, hz, vert)
+    d.cyl((xa-9, hy, hz), (xa-2.1, hy, hz), 1.6, up=(0, 1, 0))
+    H = 1600 if not alt else 1200
+    cx, cy, R = 1340, 360 if alt else 420, 118
+    extra = inset_svg(d, cx, cy, R, 'سندويشة المسكة: صفيحتان وبرغيان')
+    SHEETS[name] = render(sc, 1600, H, model, 'عقلة الحائط', 'WALL PULL-UP BAR', specs, idx,
+                          area=(150, 310, 1180, 930) if alt else (110, 300, 1490, 1300), legend=legend, extra=extra)
 
 pullup('home60', 'HOME 60', 60, 63, 50, 120, '120', '01', 10, 34)
 pullup('skill90', 'SKILL 90', 90, 93, 70, 130, '120–130', '02', 12.5, 55)
@@ -216,6 +277,9 @@ def plt(x0, L, D, H):
         sc.box(cx-1, cx+1, -2, 2, 2, H-2)                     # upright: 2 towards the handle, 4 along the base
         sc.cyl((cx-2.4, 0, H-2), (cx+2.4, 0, H-2), 2.2, up=(0, 1, 0))   # socket
     sc.cyl((x0+4.4, 0, H-2), (x0+L-4.4, 0, H-2), 2, WOOD, up=(0, 1, 0))
+    nv = norm((0, -sc.fwd[1], -sc.fwd[2])); vv = norm(cross((1, 0, 0), nv))
+    if vv[2] > 0: vv = mul(vv, -1)
+    sc.logo((x0 + L/2, nv[1]*2.02, H-2 + nv[2]*2.02), (1, 0, 0), vv, 1.5 if L > 30 else 1.1)
     sc.shadow(x0 + L/2, 0, L/2 + 4, D/2 + 6)
     sc.dim((x0, -D/2, 0), (x0+L, -D/2, 0), (0, -9, 0), str(L), 'الطول')
     sc.dim((x0+L, D/2, 0), (x0+L, D/2, H), (9, 0, 0), str(H), 'الارتفاع')
@@ -235,6 +299,7 @@ for y0 in (0, 34):
     shifted = [(y + y0, z) for y, z in side]
     sc.extrude_x(shifted, 0, 3.5, WOOD); sc.extrude_x(shifted, 26.5, 30, WOOD)
     sc.cyl((3.5, y0, 9), (26.5, y0, 9), 2, (226, 190, 140), up=(0, 1, 0))
+    sc.logo((-0.02, y0, 4.6), (0, 1, 0), (0, 0, -1), 2.1)
     sc.shadow(15, y0, 17, 10)
 sc.dim((0, -8, 0), (30, -8, 0), (0, -8, 0), '30', 'الطول')
 sc.dim((30, -8, 0), (30, 8, 0), (8, 0, 0), '16', 'العمق السفلي')
@@ -304,6 +369,7 @@ R, r = (18 + 2.8)/2, 1.4
 for x0 in (0, 34):
     ring = [(x0 + R*math.sin(2*math.pi*i/48), 0, 40 + R*math.cos(2*math.pi*i/48)) for i in range(48)]
     sc.pipe(ring, r, WOOD, seg=18, up=(0, 1, 0), closed=True)
+    sc.logo((x0, -r - 0.02, 40 - R), (1, 0, 0), (0, 0, -1), 1.15)
     sc.box(x0-2, x0+2, -0.4, 0.4, 40 + R + r, 92, STRAP)
     sc.box(x0-2.6, x0+2.6, -1.2, 1.2, 66, 71, BUCKLE)
 sc.dim((-R - r, 0, 40), (R + r, 0, 40), (0, 0, -20), '23.6', 'القطر الخارجي')
