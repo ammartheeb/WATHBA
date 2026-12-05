@@ -22,8 +22,8 @@
       "name": {"ar": "متوازي حديد أرضي", "en": "Freestanding Parallel Bars"},
       "variesBy": ["size"],
       "members": [
-        {"productId": "freestanding-parallel-bars-small", "index": 0, "sku": "freestanding-parallel-bars-small", "size": {"ar": "موديل 40 سم – قياس الماسورة", "en": "40cm model – tube frame"}},
-        {"productId": "freestanding-parallel-bars-large", "index": 0, "sku": "freestanding-parallel-bars-large", "size": {"ar": "موديل 100 سم – قياس الماسورة", "en": "100cm model – tube frame"}}
+        {"productId": "freestanding-parallel-bars-small", "index": 0, "sku": "freestanding-parallel-bars-small", "size": {"ar": "موديل 40 سم (مقاس اسمي) – الارتفاع 43.6 سم", "en": "40 cm model (nominal) – 43.6 cm high"}},
+        {"productId": "freestanding-parallel-bars-large", "index": 0, "sku": "freestanding-parallel-bars-large", "size": {"ar": "موديل 100 سم (مقاس اسمي) – الارتفاع 103.6 سم", "en": "100 cm model (nominal) – 103.6 cm high"}}
       ]
     }
   ]

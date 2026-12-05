@@ -143,13 +143,13 @@ const products = [
         },
         "image": "assets/images/products/freestanding-parallel-bars-small/1.webp?v=71705dae19b2",
         "description": {
-            "ar": "متوازي حديد صغير بمقاس اسمي 40 سم لوحدة الماسورة، مناسب لتدريبات الديبس، الضغط، الكور، وتمارين التحكم، مع تصميم سهل النقل والتخزين.",
-            "en": "Small freestanding parallel bars with a nominal 40cm tube frame for dips, push training, core work, and control exercises, with an easy-to-move design."
+            "ar": "متوازي حديد صغير، موديل 40 سم: الرقم مقاس اسمي لإطار الماسورة، والارتفاع الفعلي مع القاعدة 43.6 سم. مناسب لتدريبات الديبس، الضغط، الكور، وتمارين التحكم، مع تصميم سهل النقل والتخزين.",
+            "en": "Small freestanding parallel bars, 40 cm model: 40 cm is the nominal tube-frame size; the actual height with the base is 43.6 cm. For dips, push training, core work and control exercises, with an easy-to-move design."
         },
         "variants": [
             {
-                "ar": "موديل 40 سم – قياس الماسورة",
-                "en": "40cm model – tube frame",
+                "ar": "موديل 40 سم (مقاس اسمي) – الارتفاع 43.6 سم",
+                "en": "40 cm model (nominal) – 43.6 cm high",
                 "price": null
             }
         ]
@@ -171,13 +171,13 @@ const products = [
         },
         "image": "assets/images/products/freestanding-parallel-bars-large/1.webp?v=ddfdc393d485",
         "description": {
-            "ar": "متوازي حديد كبير بمقاس اسمي 100 سم لوحدة الماسورة، مناسب لتدريبات الديبس، الضغط، الكور، والثبات بارتفاع كامل.",
-            "en": "Large freestanding parallel bars with a nominal 100cm tube frame for full-height dips, push training, core work, and hold exercises."
+            "ar": "متوازي حديد كبير، موديل 100 سم: الرقم مقاس اسمي لإطار الماسورة، والارتفاع الفعلي مع القاعدة 103.6 سم. مناسب لتدريبات الديبس، الضغط، الكور، والثبات بارتفاع كامل.",
+            "en": "Large freestanding parallel bars, 100 cm model: 100 cm is the nominal tube-frame size; the actual height with the base is 103.6 cm. For full-height dips, push training, core work and hold exercises."
         },
         "variants": [
             {
-                "ar": "موديل 100 سم – قياس الماسورة",
-                "en": "100cm model – tube frame",
+                "ar": "موديل 100 سم (مقاس اسمي) – الارتفاع 103.6 سم",
+                "en": "100 cm model (nominal) – 103.6 cm high",
                 "price": null
             }
         ]
