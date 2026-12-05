@@ -75,9 +75,9 @@ class Scene:
                 s.face([A[j], A[(j+1) % m], B[(j+1) % m], B[j]], color, inside, smooth=smooth, edge=not smooth)
         if caps and not closed_path:
             s.face(rings[0], color, path[1] if n > 1 else path[0]); s.face(rings[-1], color, path[-2])
-    def tube(s, p0, p1, w, h, color=STEEL, up=(0, 0, 1)):
+    def tube(s, p0, p1, w, h, color=STEEL, up=(0, 0, 1), caps=True):
         sec = [(-w/2, -h/2), (w/2, -h/2), (w/2, h/2), (-w/2, h/2)]
-        s.sweep([p0, p1], sec, color, up)
+        s.sweep([p0, p1], sec, color, up, caps=caps)
     def cyl(s, p0, p1, r, color=STEEL, seg=28, up=(0, 0, 1)):
         sec = [(r*math.cos(2*math.pi*i/seg), r*math.sin(2*math.pi*i/seg)) for i in range(seg)]
         s.sweep([p0, p1], sec, color, up, smooth=True)
@@ -101,7 +101,7 @@ class Scene:
 
 def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;')
 
-def render(sc, W, H, model, ar, en, specs, idx, area=None):
+def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''):
     ax0, ay0, ax1, ay1 = area or (110, 250, W-110, H-300)
     pts = [sc.proj(p) for _, ps, *_ in sc.faces for p in ps]
     for p0, p1, off, *_ in sc.dims:
@@ -132,15 +132,25 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None):
         for P in (A, B):
             out.append(f'<path d="M{P[0]-7:.1f},{P[1]+7:.1f} L{P[0]+7:.1f},{P[1]-7:.1f}" stroke="{INK}" stroke-width="2.4"/>')
         m = (A[0] + (B[0]-A[0])*pos, A[1] + (B[1]-A[1])*pos)
-        w = max(len(num)*21 + 24, len(label)*10.5 + 22)
-        out.append(f'<rect x="{m[0]-w/2:.1f}" y="{m[1]-30:.1f}" width="{w:.1f}" height="62" fill="{PAPER}"/>')
-        out.append(f'<text x="{m[0]:.1f}" y="{m[1]+8:.1f}" font-family="Anton" font-size="42" fill="{INK}" text-anchor="middle">{esc(num)}</text>')
-        out.append(f'<text x="{m[0]:.1f}" y="{m[1]+30:.1f}" font-family="Noto Sans Arabic" font-size="17" font-weight="500" fill="{GREY}" text-anchor="middle" direction="rtl">{esc(label)}</text>')
+        alt = None
+        if isinstance(num, tuple): num, alt = num
+        # No box behind the text: the label sits outside the dimension line, on the side away from the
+        # object, with a thin paper-coloured halo around the letters only.
+        ux, uy = A[0]-a[0], A[1]-a[1]; L = math.hypot(ux, uy)
+        inside = L <= 4
+        ux, uy = (ux/L, uy/L) if not inside else (0, -1)
+        w = max(len(num)*24 + (len(alt)*14 + 18 if alt else 0), len(label)*11)
+        d = -12 if inside else abs(ux)*(w/2 + 16) + abs(uy)*44
+        c = (m[0] + ux*d, m[1] + uy*d)
+        halo = f'stroke="{PAPER}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"'
+        alt_t = f'<tspan font-size="30" fill="{GREY}" dx="8">/ {esc(alt)}</tspan>' if alt else ''
+        out.append(f'<text x="{c[0]:.1f}" y="{c[1]+6:.1f}" font-family="Anton" font-size="50" fill="{INK}" text-anchor="middle" {halo}>{esc(num)}{alt_t}</text>')
+        out.append(f'<text x="{c[0]:.1f}" y="{c[1]+33:.1f}" font-family="Noto Sans Arabic" font-size="20" font-weight="600" fill="{GREY}" text-anchor="middle" direction="rtl" {halo}>{esc(label)}</text>')
     for p, dx, dy, text in sc.notes:
         a = T(p); b = (a[0]+dx, a[1]+dy)
         out.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="3.5" fill="{INK}"/><path d="M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f} h{(26 if dx >= 0 else -26)}" stroke="{INK}" stroke-width="1" fill="none"/>')
         tx = b[0] + (32 if dx >= 0 else -32)
-        out.append(f'<text x="{tx:.1f}" y="{b[1]+7:.1f}" font-family="Noto Sans Arabic" font-size="21" font-weight="600" fill="{INK}" text-anchor="{"end" if dx >= 0 else "start"}" direction="rtl">{esc(text)}</text>')
+        out.append(f'<text x="{tx:.1f}" y="{b[1]+7:.1f}" font-family="Noto Sans Arabic" font-size="22" font-weight="600" fill="{INK}" text-anchor="{"end" if dx >= 0 else "start"}" direction="rtl" stroke="{PAPER}" stroke-width="8" stroke-linejoin="round" paint-order="stroke">{esc(text)}</text>')
 
     # sheet furniture
     head = [f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
@@ -158,31 +168,44 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None):
         foot.append(f'<text x="{cx:.1f}" y="{by+126}" font-family="Noto Sans Arabic" font-size="19" font-weight="500" fill="{GREY}" text-anchor="middle" direction="rtl">{esc(lab)}</text>')
     foot += [f'<text x="{W-80}" y="{H-46}" font-family="Noto Sans Arabic" font-size="17" fill="{GREY}" text-anchor="start" direction="rtl">مخطط توضيحي للعميل · القياسات المنشورة بالسنتيمتر · ليس للتصنيع</text>',
              f'<text x="80" y="{H-46}" font-family="Anton" font-size="22" fill="{GREY}" letter-spacing="2">{esc(idx)}</text>']
+    if legend: head.append(f'<text x="80" y="236" font-family="Noto Sans Arabic" font-size="20" font-weight="600" fill="{GREY}" text-anchor="end" direction="rtl">{esc(legend)}</text>')
     defs = '<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{defs}'
-            + ''.join(head) + ''.join(out) + ''.join(foot) + '</svg>')
+            + ''.join(head) + ''.join(out) + extra + ''.join(foot) + '</svg>')
 
 SHEETS = {}
 
 # ---------------- wall pull-up bar ----------------
-def pullup(name, model, arm, proj, vert, grip, gtxt, idx):
+# Layout as built: the grip sits BETWEEN the two arms at their outer ends (it does not pass through or
+# stick out past them); each arm has a diagonal brace underneath from the wall tube. Joint hardware is
+# left out on purpose. Brace points are approximate.
+def pullup(name, model, arm, proj, vert, grip, gtxt, idx, brace_low, brace_top, alt=None, legend=None):
     sc = Scene(az=-34, el=20, front=True)
-    s = 42                         # bracket spacing: illustrative only, not published
-    sc.box(-grip/2-14, grip/2+14, -6, 0, -10, vert+12, WALL, layer=0)
-    for x in (-s, s):
-        sc.box(x-3, x+3, 0, 3, 0, vert)                                  # wall member 6 x 3
-        sc.box(x-1.5, x+1.5, 3, proj+4, vert-6, vert)                    # arm 6 x 3 (standing)
-        sc.tube((x, 3, vert*.18), (x, 3+arm*.52, vert-6), 3, 3, up=(1, 0, 0))   # brace, no position given
-    sc.cyl((-grip/2, proj, vert-3), (grip/2, proj, vert-3), 1.6, up=(0, 1, 0))
-    sc.dim((-s-1.5, 0, vert), (-s-1.5, proj, vert), (0, 0, 14), str(proj), 'البروز من الحائط')
-    sc.dim((s+3, 3, 0), (s+3, 3, vert), (12, 0, 0), str(vert), 'الارتفاع على الحائط')
-    sc.dim((-grip/2, proj, vert-3), (grip/2, proj, vert-3), (0, 10, -10), gtxt, 'طول المسكة', pos=.35)
-    SHEETS[name] = render(sc, 1600, 1600, model, 'عقلة الحائط', 'WALL PULL-UP BAR', [
-        (str(arm), 'CM', 'طول الذراع'), (str(proj), 'CM', 'البروز'), (str(vert), 'CM', 'الجزء العمودي'),
-        (gtxt, 'CM', 'طول المسكة'), ('3.2', 'CM', 'قطر المسكة'), ('6×3', 'CM', 'مقطع الحديد')], idx)
+    xa = grip/2 + 0.6 + 1.5             # arm centre: inner faces just clear the grip ends
+    sc.box(-xa-17, xa+17, -6, 0, -10, vert+12, WALL, layer=0)
+    for x in (-xa, xa):
+        sc.box(x-3, x+3, 0, 3, 0, vert)                                  # wall tube 6 x 3
+        sc.box(x-1.5, x+1.5, 3, proj, vert-6, vert)                      # arm 6 x 3 standing
+        sc.tube((x, 3, brace_low), (x, brace_top, vert-3), 3, 3, up=(1, 0, 0), caps=False)   # brace under the arm
+    hy = proj - 5
+    sc.cyl((-xa+1.5, hy, vert-3), (xa-1.5, hy, vert-3), 1.6, up=(0, 1, 0))
+    A = alt or {}
+    n = lambda k, v: (v, A[k]) if k in A else v
+    sc.dim((-xa-1.5, 0, vert), (-xa-1.5, proj, vert), (0, 0, 16), n('proj', str(proj)), 'البروز من الحائط')
+    sc.dim((xa+3, 3, 0), (xa+3, 3, vert), (14, 0, 0), n('vert', str(vert)), 'الارتفاع على الحائط')
+    sc.dim((-xa+1.5, hy, vert-3), (xa-1.5, hy, vert-3), (0, 12, -14), n('grip', gtxt), 'طول المسكة', pos=.5)
+    specs = [(str(arm), 'CM', 'طول الذراع'), (str(proj), 'CM', 'البروز'), (str(vert), 'CM', 'الجزء العمودي'),
+             (gtxt, 'CM', 'طول المسكة'), ('3.2', 'CM', 'قطر المسكة'), ('6×3', 'CM', 'مقطع الحديد')]
+    if alt:
+        specs = [('90 / 60', 'CM', 'طول الذراع'), ('93 / 63', 'CM', 'البروز'), ('70 / 50', 'CM', 'الجزء العمودي'),
+                 ('3.2', 'CM', 'قطر المسكة'), ('6×3', 'CM', 'مقطع الحديد')]
+    SHEETS[name] = render(sc, 1600, 1600 if not alt else 1200, model, 'عقلة الحائط', 'WALL PULL-UP BAR', specs, idx,
+                          area=None if not alt else (150, 270, 1450, 930), legend=legend)
 
-pullup('home60', 'HOME 60', 60, 63, 50, 120, '120', '01')
-pullup('skill90', 'SKILL 90', 90, 93, 70, 130, '120–130', '02')
+pullup('home60', 'HOME 60', 60, 63, 50, 120, '120', '01', 10, 34)
+pullup('skill90', 'SKILL 90', 90, 93, 70, 130, '120–130', '02', 12.5, 55)
+pullup('pullup', 'SKILL 90', 90, 93, 70, 130, '120–130', '04', 12.5, 55,
+       alt={'proj': '63', 'vert': '50', 'grip': '120'}, legend='الرقم الكبير: Skill 90   ·   الرقم الصغير: Home 60')
 
 # ---------------- steel parallettes (three sizes) ----------------
 sc = Scene(az=28, el=22)
@@ -202,7 +225,7 @@ plt(48, 50, 25, 10)
 plt(124, 50, 35, 30)
 sc.note((124+25, 0, 30), 30, -150, 'مقبض زان بقطر 4 سم')
 SHEETS['parallettes'] = render(sc, 1600, 1200, 'PARALLETTES', 'باراليتس حديد ومقبض زان', 'STEEL · BEECH · THREE SIZES', [
-    ('25×16×10', '', 'الصغير'), ('50×25×10', '', 'الوسط'), ('50×35×30', '', 'المرتفع'), ('4', 'CM', 'قطر المقبض'), ('4×2', 'CM', 'مقطع القاعدة')], '03',
+    ('25×16×10', '', 'الصغير'), ('50×25×10', '', 'الوسط'), ('50×35×30', '', 'المرتفع'), ('4', 'CM', 'قطر المقبض'), ('4×2', 'CM', 'مقطع القاعدة')], '02',
     area=(110, 250, 1490, 930))
 
 # ---------------- wooden parallettes ----------------
@@ -216,9 +239,9 @@ for y0 in (0, 34):
 sc.dim((0, -8, 0), (30, -8, 0), (0, -8, 0), '30', 'الطول')
 sc.dim((30, -8, 0), (30, 8, 0), (8, 0, 0), '16', 'العمق السفلي')
 sc.dim((0, -4, 12), (0, -4, 0), (-6, -4, 0), '12', 'الارتفاع')
-sc.dim((3.5, 0, 11), (26.5, 0, 11), (0, 0, 9), '23', 'المقبض الظاهر')
+sc.dim((3.5, 0, 11), (26.5, 0, 11), (0, 0, 13), '23', 'المقبض الظاهر')
 SHEETS['wood_parallettes'] = render(sc, 1600, 1200, 'WOOD PARALLETTES', 'باراليتس خشب زان', 'SOLID BEECH · PAIR', [
-    ('30×16×12', 'CM', 'المقاس'), ('8', 'CM', 'العمق العلوي'), ('3.5', 'CM', 'سماكة الجانب'), ('4', 'CM', 'قطر المقبض'), ('2', 'PCS', 'زوج')], '04',
+    ('30×16×12', 'CM', 'المقاس'), ('8', 'CM', 'العمق العلوي'), ('3.5', 'CM', 'سماكة الجانب'), ('4', 'CM', 'قطر المقبض'), ('2', 'PCS', 'زوج')], '03',
     area=(160, 250, 1440, 930))
 
 # ---------------- floor parallel bars ----------------
@@ -248,19 +271,32 @@ SHEETS['floor_bars'] = render(sc, 1600, 1200, 'FLOOR BARS', 'المتوازي ا
     area=(150, 250, 1450, 930))
 
 # ---------------- wall dip bars ----------------
-sc = Scene(az=-38, el=20, front=True)
+# Two separate sides, each: wall tube 44 + a T tube on top, a Ø4 grip straight out from the wall
+# (73 cm from the wall face) and a brace underneath. A small front-view pictogram shows the dip, so
+# the sheet is not mistaken for the pull-up bar.
+sc = Scene(az=-40, el=24, front=True)
 sp = 53.5
-sc.box(-14, sp+14, -6, 0, -10, 62, WALL, layer=0)
+sc.box(-20, sp+20, -6, 0, -10, 62, WALL, layer=0)
 for x in (0, sp):
-    sc.box(x-3, x+3, 0, 3, 0, 50)
-    sc.cyl((x, 3, 52), (x, 73, 52), 2, up=(1, 0, 0))
-    sc.tube((x, 3, 10), (x, 34, 50), 3, 3, up=(1, 0, 0))
-sc.dim((0, 0, 54), (0, 73, 54), (0, 0, 12), '73', 'البروز من الحائط')
-sc.dim((0, 73, 54), (sp, 73, 54), (0, 0, 10), '52–55', 'بين المسكتين', pos=.5)
-sc.dim((sp+3, 3, 0), (sp+3, 3, 50), (12, 0, 0), '50', 'الارتفاع تقريبًا')
-SHEETS['wall_dips'] = render(sc, 1600, 1200, 'WALL DIPS', 'متوازي الحائط', 'WALL DIP BARS · TWO SIDES', [
-    ('73', 'CM', 'البروز'), ('70', 'CM', 'طول المسكة'), ('4', 'CM', 'قطر المسكة'), ('52–55', 'CM', 'المسافة'), ('6×3', 'CM', 'مقطع الحديد')], '06',
-    area=(150, 250, 1450, 930))
+    sc.box(x-3, x+3, 0, 3, 0, 44)                       # wall tube
+    sc.box(x-7.5, x+7.5, 0, 3, 44, 50)                  # T tube along the wall
+    sc.cyl((x, 3, 47), (x, 73, 47), 2, up=(1, 0, 0))    # grip
+    sc.tube((x, 3, 11), (x, 40, 47), 3, 5, up=(1, 0, 0), caps=False)
+sc.dim((0, 0, 49), (0, 73, 49), (0, 0, 14), '73', 'البروز من الحائط')
+sc.dim((0, 73, 47), (sp, 73, 47), (0, 14, -6), '52–55', 'بين المسكتين', pos=.5)
+sc.dim((sp+7.5, 3, 0), (sp+7.5, 3, 50), (12, 0, 0), '50', 'الارتفاع تقريبًا')
+P = 'stroke="#151515" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+ox, oy = 150, 700
+pict = (f'<g transform="translate({ox},{oy})">'
+        f'<rect x="-30" y="-40" width="300" height="300" rx="18" fill="none" stroke="{RULE}" stroke-width="2"/>'
+        f'<circle cx="120" cy="20" r="17" fill="#151515"/>'
+        f'<path d="M120 42 V128 M120 52 L72 60 L66 118 M120 52 L168 60 L174 118 M120 128 L100 176 L132 206 M120 128 L142 174 L170 196" {P}/>'
+        f'<circle cx="66" cy="124" r="9" fill="{PAPER}" stroke="#151515" stroke-width="5"/><circle cx="174" cy="124" r="9" fill="{PAPER}" stroke="#151515" stroke-width="5"/>'
+        f'<path d="M66 133 V236 M174 133 V236" stroke="#7d7a74" stroke-width="3" stroke-dasharray="6 7"/>'
+        f'<text x="120" y="250" font-family="Noto Sans Arabic" font-size="21" font-weight="600" fill="#7d7a74" text-anchor="middle" direction="rtl">تمرين الديبس بين المسكتين</text></g>')
+SHEETS['wall_dips'] = render(sc, 1600, 1200, 'WALL DIPS', 'متوازي الحائط للديبس', 'TWO SEPARATE SIDES · DIPS', [
+    ('73', 'CM', 'البروز'), ('70', 'CM', 'طول المسكة'), ('4', 'CM', 'قطر المسكة'), ('52–55', 'CM', 'بين المسكتين'), ('2', 'PCS', 'جهتان منفصلتان')], '06',
+    area=(470, 260, 1390, 930), extra=pict)
 
 # ---------------- gymnastic rings ----------------
 sc = Scene(az=18, el=6)
@@ -275,7 +311,7 @@ sc.dim((34 - R + r, 0, 40), (34 + R - r, 0, 40), (0, 0, 0.01), '18', 'القطر
 sc.note((34 + R, 0, 40 + 1), 60, 30, 'قبضة بقطر 2.8 سم')
 sc.note((-2, 0, 84), -90, -10, 'حزام 5 م بعرض 4 سم')
 SHEETS['rings_sheet'] = render(sc, 1600, 1200, 'RINGS', 'حلقات الجمباز', 'BIRCH PLYWOOD · STRAPS', [
-    ('18', 'CM', 'القطر الداخلي'), ('23.6', 'CM', 'القطر الخارجي'), ('2.8', 'CM', 'قطر القبضة'), ('5', 'M', 'طول الحزام'), ('2', 'PCS', 'حلقتان')], '07',
+    ('18', 'CM', 'القطر الداخلي'), ('23.6', 'CM', 'القطر الخارجي'), ('2.8', 'CM', 'قطر القبضة'), ('5', 'M', 'طول الحزام'), ('2', 'PCS', 'حلقتان')], '01',
     area=(260, 250, 1340, 930))
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@500;600&family=Noto+Kufi+Arabic:wght@800&family=Noto+Sans+Arabic:wght@500;600&display=block">'
