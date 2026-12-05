@@ -164,40 +164,56 @@ a{color:inherit}
 @media (max-width:899px){.choose .scene-lede{display:none}.numeral b{font-size:min(24vw,15svh)}}
 
 /* ============ 02 BUILD (deck of product drawings) ============ */
-#build{padding-top:96px}
-.build-head{padding-bottom:28px}
-.deck-wrap{position:relative}
-.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--gutter) 24px;margin:0;list-style:none;scrollbar-width:none}
-.deck::-webkit-scrollbar{display:none}
-.deck li{flex:0 0 82%;scroll-snap-align:center;min-width:0}
+.deck-wrap{position:relative;min-width:0}
+.deck{position:relative;list-style:none;margin:0;padding:0;height:var(--deck-h);aspect-ratio:auto}
+.deck li{position:absolute;inset:0;margin:auto;width:min(100%,calc(var(--deck-h)*1.333));height:fit-content;
+  transform:translateX(calc(var(--off,0)*var(--fly,118%))) translateY(calc((var(--i) - var(--step-f,0))*-9px + var(--off,0)*-4%)) rotate(calc(var(--off,0)*12deg + var(--tilt)));
+  opacity:clamp(0,calc(1 - var(--off,0)*1.5),1);transition:transform .45s var(--ease),opacity .35s;z-index:calc(20 - var(--i))}
 .deck figure{margin:0}
-.deck .paper{background:var(--paper);border-radius:2px;box-shadow:var(--shadow-paper);aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
-.deck .paper img{width:100%;height:100%;object-fit:contain}
-.deck figcaption{margin-top:14px;display:flex;gap:10px;align-items:baseline}
-.deck figcaption b{font:400 15px/1 var(--f-display);color:var(--ink-3);direction:ltr}
-.deck figcaption span{font-weight:600;font-size:15px}
-.deck-ctrl{display:flex;gap:8px;justify-content:flex-start;padding-top:4px}
-.icon-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.deck .paper{background:var(--paper);border-radius:3px;box-shadow:var(--shadow-paper);aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.deck .paper img{width:100%;height:100%;object-fit:cover}
+.deck figcaption{display:none}
+/* Pager: counter, progress and two round buttons; it jumps the scroll to a sheet */
+.pager{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line-2);background:rgba(28,27,27,.72);direction:rtl}
+.pager button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
+.pager button:hover{background:var(--ink);color:var(--bg)}
+.pager button:active{transform:scale(.92)}
+.pager button:disabled{opacity:.3;pointer-events:none}
+.pager svg{width:18px;height:18px}
+.pager .count{display:grid;gap:7px;min-width:92px;padding-inline:6px;text-align:center}
+.pager .count span{font:400 17px/1 var(--f-display);letter-spacing:.06em;direction:ltr}
+.pager .count span b{font-weight:400;color:var(--ink)}
+.pager .count span i{font-style:normal;color:var(--ink-3)}
+.pager .track{height:2px;background:var(--line-2);border-radius:2px;overflow:hidden}
+.pager .track span{display:block;height:100%;background:var(--ink);transform-origin:right;transform:scaleX(var(--dp,0));transition:transform .3s var(--ease)}
+.deck-cap{margin:0;font-weight:600;font-size:15px;color:var(--ink);min-height:1.6em}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .icon-btn:hover{background:var(--surface)}
 .icon-btn svg{width:20px;height:20px}
 .index-list{display:none}
-@media (max-width:899px){.build .stage{position:static;height:auto;overflow:visible}}
-@media (min-width:900px){
-  #build{height:420vh;padding-top:0}
-  .build .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5vw;align-items:center;padding-top:var(--header)}
+#build{height:calc(var(--n,7)*62svh + 100svh)}
+#build .stage{position:sticky;top:0;height:100svh;overflow:clip}
+@media (max-width:899px){
+  :root{--deck-h:min(calc((100vw - 2*var(--gutter))*.75),48svh)}
+  .build .stage{display:flex;flex-direction:column;justify-content:center;gap:18px;padding-top:var(--header)}
   .build-head{padding:0}
-  .deck{display:block;position:relative;overflow:visible;padding:0;height:min(64svh,46vw);aspect-ratio:auto}
-  .deck li{position:absolute;inset:0;margin:auto;width:min(100%,calc(min(64svh,46vw)*1.21));height:fit-content;
-    transform:translateX(calc(var(--off,0)*-115%)) translateY(calc((var(--i) - var(--step-f,0))*-10px)) rotate(calc(var(--off,0)*-16deg + var(--tilt)));
-    opacity:calc(1 - var(--off,0)*.9);transition:transform .5s var(--ease),opacity .4s;z-index:calc(20 - var(--i))}
-  .deck figcaption{display:none}
-  .deck-ctrl{display:none}
-  .index-list{display:block;list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line);counter-reset:n}
-  .index-list li{display:grid;grid-template-columns:34px 1fr;align-items:center;min-height:50px;border-bottom:1px solid var(--line);color:var(--ink-3);font-size:15px;transition:color .3s}
-  .index-list li b{font:400 14px/1 var(--f-display);direction:ltr;text-align:right}
-  .index-list li.on{color:var(--ink)}
-  .index-list li.on b{color:var(--ink)}
+  .build .scene-lede{display:none}
+  .build .deck-wrap{padding-top:56px}
+  .deck-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
 }
+@media (min-width:900px){
+  :root{--deck-h:min(76svh,calc(58vw*.75))}
+  #build{padding-top:0}
+  .build .stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4vw;align-items:center;padding-top:var(--header)}
+  .build-head{padding:0}
+  .deck-foot{display:flex;align-items:center;gap:16px;margin-top:28px}
+  .deck-cap{display:none}
+  .index-list{display:block;list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+  .index-list li{display:grid;grid-template-columns:34px 1fr;align-items:center;min-height:46px;border-bottom:1px solid var(--line);color:var(--ink-3);font-size:15px;transition:color .3s;cursor:pointer}
+  .index-list li b{font:400 14px/1 var(--f-display);direction:ltr;text-align:right}
+  .index-list li.on,.index-list li:hover{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.deck li{transition:none}}
 
 /* ============ 03 TRAIN ============ */
 .train{padding-block:120px 40px;position:relative}
@@ -260,8 +276,19 @@ a{color:inherit}
 
 /* ============ CLOSING ============ */
 .closing{padding-block:120px 60px;text-align:center;position:relative;overflow:clip}
-.closing h2{margin:0;font:400 clamp(56px,13vw,240px)/.86 var(--f-display);direction:ltr}
-.closing .logo-art{width:min(560px,90%);margin:28px auto 0;mix-blend-mode:lighten}
+.close-art{position:relative;display:grid;grid-template-columns:1fr;justify-items:center;direction:ltr;margin-inline:calc(var(--gutter)*-1)}
+.close-art img{width:min(100%,440px);height:auto;margin:-6px 0;
+  transform:scale(calc(.92 + var(--cv,1)*.08));opacity:calc(.35 + var(--cv,1)*.65);transition:transform .2s linear}
+.close-art .cw{font:400 clamp(44px,7vw,112px)/.9 var(--f-display);white-space:nowrap}
+.close-art .l{grid-row:1}
+.close-art .r{grid-row:3}
+@media (min-width:900px){
+  .close-art{grid-template-columns:1fr minmax(0,440px) 1fr;align-items:center;column-gap:8px}
+  .close-art .cw{grid-row:1;z-index:1}
+  .close-art .l{grid-column:1;justify-self:end;transform:translateX(calc((1 - var(--cv,1))*-60px))}
+  .close-art img{grid-column:2;grid-row:1}
+  .close-art .r{grid-column:3;justify-self:start;transform:translateX(calc((1 - var(--cv,1))*60px))}
+}
 .closing p{color:var(--ink-2);max-width:32em;margin:22px auto 0}
 .closing .cta-group{justify-content:center;margin-top:26px}
 .phone{font:500 15px/1 var(--f-label);direction:ltr;user-select:all;color:var(--ink-2);margin-top:16px}
@@ -317,7 +344,7 @@ dialog.lb .bar span{font-weight:600}
 
     <div class="fragments" aria-hidden="true" id="fragments"></div>
 
-    <div class="hero-page"><img src="img/home60.webp" alt="مخطط توضيحي لعقلة الحائط Home 60" width="1200" height="1200" fetchpriority="high"></div>
+    <div class="hero-page"><img src="img/home60.webp" alt="مخطط توضيحي لعقلة الحائط Home 60" width="1400" height="1400" fetchpriority="high"></div>
 
     <h1 id="hero-title" class="sr-only">ENGINEERED FOR POWER، معدات كاليسثنكس احترافية</h1>
     <div class="headline l" aria-hidden="true">ENGINEERED<small>معدات كاليسثنكس احترافية</small></div>
@@ -351,8 +378,8 @@ dialog.lb .bar span{font-weight:600}
       <div class="meter" aria-hidden="true"><span></span></div>
     </div>
     <div class="sheet-pair">
-      <figure data-full="img/home60.webp" data-cap="عقلة الحائط، Home 60"><img src="img/home60.webp" alt="مخطط عقلة الحائط Home 60" loading="lazy" width="1200" height="1200"></figure>
-      <figure data-full="img/skill90.webp" data-cap="عقلة الحائط، Skill 90"><img src="img/skill90.webp" alt="مخطط عقلة الحائط Skill 90" loading="lazy" width="1200" height="1200"></figure>
+      <figure data-full="img/home60.webp" data-cap="عقلة الحائط، Home 60"><img src="img/home60.webp" alt="مخطط عقلة الحائط Home 60" loading="lazy" width="1400" height="1400"></figure>
+      <figure data-full="img/skill90.webp" data-cap="عقلة الحائط، Skill 90"><img src="img/skill90.webp" alt="مخطط عقلة الحائط Skill 90" loading="lazy" width="1400" height="1400"></figure>
     </div>
   </div>
 </section>
@@ -367,9 +394,13 @@ dialog.lb .bar span{font-weight:600}
     </div>
     <div class="deck-wrap wrap">
       <ul class="deck" id="deck" tabindex="0" aria-label="مخططات المنتجات"></ul>
-      <div class="deck-ctrl">
-        <button class="icon-btn" id="prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
-        <button class="icon-btn" id="next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="deck-foot">
+        <p class="deck-cap" id="deckCap" aria-live="polite"></p>
+        <div class="pager" role="group" aria-label="التنقل بين المخططات">
+          <button id="prev" type="button" aria-label="المخطط السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="count"><span><b id="dNow">01</b> <i>/ <span id="dAll">07</span></i></span><div class="track"><span></span></div></div>
+          <button id="next" type="button" aria-label="المخطط التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        </div>
       </div>
     </div>
   </div>
@@ -445,8 +476,12 @@ dialog.lb .bar span{font-weight:600}
 
 <!-- CLOSING -->
 <section class="closing wrap" aria-labelledby="close-title">
-  <h2 id="close-title">ENGINEERED<br><span class="outline">FOR</span> POWER</h2>
-  <img class="logo-art" src="img/logo.webp" alt="شعار WATHBA Calisthenics" loading="lazy" width="1000" height="1000">
+  <h2 id="close-title" class="sr-only">ENGINEERED FOR POWER</h2>
+  <div class="close-art" aria-hidden="true">
+    <span class="cw l">ENGINEERED</span>
+    <img src="img/closing-art.webp" alt="" loading="lazy" width="880" height="670">
+    <span class="cw r"><span class="outline">FOR</span> POWER</span>
+  </div>
   <p>معدات كاليسثنكس للبيت، الخارج، والمساحات التدريبية الاحترافية. تصفح المنتجات واطلب مباشرة عبر واتساب.</p>
   <div class="cta-group">
     <a class="btn btn-primary btn-hero" href="https://wa.me/962791752349" target="_blank" rel="noopener">اطلب عبر واتساب</a>
@@ -507,22 +542,29 @@ dialog.lb .bar span{font-weight:600}
 
   /* Drawings for the deck */
   const D = [
-    ['parallettes','باراليتس حديد بمقبض خشب: ثلاثة مقاسات'],
+    ['parallettes','باراليتس حديد ومقبض زان: ثلاثة مقاسات'],
     ['wood_parallettes','باراليتس خشب زان: 30 × 16 × 12 سم'],
+    ['home60','عقلة الحائط Home 60: بروز 63 سم'],
+    ['skill90','عقلة الحائط Skill 90: بروز 93 سم'],
     ['floor_bars','المتوازي الأرضي: الكبير والصغير'],
     ['wall_dips','متوازي الحائط: بروز 73 سم'],
     ['rings_sheet','حلقات الجمباز: قطر داخلي 18 سم'],
   ];
   const deck = document.getElementById('deck'), idx = document.getElementById('indexList');
-  const tilts = ['-1.5deg','1.2deg','-.6deg','2deg','-2.2deg','.8deg'];
+  const tilts = ['-1.5deg','1.2deg','-.6deg','2deg','-2.2deg','.8deg','-1deg'];
   D.forEach(([f,cap],i) => {
     const li = document.createElement('li');
     li.style.setProperty('--i', i); li.style.setProperty('--tilt', tilts[i]);
-    li.innerHTML = `<figure><div class="paper" data-full="img/${f}.webp" data-cap="${cap}" role="button" tabindex="0" aria-label="تكبير: ${cap}"><img src="img/${f}.webp" alt="${cap}" loading="lazy"></div><figcaption><b>${String(i+1).padStart(2,'0')}</b><span>${cap}</span></figcaption></figure>`;
+    li.innerHTML = `<figure><div class="paper" data-full="img/${f}.webp" data-cap="${cap}" role="button" tabindex="0" aria-label="تكبير: ${cap}"><img src="img/${f}.webp" alt="${cap}" loading="lazy" width="1600" height="1200"></div><figcaption><b>${String(i+1).padStart(2,'0')}</b><span>${cap}</span></figcaption></figure>`;
     deck.appendChild(li);
     const r = document.createElement('li'); r.innerHTML = `<b>${String(i+1).padStart(2,'0')}</b><span>${cap}</span>`; idx.appendChild(r);
   });
   const deckItems = [...deck.children], idxItems = [...idx.children];
+  const dNow = document.getElementById('dNow'), deckCap = document.getElementById('deckCap');
+  const prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+  let curSheet = -1;
+  document.getElementById('dAll').textContent = String(D.length).padStart(2,'0');
+  document.getElementById('build').style.setProperty('--n', D.length);
 
   /* Scroll engine: one rAF-throttled listener writes --p on each pinned section */
   const pins = [...document.querySelectorAll('[data-pin]')];
@@ -540,12 +582,15 @@ dialog.lb .bar span{font-weight:600}
         const step = p < .5 ? '0' : '1';
         if (choose.dataset.step !== step) choose.dataset.step = step;
       }
-      if (s === build && wide.matches){
+      if (s === build){
         const n = deckItems.length, f = Math.min(n - 1, p * (n - .4));
         build.style.setProperty('--step-f', f.toFixed(3));
         deckItems.forEach((li,i) => li.style.setProperty('--off', i < n - 1 ? Math.min(1, Math.max(0, f - i)).toFixed(3) : 0));
         const on = Math.min(n - 1, Math.round(f - .2 < 0 ? 0 : Math.floor(f + .2)));
         idxItems.forEach((li,i) => li.classList.toggle('on', i === on));
+        if (on !== curSheet){ curSheet = on; dNow.textContent = String(on+1).padStart(2,'0'); deckCap.textContent = D[on][1];
+          prevB.disabled = on === 0; nextB.disabled = on === n - 1; }
+        build.style.setProperty('--dp', (f / (n - 1)).toFixed(3));
       }
     }
     const doc = document.documentElement;
@@ -553,7 +598,6 @@ dialog.lb .bar span{font-weight:600}
   }
   addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
   addEventListener('resize', update);
-  wide.addEventListener?.('change', () => { if (!wide.matches) deckItems.forEach(li => li.style.removeProperty('--off')); update(); });
   update();
 
   /* Pencil guides draw in once */
@@ -580,11 +624,25 @@ dialog.lb .bar span{font-weight:600}
   }
   addEventListener('scroll', () => requestAnimationFrame(markScene), {passive:true}); markScene();
 
-  /* Mobile deck buttons and arrow keys */
-  const step = dir => { const w = deck.children[0].getBoundingClientRect().width + 14; deck.scrollBy({left: dir * w, behavior: reduce ? 'auto' : 'smooth'}); };
-  document.getElementById('prev').onclick = () => step(1);   // RTL: previous sits to the right
-  document.getElementById('next').onclick = () => step(-1);
-  deck.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  /* Closing banner settles in as it reaches the middle of the screen */
+  const closeArt = document.querySelector('.close-art');
+  if (!reduce){
+    closeArt.style.setProperty('--cv', 0);
+    const cv = () => { const r = closeArt.getBoundingClientRect(); const v = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .6)));
+      closeArt.style.setProperty('--cv', v.toFixed(3)); };
+    addEventListener('scroll', () => requestAnimationFrame(cv), {passive:true}); cv();
+  }
+
+  /* Pager and index: scroll the page to the sheet (the deck itself follows the scroll) */
+  function goSheet(i){
+    const n = D.length; i = Math.max(0, Math.min(n - 1, i));
+    const top = build.getBoundingClientRect().top + scrollY, span = build.offsetHeight - innerHeight;
+    const p = i === n - 1 ? 1 : (i + .25) / (n - .4);
+    scrollTo({top: top + span * p, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  prevB.onclick = () => goSheet(curSheet - 1);
+  nextB.onclick = () => goSheet(curSheet + 1);
+  idxItems.forEach((li,i) => li.addEventListener('click', () => goSheet(i)));
 
   /* Count up the numbers once */
   if (!reduce && 'IntersectionObserver' in window){
