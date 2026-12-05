@@ -96,10 +96,12 @@ class Scene:
         s.dims.append((p0, p1, off, num, label, pos))
     def note(s, p, dx, dy, text):
         s.notes.append((p, dx, dy, text))
-    def logo(s, o, u, v, h, text='WATHBA'):
-        """Burn `text` (h cm tall) on the surface at o; u runs along the text, v points down the letters."""
-        if s.proj(add(o, u))[0] < s.proj(o)[0]: u = mul(u, -1)
-        s.logos.append(((1, -s.depth(o) + 1.2), o, u, v, h, text))
+    def logo(s, o, u, v, h, text='WATHBA', color='#4a2a12', op=.78, shift=0, fixed=False):
+        """Put `text` (h cm tall) on the surface at o; u runs along the text, v points down the letters.
+        Brown = burnt into wood, white = printed on steel. `shift` moves it along u (cm)."""
+        if not fixed and s.proj(add(o, u))[0] < s.proj(o)[0]: u = mul(u, -1)
+        o = add(o, mul(u, shift))
+        s.logos.append(((1, -s.depth(o) + 1.2), o, u, v, h, text, color, op))
     def shadow(s, cx, cy, rx, ry):
         s.shadows.append((cx, cy, rx, ry))
 
@@ -122,10 +124,10 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''
     items = [('f',) + f for f in sc.faces] + [('l',) + g for g in sc.logos]
     for it in sorted(items, key=lambda f: f[1]):
         if it[0] == 'l':
-            _, _, o, u, v, h, text = it
+            _, _, o, u, v, h, text, lc, lop = it
             O = T(o); U = T(add(o, u)); V = T(add(o, v))
             mtx = f'{U[0]-O[0]:.3f},{U[1]-O[1]:.3f},{V[0]-O[0]:.3f},{V[1]-O[1]:.3f},{O[0]:.1f},{O[1]:.1f}'
-            out.append(f'<text transform="matrix({mtx})" font-family="Anton" font-size="{h}" letter-spacing="{h*.06:.2f}" fill="#4a2a12" opacity=".78" text-anchor="middle" dominant-baseline="central">{esc(text)}</text>')
+            out.append(f'<text transform="matrix({mtx})" font-family="Anton" font-size="{h}" letter-spacing="{h*.06:.2f}" fill="{lc}" opacity="{lop}" text-anchor="middle" dominant-baseline="central">{esc(text)}</text>')
             continue
         _, _, ps, col, smooth, edge = it
         d = ' '.join(f'{x:.1f},{y:.1f}' for x, y in map(T, ps))
@@ -205,37 +207,38 @@ def inset_svg(sc, cx, cy, R, title):
     return ''.join(out)
 
 def sandwich(sc, x, sgn, hy, hz, vert, stub=True):
-    PLATE = (70, 70, 75); ZINC = (172, 174, 178)
+    PLATE = (92, 92, 98); ZINC = (176, 178, 182)
     xi0, xi1 = sorted((x - sgn*1.5, x - sgn*2.1)); xo0, xo1 = sorted((x + sgn*1.5, x + sgn*2.1))
-    sc.box(xi0, xi1, hy-6, hy+6, vert-6.5, vert+0.5, PLATE)
-    sc.box(xo0, xo1, hy-6, hy+6, vert-6.5, vert+0.5, PLATE)
+    sc.box(xi0, xi1, hy-6, hy+6, vert-6, vert, PLATE)            # 12 x 6 plates, flush with the arm
+    sc.box(xo0, xo1, hy-6, hy+6, vert-6, vert, PLATE)
     for by in (hy-3.8, hy+3.8):
         xo = x + sgn*2.1; xi = x - sgn*2.1
-        sc.cyl((xo, by, hz), (xo + sgn*0.25, by, hz), 1.05, ZINC, seg=20, up=(0, 1, 0))
-        sc.cyl((xo + sgn*0.25, by, hz), (xo + sgn*0.95, by, hz), 0.85, ZINC, seg=6, up=(0, 1, 0))
-        sc.cyl((xi, by, hz), (xi - sgn*0.25, by, hz), 1.05, ZINC, seg=20, up=(0, 1, 0))
-        sc.cyl((xi - sgn*0.25, by, hz), (xi - sgn*1.05, by, hz), 0.85, ZINC, seg=6, up=(0, 1, 0))
+        sc.cyl((xo, by, hz), (xo + sgn*0.25, by, hz), 0.95, ZINC, seg=20, up=(0, 1, 0))
+        sc.cyl((xo + sgn*0.25, by, hz), (xo + sgn*0.95, by, hz), 0.75, ZINC, seg=6, up=(0, 1, 0))
+        sc.cyl((xi, by, hz), (xi - sgn*0.25, by, hz), 0.95, ZINC, seg=20, up=(0, 1, 0))
+        sc.cyl((xi - sgn*0.25, by, hz), (xi - sgn*1.05, by, hz), 0.75, ZINC, seg=6, up=(0, 1, 0))
 
 
 # ---------------- wall pull-up bar ----------------
 # Layout as built: the grip sits BETWEEN the two arms at their outer ends (it does not pass through or
 # stick out past them); each arm has a diagonal brace underneath from the wall tube. Joint hardware is
 # left out on purpose. Brace points are approximate.
-def pullup(name, model, arm, proj, vert, grip, gtxt, idx, brace_low, brace_top, alt=None, legend=None):
+def pullup(name, model, arm, proj, vert, grip, gtxt, idx, brace_low, brace_top, alt=None, legend=None, bw=6):
     sc = Scene(az=-44, el=14, front=True)
     xa = grip/2 + 0.6 + 1.5             # arm centre: inner faces sit 0.6 cm (one plate) past the grip ends
     sc.box(-xa-17, xa+17, -6, 0, -40, vert+12, WALL, layer=0)
-    hy = proj - 5; hz = vert - 3
+    hy = proj - 6; hz = vert - 3          # plates end flush with the arm end
     for sgn in (-1, 1):
         x = sgn*xa
         sc.box(x-3, x+3, 0, 3, 0, vert)                                  # wall tube 6 x 3
         sc.box(x-1.5, x+1.5, 3, proj, vert-6, vert)                      # arm 6 x 3 standing
-        sc.tube((x, 3, brace_low), (x, brace_top, vert-3), 3, 3, up=(1, 0, 0), caps=False)
+        sc.tube((x, 3, brace_low + bw/2), (x, brace_top, vert-3 - bw/2), bw, 3, up=(1, 0, 0), caps=False)
+        sc.logo((x+1.52, (3 + proj - 12)/2, vert-3), (0, 1, 0), (0, 0, -1), 3.6, color='#ffffff', op=.92)
         sandwich(sc, x, sgn, hy, hz, vert)
     sc.cyl((-xa+2.1, hy, hz), (xa-2.1, hy, hz), 1.6, up=(0, 1, 0))
     # gymnastic rings hanging from the grip, for scale (outer diameter 23.6 cm)
     R, r = (18 + 2.8)/2, 1.4
-    for rx in (-36, 36):
+    for rx in (-46, 46):
         cz = hz - 52
         ring = [(rx + R*math.sin(2*math.pi*i/48), hy, cz + R*math.cos(2*math.pi*i/48)) for i in range(48)]
         sc.pipe(ring, r, WOOD, seg=16, up=(0, 1, 0), closed=True)
@@ -246,24 +249,24 @@ def pullup(name, model, arm, proj, vert, grip, gtxt, idx, brace_low, brace_top, 
     n = lambda k, v: (v, A[k]) if k in A else v
     sc.dim((-xa-1.5, 0, vert), (-xa-1.5, proj, vert), (0, 0, 16), n('proj', str(proj)), 'البروز من الحائط')
     sc.dim((xa+3, 3, 0), (xa+3, 3, vert), (14, 0, 0), n('vert', str(vert)), 'الارتفاع على الحائط')
-    sc.dim((-xa+2.1, hy, hz), (xa-2.1, hy, hz), (0, 20, -6), n('grip', gtxt), 'طول المسكة', pos=.5)
-    sc.note((-36, hy, hz-52-R-1), -40, 60, 'حلقات جمباز معلّقة للمقارنة')
+    sc.dim((-xa+2.1, hy, hz), (xa-2.1, hy, hz), (0, 0, -12), n('grip', gtxt), 'طول المسكة', pos=.5)
+    if alt: sc.note((-46, hy, hz-52-R-1), -40, 60, 'حلقات جمباز معلّقة للمقارنة')
     specs = [(str(arm), 'CM', 'طول الذراع'), (str(proj), 'CM', 'البروز'), (str(vert), 'CM', 'الجزء العمودي'),
              (gtxt, 'CM', 'طول المسكة'), ('3.2', 'CM', 'قطر المسكة'), ('6×3', 'CM', 'مقطع الحديد')]
     if alt:
         specs = [('90 / 60', 'CM', 'طول الذراع'), ('93 / 63', 'CM', 'البروز'), ('70 / 50', 'CM', 'الجزء العمودي'),
                  ('3.2', 'CM', 'قطر المسكة'), ('6×3', 'CM', 'مقطع الحديد')]
-    d = Scene(az=-62, el=18, front=True)
-    d.box(xa-1.5, xa+1.5, hy-11, hy+7, vert-6, vert)
+    d = Scene(az=-68, el=14, front=True)
+    d.box(xa-1.5, xa+1.5, hy-12, hy+6, vert-6, vert)
     sandwich(d, xa, 1, hy, hz, vert)
     d.cyl((xa-9, hy, hz), (xa-2.1, hy, hz), 1.6, up=(0, 1, 0))
     H = 1600 if not alt else 1200
-    cx, cy, R = 1340, 360 if alt else 420, 118
-    extra = inset_svg(d, cx, cy, R, 'سندويشة المسكة: صفيحتان وبرغيان')
+    cx, cy, R = (1340, 360, 118) if alt else (290, 1130, 118)
+    extra = inset_svg(d, cx, cy, R, 'تثبيت المسكة: صفيحتان وبرغيان')
     SHEETS[name] = render(sc, 1600, H, model, 'عقلة الحائط', 'WALL PULL-UP BAR', specs, idx,
                           area=(150, 310, 1180, 930) if alt else (110, 300, 1490, 1300), legend=legend, extra=extra)
 
-pullup('home60', 'HOME 60', 60, 63, 50, 120, '120', '01', 10, 34)
+pullup('home60', 'HOME 60', 60, 63, 50, 120, '120', '01', 10, 34, bw=3)
 pullup('skill90', 'SKILL 90', 90, 93, 70, 130, '120–130', '02', 12.5, 55)
 pullup('pullup', 'SKILL 90', 90, 93, 70, 130, '120–130', '04', 12.5, 55,
        alt={'proj': '63', 'vert': '50', 'grip': '120'}, legend='الرقم الكبير: Skill 90   ·   الرقم الصغير: Home 60')
@@ -279,7 +282,7 @@ def plt(x0, L, D, H):
     sc.cyl((x0+4.4, 0, H-2), (x0+L-4.4, 0, H-2), 2, WOOD, up=(0, 1, 0))
     nv = norm((0, -sc.fwd[1], -sc.fwd[2])); vv = norm(cross((1, 0, 0), nv))
     if vv[2] > 0: vv = mul(vv, -1)
-    sc.logo((x0 + L/2, nv[1]*2.02, H-2 + nv[2]*2.02), (1, 0, 0), vv, 1.5 if L > 30 else 1.1)
+    sc.logo((x0 + L/2, nv[1]*2.02, H-2 + nv[2]*2.02), (1, 0, 0), vv, 2.0 if L > 30 else 1.4, shift=L*.2)
     sc.shadow(x0 + L/2, 0, L/2 + 4, D/2 + 6)
     sc.dim((x0, -D/2, 0), (x0+L, -D/2, 0), (0, -9, 0), str(L), 'الطول')
     sc.dim((x0+L, D/2, 0), (x0+L, D/2, H), (9, 0, 0), str(H), 'الارتفاع')
@@ -299,7 +302,7 @@ for y0 in (0, 34):
     shifted = [(y + y0, z) for y, z in side]
     sc.extrude_x(shifted, 0, 3.5, WOOD); sc.extrude_x(shifted, 26.5, 30, WOOD)
     sc.cyl((3.5, y0, 9), (26.5, y0, 9), 2, (226, 190, 140), up=(0, 1, 0))
-    sc.logo((-0.02, y0, 4.6), (0, 1, 0), (0, 0, -1), 2.1)
+    sc.logo((-0.02, y0, 4.2), (0, 1, 0), (0, 0, -1), 2.6, shift=1.8)
     sc.shadow(15, y0, 17, 10)
 sc.dim((0, -8, 0), (30, -8, 0), (0, -8, 0), '30', 'الطول')
 sc.dim((30, -8, 0), (30, 8, 0), (8, 0, 0), '16', 'العمق السفلي')
@@ -313,9 +316,13 @@ SHEETS['wood_parallettes'] = render(sc, 1600, 1200, 'WOOD PARALLETTES', 'بار�
 sc = Scene(az=30, el=16)
 def bars(cx, cy, span, base_len, H):
     legc = span - 4; R = 9; top = H - 2
+    ZINC = (176, 178, 182)
     for x in (cx - legc/2, cx + legc/2):
         sc.box(x-3, x+3, cy-base_len/2, cy+base_len/2, 0, 3)
-    path = [(cx - legc/2, cy, 3)]
+        sc.box(x-3, x+3, cy-6, cy+6, 3, 3.6, (92, 92, 98))           # 12 x 6 plate under the leg
+        for by in (cy-4.3, cy+4.3):
+            sc.cyl((x, by, 3.6), (x, by, 4.2), 0.75, ZINC, seg=6, up=(1, 0, 0))
+    path = [(cx - legc/2, cy, 3.6)]
     path.append((cx - legc/2, cy, top - R))
     for i in range(1, 9):
         a = math.pi - i*math.pi/2/8
@@ -323,7 +330,12 @@ def bars(cx, cy, span, base_len, H):
     for i in range(1, 9):
         a = math.pi/2 - i*math.pi/2/8
         path.append((cx + legc/2 - R + R*math.cos(a), cy, top - R + R*math.sin(a)))
-    path.append((cx + legc/2, cy, 3))
+    path.append((cx + legc/2, cy, 3.6))
+    nv = norm((-sc.fwd[0], -sc.fwd[1], 0)); vv = norm(cross((0, 0, 1), nv))
+    if sc.proj(add((0, 0, 0), vv))[0] < sc.proj((0, 0, 0))[0]: vv = mul(vv, -1)
+    lx = cx + legc/2
+    sc.logo((lx + nv[0]*2.03, cy + nv[1]*2.03, min(H*.42, H - 22)), (0, 0, 1), vv, 2.3 if H > 60 else 1.9,
+            color='#ffffff', op=.92, fixed=True)
     sc.pipe(path, 2, up=(0, 1, 0))
     sc.shadow(cx, cy, span/2 + 4, base_len/2 + 4)
     sc.dim((cx - span/2, cy - base_len/2, 0), (cx + span/2, cy - base_len/2, 0), (0, -10, 0), str(span), 'العرض الخارجي')
@@ -346,7 +358,10 @@ for x in (0, sp):
     sc.box(x-3, x+3, 0, 3, 0, 44)                       # wall tube
     sc.box(x-7.5, x+7.5, 0, 3, 44, 50)                  # T tube along the wall
     sc.cyl((x, 3, 47), (x, 73, 47), 2, up=(1, 0, 0))    # grip
-    sc.tube((x, 3, 11), (x, 40, 47), 3, 5, up=(1, 0, 0), caps=False)
+    sc.tube((x, 3, 11 + 3), (x, 40, 47 - 3), 6, 3, up=(1, 0, 0), caps=False)
+    t = norm((0, 37, 30)); vb = norm(cross(t, (1, 0, 0)))
+    if vb[2] > 0: vb = mul(vb, -1)
+    sc.logo((x + 1.52, 3 + 37*.5, 14 + 30*.5), t, vb, 3.6, color='#ffffff', op=.92)
 sc.dim((0, 0, 49), (0, 73, 49), (0, 0, 14), '73', 'البروز من الحائط')
 sc.dim((0, 73, 47), (sp, 73, 47), (0, 14, -6), '52–55', 'بين المسكتين', pos=.5)
 sc.dim((sp+7.5, 3, 0), (sp+7.5, 3, 50), (12, 0, 0), '50', 'الارتفاع تقريبًا')
@@ -369,7 +384,7 @@ R, r = (18 + 2.8)/2, 1.4
 for x0 in (0, 34):
     ring = [(x0 + R*math.sin(2*math.pi*i/48), 0, 40 + R*math.cos(2*math.pi*i/48)) for i in range(48)]
     sc.pipe(ring, r, WOOD, seg=18, up=(0, 1, 0), closed=True)
-    sc.logo((x0, -r - 0.02, 40 - R), (1, 0, 0), (0, 0, -1), 1.15)
+    sc.logo((x0, -r - 0.02, 40 - R), (1, 0, 0), (0, 0, -1), 1.35)
     sc.box(x0-2, x0+2, -0.4, 0.4, 40 + R + r, 92, STRAP)
     sc.box(x0-2.6, x0+2.6, -1.2, 1.2, 66, 71, BUCKLE)
 sc.dim((-R - r, 0, 40), (R + r, 0, 40), (0, 0, -20), '23.6', 'القطر الخارجي')
