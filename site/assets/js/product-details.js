@@ -147,6 +147,19 @@ function getProductFeatures(product, lang) {
       ]
     },
 
+    "full-wooden-parallettes": {
+      ar: [
+        {icon:"forest",title:"زان كامل",text:"خشب زان بالكامل بدون أي قطعة حديد، وقبضة مريحة للضغط والتثبيت والـ L-sit."},
+        {icon:"grid_view",title:"قاعدة ثابتة",text:"تصميم يساعد على الثبات أثناء تمارين التحكم."},
+        {icon:"straighten",title:"قياس واحد",text:"30 × 16 × 12 سم، زوج من قطعتين."}
+      ],
+      en: [
+        {icon:"forest",title:"Solid Beech",text:"All beech with no steel parts, a comfortable grip for push-ups, support holds and L-sits."},
+        {icon:"grid_view",title:"Stable Base",text:"Designed to support control and balance movements."},
+        {icon:"straighten",title:"One Size",text:"30 × 16 × 12 cm, sold as a pair."}
+      ]
+    },
+
     "wall-pull-up-bar": {
       ar: [
         {
@@ -222,9 +235,6 @@ function getProductFeatures(product, lang) {
     }
   };
 
-  if (product.id === "steel-wood-parallettes" || product.id === "full-wooden-parallettes") {
-    return custom["steel-wood-parallettes"][lang];
-  }
 
   return custom[product.id]?.[lang] || common[lang];
 }
