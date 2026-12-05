@@ -96,12 +96,12 @@ class Scene:
         s.dims.append((p0, p1, off, num, label, pos))
     def note(s, p, dx, dy, text):
         s.notes.append((p, dx, dy, text))
-    def logo(s, o, u, v, h, text='WATHBA', color='#4a2a12', op=.78, shift=0, fixed=False):
+    def logo(s, o, u, v, h, text='WATHBA', color='#4a2a12', op=.78, shift=0, fixed=False, top=False):
         """Put `text` (h cm tall) on the surface at o; u runs along the text, v points down the letters.
         Brown = burnt into wood, white = printed on steel. `shift` moves it along u (cm)."""
         if not fixed and s.proj(add(o, u))[0] < s.proj(o)[0]: u = mul(u, -1)
         o = add(o, mul(u, shift))
-        s.logos.append(((1, -s.depth(o) + 1.2), o, u, v, h, text, color, op))
+        s.logos.append(((2 if top else 1, -s.depth(o) + 1.2), o, u, v, h, text, color, op))
     def shadow(s, cx, cy, rx, ry):
         s.shadows.append((cx, cy, rx, ry))
 
@@ -301,7 +301,7 @@ def plt(x0, L, D, H):
     sc.cyl((x0+4.4, 0, H-2), (x0+L-4.4, 0, H-2), 2, WOOD, up=(0, 1, 0))
     nv = norm((0, -sc.fwd[1], -sc.fwd[2])); vv = norm(cross((1, 0, 0), nv))
     if vv[2] > 0: vv = mul(vv, -1)
-    sc.logo((x0 + L/2, nv[1]*2.02, H-2 + nv[2]*2.02), (1, 0, 0), vv, 2.0 if L > 30 else 1.4, shift=L*.2)
+    sc.logo((x0 + L/2, nv[1]*2.02, H-2 + nv[2]*2.02), (1, 0, 0), vv, 2.0 if L > 30 else 1.4, shift=L*.2, top=True)
     sc.shadow(x0 + L/2, 0, L/2 + 4, D/2 + 6)
     sc.dim((x0, -D/2, 0), (x0+L, -D/2, 0), (0, -9, 0), str(L), 'الطول')
     sc.dim((x0, 0, 0), (x0, 0, H), (-7, 0, 0), str(H), 'الارتفاع')
@@ -325,7 +325,7 @@ for y0 in (0, 34):
     sc.shadow(15, y0, 17, 10)
 sc.dim((0, -8, 0), (30, -8, 0), (0, -8, 0), '30', 'الطول')
 sc.dim((30, -8, 0), (30, 8, 0), (8, 0, 0), '16', 'العمق السفلي')
-sc.dim((0, -4, 12), (0, -4, 0), (-6, -4, 0), '12', 'الارتفاع')
+sc.dim((0, -4, 0), (0, -4, 12), (0, -9, 0), '12', 'الارتفاع')
 sc.dim((3.5, 0, 11), (26.5, 0, 11), (0, 0, 13), '23', 'المقبض الظاهر')
 SHEETS['wood_parallettes'] = render(sc, 1600, 1200, 'WOOD PARALLETTES', 'باراليتس خشب زان', 'SOLID BEECH · PAIR', [
     ('30×16×12', 'CM', 'المقاس'), ('8', 'CM', 'العمق العلوي'), ('3.5', 'CM', 'سماكة الجانب'), ('4', 'CM', 'قطر المقبض'), ('2', 'PCS', 'زوج')], '03',
