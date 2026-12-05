@@ -154,8 +154,8 @@ function wathbaGetMenuProducts() {
       id: product.id,
       ar: product.name?.ar || product.name?.en || product.id,
       en: product.name?.en || product.name?.ar || product.id,
-      images: product.images,
-      image: product.image || "assets/images/products/wall-pull-up-bar/1.webp"
+      images: product.cardImage ? [product.cardImage] : product.images,
+      image: product.cardImage?.src || product.image || "assets/images/products/wall-pull-up-bar/1.webp"
     }));
   }
 

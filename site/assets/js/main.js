@@ -116,13 +116,13 @@ function renderHomeProducts() {
 
             <img
               class="home-product-image w-full h-full object-cover"
-              src="${product.image}"
-              alt="${getProductImageAlt(product, currentLang)}"
-              ${getProductImageAttributes(product)}
+              src="${getProductCardView(product).image}"
+              alt="${getProductImageAlt(getProductCardView(product), currentLang)}"
+              ${getProductImageAttributes(getProductCardView(product))}
               onerror="this.style.display='none'; this.previousElementSibling.style.display='block';"
             />
 
-            ${getProductImageNotice(product, currentLang)}
+            ${getProductImageNotice(getProductCardView(product), currentLang)}
 
             <div class="home-product-overlay absolute inset-0 bg-background/20 backdrop-blur-[2px] flex flex-col justify-center items-center gap-4 px-5 text-center">
               ${getVariantPreview(product)}

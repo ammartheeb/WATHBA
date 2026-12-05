@@ -23,30 +23,6 @@
     "height": 900,
     "sha256": "31137885e2b501a86e59dbe82d4ae995aafaa481ab15a7f9e63dd87633c33e60"
   },
-  "assets/images/products/wall-mounted-dip-bars/1.webp": {
-    "srcset": "assets/images/optimized/146bdefe36f3-480.webp 480w, assets/images/products/wall-mounted-dip-bars/1.webp 800w",
-    "width": 800,
-    "height": 1200,
-    "sha256": "146bdefe36f31a88c7070484b834f3705802f75eb7112cb85672a8cab5be9969"
-  },
-  "assets/images/products/wall-mounted-dip-bars/2.webp": {
-    "srcset": "assets/images/optimized/31137885e2b5-480.webp 480w, assets/images/optimized/31137885e2b5-960.webp 960w, assets/images/products/wall-mounted-dip-bars/2.webp 1200w",
-    "width": 1200,
-    "height": 900,
-    "sha256": "31137885e2b501a86e59dbe82d4ae995aafaa481ab15a7f9e63dd87633c33e60"
-  },
-  "assets/images/products/freestanding-parallel-bars-small/1.webp": {
-    "srcset": "assets/images/optimized/71705dae19b2-480.webp 480w, assets/images/optimized/71705dae19b2-960.webp 960w, assets/images/products/freestanding-parallel-bars-small/1.webp 1200w",
-    "width": 1200,
-    "height": 800,
-    "sha256": "71705dae19b2733815a445abaec187fdd9a2bec5b65ba41be37c035e72a4f852"
-  },
-  "assets/images/products/freestanding-parallel-bars-small/2.webp": {
-    "srcset": "assets/images/optimized/ddfdc393d485-480.webp 480w, assets/images/optimized/ddfdc393d485-960.webp 960w, assets/images/products/freestanding-parallel-bars-small/2.webp 1200w",
-    "width": 1200,
-    "height": 675,
-    "sha256": "ddfdc393d485f32be826d576ae7e1d6b9335a0b1818c6f9646648ce0790c73c8"
-  },
   "assets/images/products/resistance-bands/1.webp": {
     "srcset": "assets/images/optimized/71705dae19b2-480.webp 480w, assets/images/optimized/71705dae19b2-960.webp 960w, assets/images/products/resistance-bands/1.webp 1200w",
     "width": 1200,
@@ -58,30 +34,6 @@
     "width": 1200,
     "height": 675,
     "sha256": "ddfdc393d485f32be826d576ae7e1d6b9335a0b1818c6f9646648ce0790c73c8"
-  },
-  "assets/images/products/freestanding-parallel-bars-large/1.webp": {
-    "srcset": "assets/images/optimized/ddfdc393d485-480.webp 480w, assets/images/optimized/ddfdc393d485-960.webp 960w, assets/images/products/freestanding-parallel-bars-large/1.webp 1200w",
-    "width": 1200,
-    "height": 675,
-    "sha256": "ddfdc393d485f32be826d576ae7e1d6b9335a0b1818c6f9646648ce0790c73c8"
-  },
-  "assets/images/products/freestanding-parallel-bars-large/2.webp": {
-    "srcset": "assets/images/optimized/146bdefe36f3-480.webp 480w, assets/images/products/freestanding-parallel-bars-large/2.webp 800w",
-    "width": 800,
-    "height": 1200,
-    "sha256": "146bdefe36f31a88c7070484b834f3705802f75eb7112cb85672a8cab5be9969"
-  },
-  "assets/images/products/full-wooden-parallettes/1.webp": {
-    "srcset": "assets/images/optimized/31137885e2b5-480.webp 480w, assets/images/optimized/31137885e2b5-960.webp 960w, assets/images/products/full-wooden-parallettes/1.webp 1200w",
-    "width": 1200,
-    "height": 900,
-    "sha256": "31137885e2b501a86e59dbe82d4ae995aafaa481ab15a7f9e63dd87633c33e60"
-  },
-  "assets/images/products/full-wooden-parallettes/2.webp": {
-    "srcset": "assets/images/optimized/71705dae19b2-480.webp 480w, assets/images/optimized/71705dae19b2-960.webp 960w, assets/images/products/full-wooden-parallettes/2.webp 1200w",
-    "width": 1200,
-    "height": 800,
-    "sha256": "71705dae19b2733815a445abaec187fdd9a2bec5b65ba41be37c035e72a4f852"
   },
   "assets/images/products/jump-rope/1.webp": {
     "srcset": "assets/images/optimized/71705dae19b2-480.webp 480w, assets/images/optimized/71705dae19b2-960.webp 960w, assets/images/products/jump-rope/1.webp 1200w",
@@ -103,42 +55,6 @@
   },
   "assets/images/products/hand-gripper/2.webp": {
     "srcset": "assets/images/optimized/146bdefe36f3-480.webp 480w, assets/images/products/hand-gripper/2.webp 800w",
-    "width": 800,
-    "height": 1200,
-    "sha256": "146bdefe36f31a88c7070484b834f3705802f75eb7112cb85672a8cab5be9969"
-  },
-  "assets/images/products/steel-wood-parallettes/1.webp": {
-    "srcset": "assets/images/optimized/146bdefe36f3-480.webp 480w, assets/images/products/steel-wood-parallettes/1.webp 800w",
-    "width": 800,
-    "height": 1200,
-    "sha256": "146bdefe36f31a88c7070484b834f3705802f75eb7112cb85672a8cab5be9969"
-  },
-  "assets/images/products/steel-wood-parallettes/2.webp": {
-    "srcset": "assets/images/optimized/31137885e2b5-480.webp 480w, assets/images/optimized/31137885e2b5-960.webp 960w, assets/images/products/steel-wood-parallettes/2.webp 1200w",
-    "width": 1200,
-    "height": 900,
-    "sha256": "31137885e2b501a86e59dbe82d4ae995aafaa481ab15a7f9e63dd87633c33e60"
-  },
-  "assets/images/products/wall-pull-up-bar/1.webp": {
-    "srcset": "assets/images/optimized/146bdefe36f3-480.webp 480w, assets/images/products/wall-pull-up-bar/1.webp 800w",
-    "width": 800,
-    "height": 1200,
-    "sha256": "146bdefe36f31a88c7070484b834f3705802f75eb7112cb85672a8cab5be9969"
-  },
-  "assets/images/products/wall-pull-up-bar/2.webp": {
-    "srcset": "assets/images/optimized/31137885e2b5-480.webp 480w, assets/images/optimized/31137885e2b5-960.webp 960w, assets/images/products/wall-pull-up-bar/2.webp 1200w",
-    "width": 1200,
-    "height": 900,
-    "sha256": "31137885e2b501a86e59dbe82d4ae995aafaa481ab15a7f9e63dd87633c33e60"
-  },
-  "assets/images/products/gymnastic-rings/1.webp": {
-    "srcset": "assets/images/optimized/ddfdc393d485-480.webp 480w, assets/images/optimized/ddfdc393d485-960.webp 960w, assets/images/products/gymnastic-rings/1.webp 1200w",
-    "width": 1200,
-    "height": 675,
-    "sha256": "ddfdc393d485f32be826d576ae7e1d6b9335a0b1818c6f9646648ce0790c73c8"
-  },
-  "assets/images/products/gymnastic-rings/2.webp": {
-    "srcset": "assets/images/optimized/146bdefe36f3-480.webp 480w, assets/images/products/gymnastic-rings/2.webp 800w",
     "width": 800,
     "height": 1200,
     "sha256": "146bdefe36f31a88c7070484b834f3705802f75eb7112cb85672a8cab5be9969"
@@ -202,5 +118,59 @@
     "width": 512,
     "height": 512,
     "sha256": "892efed0d8d4a9be760863b562be6112eaa2b058e60efae9dbb63c20f210f11b"
+  },
+  "assets/images/products/wall-pull-up-bar/1.webp": {
+    "srcset": "assets/images/drawings/pullup-800-v6.webp 800w, assets/images/products/wall-pull-up-bar/1.webp 1600w",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "1459a2c0551c01429618b16b292c78c22909978816950f5e201fbbcf1f38b7ab"
+  },
+  "assets/images/products/wall-pull-up-bar/2.webp": {
+    "srcset": "assets/images/drawings/skill90-720-v6.webp 720w, assets/images/products/wall-pull-up-bar/2.webp 1400w",
+    "width": 1400,
+    "height": 1400,
+    "sha256": "3dc38e3667a2f292a00c991912b749473b48f588b6febfdc53f75ea09e0235ad"
+  },
+  "assets/images/products/wall-pull-up-bar/3.webp": {
+    "srcset": "assets/images/drawings/home60-720-v6.webp 720w, assets/images/products/wall-pull-up-bar/3.webp 1400w",
+    "width": 1400,
+    "height": 1400,
+    "sha256": "93e11faedbd735e399a7048ec872a73c9d1233f0147929f85bd22b9939b8036e"
+  },
+  "assets/images/products/wall-mounted-dip-bars/1.webp": {
+    "srcset": "assets/images/drawings/wall-dips-800-v6.webp 800w, assets/images/products/wall-mounted-dip-bars/1.webp 1600w",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "d3b90008a59cb0f5c5acbc45c21039d99dd0787f52569aae5b4b3c896c8b4427"
+  },
+  "assets/images/products/steel-wood-parallettes/1.webp": {
+    "srcset": "assets/images/drawings/parallettes-800-v6.webp 800w, assets/images/products/steel-wood-parallettes/1.webp 1600w",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "0673fea070661e46cdec652da236b576a9638693342df19b3016ae0121c1683a"
+  },
+  "assets/images/products/full-wooden-parallettes/1.webp": {
+    "srcset": "assets/images/drawings/wood-parallettes-800-v6.webp 800w, assets/images/products/full-wooden-parallettes/1.webp 1600w",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "d526d6908a9555fa29e1c60749c04d2cae35a29640bd1994a81782cf8ae5cbef"
+  },
+  "assets/images/products/gymnastic-rings/1.webp": {
+    "srcset": "assets/images/drawings/rings-800-v6.webp 800w, assets/images/products/gymnastic-rings/1.webp 1600w",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "c7ec6c1dbd79601c4c20c8e081484da6a827b6365af6d3d4d51e57c4e44afb7e"
+  },
+  "assets/images/products/freestanding-parallel-bars-large/1.webp": {
+    "srcset": "assets/images/drawings/floor-bars-800-v6.webp 800w, assets/images/products/freestanding-parallel-bars-large/1.webp 1600w",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "129302a2f58cef896365ba443aeafd369c86b727c4aa39cba44ad8cd9dc022ed"
+  },
+  "assets/images/products/freestanding-parallel-bars-small/1.webp": {
+    "srcset": "assets/images/drawings/floor-bars-800-v6.webp 800w, assets/images/products/freestanding-parallel-bars-small/1.webp 1600w",
+    "width": 1600,
+    "height": 1200,
+    "sha256": "129302a2f58cef896365ba443aeafd369c86b727c4aa39cba44ad8cd9dc022ed"
   }
 }

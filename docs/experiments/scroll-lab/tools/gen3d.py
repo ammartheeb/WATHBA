@@ -1,10 +1,14 @@
 """WATHBA customer drawings, v2: shaded 3/4 views of the products on warm paper.
 Only overall sizes published in content/product-facts.json are labelled. No welds, bolts, plates,
 holes or brace positions: the brace and joints are drawn as generic shapes without numbers.
-Usage: python3 gen3d.py OUTDIR  -> OUTDIR/<name>.html (rendered by render.js)"""
+Usage: python3 gen3d.py OUTDIR  -> OUTDIR/<name>.html (rendered by render.js)
+       python3 gen3d.py OUTDIR --cards  -> square 1200 x 1200 card versions: the product and its
+       dimension lines only (no title, specs strip, notes or insets), used as product-card images."""
 import math, os, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'svg3'
+CARD = '--cards' in sys.argv[2:]
+CARD_AREA = (200, 140, 1000, 1060)   # wide side margins: dimension labels sit outside the fitted box
 os.makedirs(OUT, exist_ok=True)
 
 PAPER = '#f1efea'; INK = '#151515'; GREY = '#7d7a74'; RULE = '#cfcac0'
@@ -108,6 +112,7 @@ class Scene:
 def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;')
 
 def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''):
+    if CARD: W, H, area, legend, extra = 1200, 1200, CARD_AREA, None, ''
     ax0, ay0, ax1, ay1 = area or (110, 250, W-110, H-300)
     pts = [sc.proj(p) for _, ps, *_ in sc.faces for p in ps]
     for p0, p1, off, *_ in sc.dims:
@@ -160,7 +165,7 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''
         alt_t = f'<tspan font-size="30" fill="{GREY}" dx="8">/ {esc(alt)}</tspan>' if alt else ''
         out.append(f'<text x="{c[0]:.1f}" y="{c[1]+6:.1f}" font-family="Anton" font-size="50" fill="{INK}" text-anchor="middle" {halo}>{esc(num)}{alt_t}</text>')
         out.append(f'<text x="{c[0]:.1f}" y="{c[1]+33:.1f}" font-family="Noto Sans Arabic" font-size="20" font-weight="600" fill="{GREY}" text-anchor="middle" direction="rtl" {halo}>{esc(label)}</text>')
-    for p, dx, dy, text in sc.notes:
+    for p, dx, dy, text in ([] if CARD else sc.notes):
         a = T(p); b = (a[0]+dx, a[1]+dy)
         out.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="3.5" fill="{INK}"/><path d="M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f} h{(26 if dx >= 0 else -26)}" stroke="{INK}" stroke-width="1" fill="none"/>')
         tx = b[0] + (32 if dx >= 0 else -32)
@@ -184,6 +189,7 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''
              f'<text x="80" y="{H-46}" font-family="Anton" font-size="22" fill="{GREY}" letter-spacing="2">{esc(idx)}</text>']
     if legend: head.append(f'<text x="80" y="236" font-family="Noto Sans Arabic" font-size="20" font-weight="600" fill="{GREY}" text-anchor="end" direction="rtl">{esc(legend)}</text>')
     defs = '<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>'
+    if CARD: head, foot = head[:1], []
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{defs}'
             + ''.join(head) + ''.join(out) + extra + ''.join(foot) + '</svg>')
 
@@ -365,6 +371,13 @@ sc.note((-40, 0, 60), -40, -60, 'ماسورة بقطر 4 سم')
 SHEETS['floor_bars'] = render(sc, 1600, 1200, 'FLOOR BARS', 'المتوازي الأرضي', 'LARGE · SMALL · DETACHABLE', [
     ('103.6', 'CM', 'ارتفاع الكبير'), ('43.6', 'CM', 'ارتفاع الصغير'), ('55 / 50', 'CM', 'طول القاعدة'), ('4', 'CM', 'قطر الماسورة'), ('6×3', 'CM', 'مقطع القاعدة')], '05',
     area=(150, 250, 1450, 930))
+
+# Card versions show one size each, so the small and large product cards are not confused.
+if CARD:
+    for key, args in (('floor_bars_large', (0, 0, 84, 55, 103.6)), ('floor_bars_small', (0, 0, 69, 50, 43.6))):
+        sc = Scene(az=30, el=16)
+        bars(*args)
+        SHEETS[key] = render(sc, 0, 0, '', '', '', [('', '', '')], '')
 
 # ---------------- wall dip bars ----------------
 # Two separate sides, each: wall tube 44 + a T tube on top, a Ø4 grip straight out from the wall

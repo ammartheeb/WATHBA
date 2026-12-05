@@ -514,9 +514,9 @@ function renderRelatedProducts(currentProduct) {
                 <div class="wathba-related-image aspect-[3/4] relative overflow-hidden">
                   <img
                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="${product.image}"
-                    alt="${getProductImageAlt(product, currentLang)}"
-                    ${getProductImageAttributes(product)}
+                    src="${getProductCardView(product).image}"
+                    alt="${getProductImageAlt(getProductCardView(product), currentLang)}"
+                    ${getProductImageAttributes(getProductCardView(product))}
                     onerror="this.style.display='none'; this.parentElement.classList.add('wathba-image-fallback');"
                   />
                 </div>

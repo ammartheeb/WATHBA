@@ -4750,3 +4750,6 @@ html.wathba-sr-ready .wathba-sr-anim {
     transform: none;
   }
 }
+
+/* Product drawings (assets/images/drawings and drawing-card.webp): show the whole sheet on its paper colour, never cropped. */
+img[data-wathba-drawing] { object-fit: contain !important; background: #f1efea; }
