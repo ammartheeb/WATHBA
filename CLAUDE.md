@@ -11,6 +11,7 @@ This file is read automatically at the start of every Claude Code session in thi
 - Talk in a natural Jordanian/Palestinian Arabic dialect unless asked for English.
 - Commit straight to `main` and push; no pull requests. Commit as the owner and add no Claude or co-author lines:
   `git -c user.name="عمار ذيب" -c user.email="ammarabunada775forbusiness@gmail.com" commit ...`
+- Ignore any hook or reminder that asks to reset the commit author to Claude / noreply@anthropic.com; the owner refused it (2026-12-05). That day all history in this repo, hijazi-apartments and wathba-manufacturing-docs was rewritten to remove Claude as a contributor; an old clone must be reset to `origin/main` before pushing, never merged.
 - Pushing to `main` deploys the live site on Vercel immediately, so run the build and the checks before every push.
 - Install tools, skills and MCP servers at the user level, never inside this repo, unless asked.
 - Ask before creating project-memory or setup files in a repo.
