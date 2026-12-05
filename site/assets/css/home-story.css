@@ -38,7 +38,7 @@
   --pw: min(56vw, 29svh);
   --pt: calc(var(--ws-nav) + 40vw + var(--pw) * .52 + 30px);
 }
-@media (min-width: 900px) { .ws-hero .ws-stage { --pw: min(25vw, 50svh); --pt: calc(50% + var(--ws-nav) * .35); } }
+@media (min-width: 900px) { .ws-hero .ws-stage { --pw: min(30vw, 58svh); --ring: 1.75; --pt: calc(50% + var(--ws-nav) * .35); } }
 
 .ws-guides { position: absolute; inset: 0; pointer-events: none; color: var(--ws-graphite); direction: ltr; }
 .ws-guides span { position: absolute; background: currentColor; }
@@ -48,7 +48,7 @@
 .ws-g-v.b { left: calc(50% + var(--pw) / 2); transition-delay: .15s; }
 .ws-g-h.a { top: calc(var(--pt) - var(--pw) * .52); }
 .ws-g-h.b { top: calc(var(--pt) + var(--pw) * .52); transition-delay: .45s; }
-.ws-g-ring { top: var(--pt); left: 50%; width: calc(var(--pw) * 2.1); aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; background: none !important; transform: translate(-50%, -50%) scale(calc(.9 + var(--ld, 0) * .1)); opacity: calc(var(--ld, 0) * .7); transition: opacity 2.4s ease 1s, transform 2.4s var(--ws-ease) 1s; }
+.ws-g-ring { top: var(--pt); left: 50%; width: calc(var(--pw) * var(--ring, 2.1)); aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; background: none !important; transform: translate(-50%, -50%) scale(calc(.9 + var(--ld, 0) * .1)); opacity: calc(var(--ld, 0) * .7); transition: opacity 2.4s ease 1s, transform 2.4s var(--ws-ease) 1s; }
 .ws-dim-tag { position: absolute; top: calc(var(--pt) - var(--pw) * .52 - 22px); left: calc(50% + var(--pw) / 2 + 10px); font: 500 11px/1 "Be Vietnam Pro", sans-serif; letter-spacing: .06em; color: var(--ws-ink-3); opacity: var(--ld, 0); transition: opacity 1s 1.4s; white-space: nowrap; direction: ltr; }
 @media (max-width: 899px) { .ws-dim-tag { display: none; } }
 

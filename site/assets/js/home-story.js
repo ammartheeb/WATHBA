@@ -109,23 +109,31 @@
   }
 
   /* Drawing viewer. */
+  /* Drawing viewer: built in idle time so the first click only fills it in and opens it; the large
+     image decodes off the main thread (a click that waited for it measured ~200 ms on a slow phone). */
   var dialog = null;
+  function buildDialog() {
+    if (dialog || typeof HTMLDialogElement !== "function") return dialog;
+    dialog = document.createElement("dialog");
+    dialog.className = "ws-lb";
+    dialog.setAttribute("aria-label", en ? "Drawing" : "المخطط");
+    dialog.innerHTML = '<div class="bar"><span></span><button type="button" aria-label="' + (en ? "Close" : "إغلاق") +
+      '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img alt="" decoding="async">';
+    document.body.appendChild(dialog);
+    dialog.querySelector("button").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    return dialog;
+  }
+  if (window.requestIdleCallback) requestIdleCallback(buildDialog, {timeout: 4000});
+  else setTimeout(buildDialog, 2000);
   function openFull(el) {
-    if (!dialog) {
-      if (typeof HTMLDialogElement !== "function") return;
-      dialog = document.createElement("dialog");
-      dialog.className = "ws-lb";
-      dialog.setAttribute("aria-label", en ? "Drawing" : "المخطط");
-      dialog.innerHTML = '<div class="bar"><span></span><button type="button" aria-label="' + (en ? "Close" : "إغلاق") +
-        '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img alt="">';
-      document.body.appendChild(dialog);
-      dialog.querySelector("button").addEventListener("click", function () { dialog.close(); });
-      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
-    }
+    if (!buildDialog()) return;
     var img = el.querySelector("img");
-    dialog.querySelector("img").src = el.getAttribute("data-ws-full");
-    dialog.querySelector("img").alt = img ? img.alt : "";
-    dialog.querySelector(".bar span").textContent = img ? img.alt : "";
+    var big = dialog.querySelector("img");
+    var label = img ? img.alt : "";
+    dialog.querySelector(".bar span").textContent = label;
+    big.alt = label;
+    big.src = el.getAttribute("data-ws-full");
     dialog.showModal();
   }
   story.addEventListener("click", function (e) {
