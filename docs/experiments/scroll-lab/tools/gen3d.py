@@ -189,6 +189,20 @@ def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''
 
 SHEETS = {}
 
+def brace(sc, x, a, b, w, t, ycut, zcut):
+    """Flat brace in the y-z plane, w wide in that plane and t thick across x. The lower end is cut square
+    against the wall tube (y = ycut), the upper end flat under the arm or grip (z = zcut), like the real joint."""
+    dy, dz = b[0]-a[0], b[1]-a[1]; L = math.hypot(dy, dz); dy, dz = dy/L, dz/L
+    ny, nz = -dz, dy
+    pts = []
+    for o, cut in ((-w/2, 'y'), (w/2, 'y'), (w/2, 'z'), (-w/2, 'z')):
+        py, pz = a[0] + ny*o, a[1] + nz*o
+        k = (ycut - py)/dy if cut == 'y' else (zcut - pz)/dz
+        pts.append((py + dy*k, pz + dz*k))
+    sc.extrude_x(pts, x - t/2, x + t/2, STEEL)
+    return (dy, dz)
+
+
 def inset_svg(sc, cx, cy, R, title):
     """Faces of `sc` fitted inside a circle: a close-up detail."""
     pts = [sc.proj(p) for _, ps, *_ in sc.faces for p in ps]
@@ -211,12 +225,16 @@ def sandwich(sc, x, sgn, hy, hz, vert, stub=True):
     xi0, xi1 = sorted((x - sgn*1.5, x - sgn*2.1)); xo0, xo1 = sorted((x + sgn*1.5, x + sgn*2.1))
     sc.box(xi0, xi1, hy-6, hy+6, vert-6, vert, PLATE)            # 12 x 6 plates, flush with the arm
     sc.box(xo0, xo1, hy-6, hy+6, vert-6, vert, PLATE)
-    for by in (hy-3.8, hy+3.8):
-        xo = x + sgn*2.1; xi = x - sgn*2.1
-        sc.cyl((xo, by, hz), (xo + sgn*0.25, by, hz), 0.95, ZINC, seg=20, up=(0, 1, 0))
-        sc.cyl((xo + sgn*0.25, by, hz), (xo + sgn*0.95, by, hz), 0.75, ZINC, seg=6, up=(0, 1, 0))
-        sc.cyl((xi, by, hz), (xi - sgn*0.25, by, hz), 0.95, ZINC, seg=20, up=(0, 1, 0))
-        sc.cyl((xi - sgn*0.25, by, hz), (xi - sgn*1.05, by, hz), 0.75, ZINC, seg=6, up=(0, 1, 0))
+    # bolt heads/nuts: keep only those on the faces the camera sees, drawn over their plate
+    for by in (hy-4.2, hy+4.2):
+        for side in (1, -1):                       # 1 = outer plate (head), -1 = inner plate (nut)
+            d = sgn*side
+            if dot((d, 0, 0), sc.fwd) >= 0: continue
+            xf = x + d*2.1
+            n0 = len(sc.faces)
+            sc.cyl((xf, by, hz), (xf + d*0.25, by, hz), 0.95, ZINC, seg=20, up=(0, 1, 0))
+            sc.cyl((xf + d*0.25, by, hz), (xf + d*(0.95 if side == 1 else 1.05), by, hz), 0.75, ZINC, seg=6, up=(0, 1, 0))
+            sc.faces[n0:] = [((2, f[0][1]),) + f[1:] for f in sc.faces[n0:]]
 
 
 # ---------------- wall pull-up bar ----------------
@@ -232,9 +250,10 @@ def pullup(name, model, arm, proj, vert, grip, gtxt, idx, brace_low, brace_top, 
         x = sgn*xa
         sc.box(x-3, x+3, 0, 3, 0, vert)                                  # wall tube 6 x 3
         sc.box(x-1.5, x+1.5, 3, proj, vert-6, vert)                      # arm 6 x 3 standing
-        sc.tube((x, 3, brace_low + bw/2), (x, brace_top, vert-3 - bw/2), bw, 3, up=(1, 0, 0), caps=False)
-        sc.logo((x+1.52, (3 + proj - 12)/2, vert-3), (0, 1, 0), (0, 0, -1), 3.6, color='#ffffff', op=.92)
+        brace(sc, x, (3, brace_low), (brace_top, vert-6), bw, 3, 3, vert-6)
         sandwich(sc, x, sgn, hy, hz, vert)
+    near = min((-xa, xa), key=lambda x: sc.depth((x, proj/2, vert)))
+    sc.logo((near+1.52, (3 + proj - 12)/2, vert-3), (0, 1, 0), (0, 0, -1), 3.6, color='#ffffff', op=.92)
     sc.cyl((-xa+2.1, hy, hz), (xa-2.1, hy, hz), 1.6, up=(0, 1, 0))
     # gymnastic rings hanging from the grip, for scale (outer diameter 23.6 cm)
     R, r = (18 + 2.8)/2, 1.4
@@ -285,8 +304,8 @@ def plt(x0, L, D, H):
     sc.logo((x0 + L/2, nv[1]*2.02, H-2 + nv[2]*2.02), (1, 0, 0), vv, 2.0 if L > 30 else 1.4, shift=L*.2)
     sc.shadow(x0 + L/2, 0, L/2 + 4, D/2 + 6)
     sc.dim((x0, -D/2, 0), (x0+L, -D/2, 0), (0, -9, 0), str(L), 'الطول')
-    sc.dim((x0+L, D/2, 0), (x0+L, D/2, H), (9, 0, 0), str(H), 'الارتفاع')
-    if H > 20: sc.dim((x0, -D/2, 0), (x0, D/2, 0), (-8, 0, 0), str(D), 'عمق القاعدة', pos=.5)
+    sc.dim((x0, 0, 0), (x0, 0, H), (-7, 0, 0), str(H), 'الارتفاع')
+    if H > 20: sc.dim((x0+L, -D/2, 0), (x0+L, D/2, 0), (9, 0, 0), str(D), 'عمق القاعدة', pos=.5)
 plt(0, 25, 16, 10)
 plt(48, 50, 25, 10)
 plt(124, 50, 35, 30)
@@ -339,7 +358,7 @@ def bars(cx, cy, span, base_len, H):
     sc.pipe(path, 2, up=(0, 1, 0))
     sc.shadow(cx, cy, span/2 + 4, base_len/2 + 4)
     sc.dim((cx - span/2, cy - base_len/2, 0), (cx + span/2, cy - base_len/2, 0), (0, -10, 0), str(span), 'العرض الخارجي')
-    sc.dim((cx + legc/2 + 3, cy + base_len/2, 0), (cx + legc/2 + 3, cy + base_len/2, H), (10, 0, 0), ('%g' % H), 'الارتفاع')
+    sc.dim((cx + legc/2 + 3, cy, 0), (cx + legc/2 + 3, cy, H), (16, 0, 0), ('%g' % H), 'الارتفاع', pos=.55)
 bars(0, 0, 84, 55, 103.6)
 bars(112, -10, 69, 50, 43.6)
 sc.note((-40, 0, 60), -40, -60, 'ماسورة بقطر 4 سم')
@@ -358,10 +377,11 @@ for x in (0, sp):
     sc.box(x-3, x+3, 0, 3, 0, 44)                       # wall tube
     sc.box(x-7.5, x+7.5, 0, 3, 44, 50)                  # T tube along the wall
     sc.cyl((x, 3, 47), (x, 73, 47), 2, up=(1, 0, 0))    # grip
-    sc.tube((x, 3, 11 + 3), (x, 40, 47 - 3), 6, 3, up=(1, 0, 0), caps=False)
-    t = norm((0, 37, 30)); vb = norm(cross(t, (1, 0, 0)))
-    if vb[2] > 0: vb = mul(vb, -1)
-    sc.logo((x + 1.52, 3 + 37*.5, 14 + 30*.5), t, vb, 3.6, color='#ffffff', op=.92)
+    brace(sc, x, (3, 11), (40, 45.3), 6, 3, 3, 45.3)
+near = min((0, sp), key=lambda x: sc.depth((x, 20, 30)))
+t = norm((0, 37, 34.3)); vb = norm(cross(t, (1, 0, 0)))
+if vb[2] > 0: vb = mul(vb, -1)
+sc.logo((near + 1.52, 3 + 37*.5, 11 + 34.3*.5), t, vb, 3.6, color='#ffffff', op=.92)
 sc.dim((0, 0, 49), (0, 73, 49), (0, 0, 14), '73', 'البروز من الحائط')
 sc.dim((0, 73, 47), (sp, 73, 47), (0, 14, -6), '52–55', 'بين المسكتين', pos=.5)
 sc.dim((sp+7.5, 3, 0), (sp+7.5, 3, 50), (12, 0, 0), '50', 'الارتفاع تقريبًا')
