@@ -254,20 +254,31 @@ html:has([data-ws-story]) { overflow-y: auto !important; }
   .ws-fragments { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 215px), transparent calc(100% - 175px));
     mask-image: linear-gradient(to bottom, #000 calc(100% - 215px), transparent calc(100% - 175px)); }
   /* !important: the desktop positions are inline custom properties, which otherwise win. */
-  .ws-frag { top: var(--pt); --x: var(--xm) !important; --y: var(--ym) !important; --tx: calc(var(--xm) * .3) !important; --ty: calc(var(--ym) * .3) !important; }
-  .ws-frag:nth-child(3), .ws-frag:nth-child(7), .ws-frag:nth-child(12), .ws-frag:nth-child(15) { display: none; }
-  .ws-frag:nth-child(1)  { --xm: -29vw; --ym: -22vw; }
-  .ws-frag:nth-child(2)  { --xm: -32vw; --ym: -10vw; }
-  .ws-frag:nth-child(4)  { --xm: -31vw; --ym: 6vw; }
-  .ws-frag:nth-child(10) { --xm: -29vw; --ym: 21vw; }
-  .ws-frag:nth-child(9)  { --xm: 31vw;  --ym: -22vw; }
-  .ws-frag:nth-child(5)  { --xm: 32vw;  --ym: -10vw; }
-  .ws-frag:nth-child(14) { --xm: 31vw;  --ym: 6vw; }
-  .ws-frag:nth-child(11) { --xm: 30vw;  --ym: 21vw; }
-  .ws-frag:nth-child(18) { --xm: 0vw;   --ym: -21vw; }
+  .ws-frag { top: var(--pt); --x: var(--xm) !important; --y: calc(var(--ym) * var(--sp, 1)) !important; --tx: calc(var(--xm) * .3) !important; --ty: calc(var(--ym) * var(--sp, 1) * .3) !important; }
   .ws-k-ar { font-size: 16px; }
   .ws-k-display, .ws-k-outline { font-size: 22px; }
   .ws-k-pill { font-size: 13px; padding: 8px 11px; }
+  /* Round 2 (owner, 2026-12-07): scattered like the desktop, not in rows; sizes and tilts vary. */
+  .ws-frag:nth-child(7) { display: none; }
+  .ws-frag:nth-child(1)  { --xm: -27vw; --ym: -24vw; }
+  .ws-frag:nth-child(18) { --xm: 6vw;   --ym: -25vw; }
+  .ws-frag:nth-child(9)  { --xm: 34vw;  --ym: -17vw; }
+  .ws-frag:nth-child(2)  { --xm: -33vw; --ym: -9vw; }
+  .ws-frag:nth-child(5)  { --xm: 31vw;  --ym: -3vw; }
+  .ws-frag:nth-child(4)  { --xm: -31vw; --ym: 5vw; }
+  .ws-frag:nth-child(12) { --xm: 30vw;  --ym: 10vw; }
+  .ws-frag:nth-child(10) { --xm: -26vw; --ym: 19vw; }
+  .ws-frag:nth-child(14) { --xm: 33vw;  --ym: 22vw; }
+  .ws-frag:nth-child(11) { --xm: 7vw;   --ym: 25vw; }
+  .ws-frag:nth-child(3)  { --xm: 27vw;  --ym: 35vw; }
+  .ws-frag:nth-child(15) { --xm: -22vw; --ym: 33vw; }
+  .ws-frag:nth-child(1) { font-size: 18px; }
+  .ws-frag:nth-child(9) { font-size: 27px; }
+  .ws-frag:nth-child(4) { font-size: 25px; }
+  .ws-frag:nth-child(14) { font-size: 20px; }
+  .ws-frag:nth-child(10) { font-size: 17px; }
+  .ws-frag:nth-child(12) { font-size: 9px; }
+  .ws-frag:nth-child(3), .ws-frag:nth-child(15) { font-size: 14px; }
 }
 /* Short phones (iPhone SE and similar): smaller headline and drawing so the drawing clears the text block. */
 @media (max-width: 899px) and (max-height: 760px) {
@@ -279,5 +290,55 @@ html:has([data-ws-story]) { overflow-y: auto !important; }
     mask-image: linear-gradient(to bottom, #000 calc(100% - 250px), transparent calc(100% - 215px)); }}
 /* Very short phones (iPhone SE): the bottom row would run into the text under the hero. */
 @media (max-width: 899px) and (max-height: 600px) {
-  .ws-frag:nth-child(10), .ws-frag:nth-child(11) { display: none; }
+  .ws-frag:nth-child(10), .ws-frag:nth-child(11), .ws-frag:nth-child(14) { display: none; }
+}
+/* Only tall phones have room under the drawing for the two lowest words. */
+@media (max-width: 899px) and (max-height: 699px) {
+  .ws-frag:nth-child(3), .ws-frag:nth-child(15) { display: none; }
+}
+/* --sp spreads the scatter vertically with the screen height: tighter on short phones, wider on tall ones. */
+@media (max-width: 899px) and (max-height: 600px) { .ws-frag { --sp: .86; } }
+@media (max-width: 899px) and (min-height: 780px) { .ws-frag { --sp: 1.3; } }
+/* Browse-products button (owner, 2026-12-07): larger, with Dheeb in a round window. The art is only
+   cropped by CSS (never redrawn or mirrored) and Dheeb stays on the viewer's left in both languages.
+   On tap he leaps (وثبة) and the arrow moves forward before the products page opens. */
+.ws-cta > a.ws-browse { padding: 6px 26px 6px 6px !important; min-height: 66px; font-size: 20px !important; }
+.ws-browse { direction: ltr; position: relative; display: inline-flex; align-items: center; gap: 14px;
+  background: #fff; color: #111; border-radius: 999px; font-family: Anton, "Noto Kufi Arabic", sans-serif;
+  text-transform: uppercase; letter-spacing: .02em; line-height: 1; text-decoration: none;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.55);
+  transition: transform .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color: transparent; }
+.ws-browse:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(255,255,255,.16), 0 18px 40px rgba(0,0,0,.6); }
+.ws-browse:active { transform: scale(.97); }
+.ws-browse:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.ws-browse-pic { position: relative; flex: none; width: 54px; height: 54px; border-radius: 50%; overflow: hidden; background: #000;
+  transition: transform .2s ease; }
+.ws-browse-pic img { position: absolute; width: 223%; max-width: none; height: auto; left: -62%; top: -27%;
+  transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+.ws-browse:hover .ws-browse-pic img { transform: translateY(-4%); }
+.ws-browse-label { white-space: nowrap; }
+.ws-browse-arrow { width: 24px; height: 24px; flex: none; transition: transform .25s ease; }
+.ws-browse:hover .ws-browse-arrow { transform: translateX(4px); }
+html[dir="rtl"] .ws-browse-arrow { order: 1; transform: scaleX(-1); }
+html[dir="rtl"] .ws-browse-label { order: 2; font-family: "Noto Kufi Arabic", sans-serif; font-weight: 800; text-transform: none; }
+html[dir="rtl"] .ws-browse:hover .ws-browse-arrow { transform: scaleX(-1) translateX(4px); }
+.ws-browse::after { content: ""; position: absolute; left: 6px; top: 6px; width: 54px; height: 54px; border-radius: 50%;
+  border: 2px solid #fff; opacity: 0; pointer-events: none; }
+.ws-browse.is-leaping .ws-browse-pic { animation: ws-pic-bounce .55s ease; }
+.ws-browse.is-leaping .ws-browse-pic img { animation: ws-leap .55s cubic-bezier(.3, .7, .4, 1); }
+.ws-browse.is-leaping .ws-browse-arrow { animation: ws-arrow .55s ease forwards; }
+html[dir="rtl"] .ws-browse.is-leaping .ws-browse-arrow { animation-name: ws-arrow-rtl; }
+.ws-browse.is-leaping::after { animation: ws-ring .55s ease-out; }
+@keyframes ws-leap { 0% { transform: none; } 25% { transform: translateY(10%) scaleY(.93); } 60% { transform: translateY(-42%); } 100% { transform: none; } }
+@keyframes ws-pic-bounce { 0%, 100% { transform: none; } 25% { transform: scale(.92); } 60% { transform: scale(1.12) rotate(-6deg); } }
+@keyframes ws-arrow { 50% { transform: translateX(10px); } 100% { transform: translateX(6px); } }
+@keyframes ws-arrow-rtl { 50% { transform: scaleX(-1) translateX(10px); } 100% { transform: scaleX(-1) translateX(6px); } }
+@keyframes ws-ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
+@media (max-width: 899px) {
+  .ws-cta > a.ws-browse { order: -1; flex: 1 1 100%; justify-content: flex-start; gap: 16px; font-size: 19px !important; padding: 5px 22px 5px 5px !important; min-height: 62px; }
+  .ws-browse-pic, .ws-browse::after { width: 52px; height: 52px; }
+  .ws-browse::after { left: 5px; top: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-browse, .ws-browse *, .ws-browse::after { animation: none !important; transition: none !important; }
 }

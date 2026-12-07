@@ -150,10 +150,10 @@
     "sha256": "0673fea070661e46cdec652da236b576a9638693342df19b3016ae0121c1683a"
   },
   "assets/images/products/full-wooden-parallettes/1.webp": {
-    "srcset": "assets/images/drawings/wood-parallettes-800-v6.webp 800w, assets/images/products/full-wooden-parallettes/1.webp 1600w",
+    "srcset": "assets/images/drawings/wood-parallettes-800-v7.webp 800w, assets/images/products/full-wooden-parallettes/1.webp 1600w",
     "width": 1600,
     "height": 1200,
-    "sha256": "d526d6908a9555fa29e1c60749c04d2cae35a29640bd1994a81782cf8ae5cbef"
+    "sha256": "8e2ff67429d83764f0e5da24157763440338fc15a1f10a75fcafc389e06cb5ca"
   },
   "assets/images/products/gymnastic-rings/1.webp": {
     "srcset": "assets/images/drawings/rings-800-v6.webp 800w, assets/images/products/gymnastic-rings/1.webp 1600w",
@@ -204,10 +204,10 @@
     "sha256": "8bab10ade8143d67528e7af2773d8e6bbaf2d6d69c78f698bc26c016ce557625"
   },
   "assets/images/products/full-wooden-parallettes/1-en.webp": {
-    "srcset": "assets/images/drawings/wood-parallettes-en-800-v6.webp 800w, assets/images/products/full-wooden-parallettes/1-en.webp 1600w",
+    "srcset": "assets/images/drawings/wood-parallettes-en-800-v7.webp 800w, assets/images/products/full-wooden-parallettes/1-en.webp 1600w",
     "width": 1600,
     "height": 1200,
-    "sha256": "97b57c07fa190225dd04fc7e022866a423adf596b47c46d45abe52e1982d12bb"
+    "sha256": "690866e05cebfb8608ce6867790ea3acb444b2bcca94424ec6bfd73ebeda16fb"
   },
   "assets/images/products/gymnastic-rings/1-en.webp": {
     "srcset": "assets/images/drawings/rings-en-800-v6.webp 800w, assets/images/products/gymnastic-rings/1-en.webp 1600w",

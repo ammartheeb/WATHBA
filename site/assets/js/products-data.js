@@ -495,14 +495,14 @@ const WATHBA_NUMBERED_IMAGES = {
   ],
   "full-wooden-parallettes": [
     {
-      "src": "assets/images/products/full-wooden-parallettes/1.webp?v=d526d6908a95",
+      "src": "assets/images/products/full-wooden-parallettes/1.webp?v=8e2ff67429d8",
       "temporary": false,
       "width": 1600,
       "height": 1200,
       "drawing": true,
-      "srcEn": "assets/images/products/full-wooden-parallettes/1-en.webp?v=97b57c07fa19",
-      "srcset": "assets/images/drawings/wood-parallettes-800-v6.webp 800w, assets/images/products/full-wooden-parallettes/1.webp 1600w",
-      "srcsetEn": "assets/images/drawings/wood-parallettes-en-800-v6.webp 800w, assets/images/products/full-wooden-parallettes/1-en.webp 1600w"
+      "srcEn": "assets/images/products/full-wooden-parallettes/1-en.webp?v=690866e05ceb",
+      "srcset": "assets/images/drawings/wood-parallettes-800-v7.webp 800w, assets/images/products/full-wooden-parallettes/1.webp 1600w",
+      "srcsetEn": "assets/images/drawings/wood-parallettes-en-800-v7.webp 800w, assets/images/products/full-wooden-parallettes/1-en.webp 1600w"
     }
   ],
   "freestanding-parallel-bars-small": [
@@ -668,12 +668,12 @@ const WATHBA_CARD_IMAGES = {
     "srcEn": "assets/images/products/steel-wood-parallettes/drawing-card-en.webp?v=c382cd0b090f"
   },
   "full-wooden-parallettes": {
-    "src": "assets/images/products/full-wooden-parallettes/drawing-card.webp?v=67d9722ef436",
+    "src": "assets/images/products/full-wooden-parallettes/drawing-card.webp?v=4a6909ad10f6",
     "temporary": false,
     "drawing": true,
     "width": 800,
     "height": 800,
-    "srcEn": "assets/images/products/full-wooden-parallettes/drawing-card-en.webp?v=82bf5dac4877"
+    "srcEn": "assets/images/products/full-wooden-parallettes/drawing-card-en.webp?v=3a27a461df55"
   },
   "freestanding-parallel-bars-small": {
     "src": "assets/images/products/freestanding-parallel-bars-small/drawing-card.webp?v=4b130841a43e",

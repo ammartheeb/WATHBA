@@ -136,6 +136,15 @@
     big.src = el.getAttribute("data-ws-full");
     dialog.showModal();
   }
+  // Browse button: Dheeb leaps, then the products page opens (plain link without JS, reduced motion or a modified click).
+  var browse = document.querySelector("[data-ws-browse]");
+  if (browse && !reduce) browse.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || browse.classList.contains("is-leaping")) return;
+    e.preventDefault();
+    browse.classList.add("is-leaping");
+    setTimeout(function () { window.location.href = browse.href; }, 480);
+    setTimeout(function () { browse.classList.remove("is-leaping"); }, 1500);
+  });
   story.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-ws-full]");
     if (el) openFull(el);
