@@ -142,7 +142,7 @@
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || browse.classList.contains("is-leaping")) return;
     e.preventDefault();
     browse.classList.add("is-leaping");
-    setTimeout(function () { window.location.href = browse.href; }, 480);
+    setTimeout(function () { window.location.href = browse.href; }, 450);
     setTimeout(function () { browse.classList.remove("is-leaping"); }, 1500);
   });
   story.addEventListener("click", function (e) {
