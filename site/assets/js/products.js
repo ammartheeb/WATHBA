@@ -161,7 +161,7 @@ function renderProducts() {
 
             ${getProductImageNotice(getProductCardView(product), currentLang)}
 
-           <div class="product-overlay absolute inset-0 bg-background/20 backdrop-blur-[2px] opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center gap-4 px-5 text-center">
+           <div class="product-overlay absolute inset-0 bg-background/20 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center gap-4 px-5 text-center">
               ${getVariantsOverlay(product)}
             </div>
           </a>

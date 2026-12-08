@@ -137,13 +137,21 @@
     dialog.showModal();
   }
   // Browse button: Dheeb leaps, then the products page opens (plain link without JS, reduced motion or a modified click).
-  var browse = document.querySelector("[data-ws-browse]");
-  if (browse && !reduce) browse.addEventListener("click", function (e) {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || browse.classList.contains("is-leaping")) return;
-    e.preventDefault();
-    browse.classList.add("is-leaping");
-    setTimeout(function () { window.location.href = browse.href; }, 450);
-    setTimeout(function () { browse.classList.remove("is-leaping"); }, 1500);
+  // The floating WhatsApp button would cover the hero buttons (one of them is WhatsApp itself): hide it while they show.
+  var cta = document.querySelector(".ws-cta");
+  if (cta && window.IntersectionObserver) new IntersectionObserver(function (entries) {
+    document.body.classList.toggle("ws-cta-in-view", entries[0].isIntersecting);
+  }).observe(cta);
+  // Hero buttons: Dheeb leaps (browse), the WhatsApp logo pops, Sakhr rises (learning); then the link opens.
+  if (!reduce) Array.prototype.forEach.call(document.querySelectorAll(".ws-cta > a"), function (link) {
+    var cls = link.hasAttribute("data-ws-browse") ? "is-leaping" : "is-tapped";
+    link.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === "_blank" || link.classList.contains(cls)) return;
+      e.preventDefault();
+      link.classList.add(cls);
+      setTimeout(function () { window.location.href = link.href; }, 450);
+      setTimeout(function () { link.classList.remove(cls); }, 1500);
+    });
   });
   story.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-ws-full]");

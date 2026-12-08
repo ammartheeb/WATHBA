@@ -385,7 +385,7 @@ function wathbaRenderMobileMenu() {
     return `
             <div class="wathba-mobile-category-card" data-wathba-cat="${group.key}">
               <a href="${window.WathbaStructure.categoryUrl(group.key, lang)}" class="wathba-mobile-category-pill">
-                ${wathbaMenuGroupLabel(group)}
+                <span>${wathbaMenuGroupLabel(group)}</span>${lang === "ar" && group.en ? `<span class="wathba-pill-en" lang="en" dir="ltr">— ${group.en}</span>` : ""}
               </a>
 
               <div class="wathba-mobile-category-products">
@@ -939,6 +939,12 @@ window.addEventListener("pageshow", (event) => {
     return product.priceLabel?.[lang()] || txt("اسأل عن السعر", "Ask for price");
   }
 
+  // Small product picture for a cart line: the same card image the menu shows (language twin included).
+  function cartThumb(item) {
+    const match = wathbaGetMenuProducts().find((product) => product.id === item.id);
+    return match?.image ? {src: match.image, drawing: Boolean(match.images?.[0]?.drawing)} : null;
+  }
+
   function cartCount() {
     return readCart().reduce((sum, item) => sum + Number(item.qty || 1), 0);
   }
@@ -1132,7 +1138,10 @@ Quantity: ${item.qty}`;
           return `
             <article class="wathba-cart-item" data-cart-key="${item.key}">
               <div class="wathba-cart-item-top">
-                <div class="wathba-cart-item-index">${index + 1}</div>
+                <div class="wathba-cart-item-thumb">
+                  ${cartThumb(item) ? `<img src="${cartThumb(item).src}" alt="" width="64" height="64" loading="lazy" decoding="async"${cartThumb(item).drawing ? " data-wathba-drawing" : ""}>` : ""}
+                  <span class="wathba-cart-item-index">${index + 1}</span>
+                </div>
 
                 <div class="wathba-cart-item-info">
                   <h3>${itemName(item.name)}</h3>
@@ -1448,3 +1457,16 @@ Quantity: ${item.qty}`;
 
   document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0));
 })();
+
+// Social links in the footer, contact page and phone menu get a brand class (logo and colours in shared-ui.css).
+function wathbaTagSocialLinks(root = document) {
+  root.querySelectorAll('a[href*="instagram.com"], a[href*="tiktok.com"], a[href*="facebook.com"]').forEach((link) => {
+    const brand = /instagram/.test(link.href) ? "instagram" : /tiktok/.test(link.href) ? "tiktok" : "facebook";
+    if (link.matches(".wathba-footer-social-link, .wathba-contact-social-pill, .wathba-mobile-social-link")) link.classList.add("wathba-social-brand-" + brand);
+  });
+}
+if (typeof MutationObserver === "function" && document.documentElement) {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => wathbaTagSocialLinks());
+  else wathbaTagSocialLinks();
+  new MutationObserver(() => wathbaTagSocialLinks()).observe(document.documentElement, {childList: true, subtree: true});
+}

@@ -124,7 +124,7 @@ function renderHomeProducts() {
 
             ${getProductImageNotice(getProductCardView(product), currentLang)}
 
-            <div class="home-product-overlay absolute inset-0 bg-background/20 backdrop-blur-[2px] flex flex-col justify-center items-center gap-4 px-5 text-center">
+            <div class="home-product-overlay absolute inset-0 bg-background/20 flex flex-col justify-center items-center gap-4 px-5 text-center">
               ${getVariantPreview(product)}
             </div>
           </a>
