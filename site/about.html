@@ -9,8 +9,8 @@
   <meta name="description" content="تعرّف على وثبة ومعدات الكاليستنكس للمنزل والمساحات التدريبية في الأردن، وكيفية طلب تجهيزات تناسب هدفك ومساحتك." />
   <link data-wathba-font-preload rel="preload" href="assets/fonts/symbols-0.woff2" as="font" type="font/woff2" crossorigin>
 <link data-wathba-font-preload rel="preload" href="assets/fonts/anton-2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=496ed9dac8b5">
-<link rel="stylesheet" href="assets/css/production.css?v=496ed9dac8b5">
+<link rel="stylesheet" href="assets/css/fonts.css?v=310c7a6abfe6">
+<link rel="stylesheet" href="assets/css/production.css?v=310c7a6abfe6">
 <script>
     (function () {
       var lang = document.documentElement.lang;
@@ -21,139 +21,99 @@
       document.documentElement.classList.add("wathba-ui-loading");
     })();
   </script>
-  <script defer src="assets/js/language.min.js?v=496ed9dac8b5"></script>
-    <script defer src="assets/js/site-structure.min.js?v=496ed9dac8b5"></script>
+  <script defer src="assets/js/language.min.js?v=310c7a6abfe6"></script>
+    <script defer src="assets/js/site-structure.min.js?v=310c7a6abfe6"></script>
 
   <style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { background-color: #131313; color: #e5e2e1; font-family: 'Be Vietnam Pro', sans-serif; overflow-x: hidden; }
+    /* About page, rebuilt 2026-12-08 (owner): text starts on the reading side (right in Arabic, left in English). */
+    .ab-page { --ab-ink: #f2efee; --ab-ink-2: #c4c7c8; --ab-ink-3: #8f9293; --ab-line: rgba(255, 255, 255, .1); --ab-paper: #f1efea; color: var(--ab-ink); text-align: start; }
+    .ab-wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+    .ab-eyebrow { display: inline-block; font: 600 13px/1 "Be Vietnam Pro", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--ab-ink-3); margin-bottom: 18px; }
+    html[dir="rtl"] .ab-eyebrow { letter-spacing: 0; font-size: 15px; font-weight: 800; }
+    .ab-h1 { font: 400 clamp(64px, 11vw, 150px)/.92 "Anton", sans-serif; text-transform: uppercase; letter-spacing: -.01em; margin: 0; color: #fff; }
+    html[dir="rtl"] .ab-h1 { font-family: "Be Vietnam Pro", sans-serif; font-weight: 900; line-height: 1.1; letter-spacing: 0; }
+    .ab-h2 { font: 400 clamp(36px, 5vw, 64px)/1 "Anton", sans-serif; text-transform: uppercase; margin: 0 0 22px; color: #fff; }
+    .ab-h2-xl { font-size: clamp(44px, 7vw, 96px); }
+    html[dir="rtl"] .ab-h2 { font-family: "Be Vietnam Pro", sans-serif; font-weight: 900; line-height: 1.25; }
+    .ab-text, .ab-lede { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.8; color: var(--ab-ink-2); max-width: 62ch; margin: 0; }
+    .ab-lede { margin-top: 26px; color: var(--ab-ink); }
+    html[dir="rtl"] .ab-text, html[dir="rtl"] .ab-lede { line-height: 2; font-weight: 500; }
+    .ab-page section { position: relative; }
+    .ab-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 48px 0 96px; }
+    .ab-hero-art { margin: 0; background: var(--ab-paper); border-radius: 6px; padding: 14px; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9); transform: rotate(-2deg); }
+    .ab-hero-art img { width: 100%; height: auto; display: block; }
+    .ab-name { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; padding: 72px 0; border-top: 1px solid var(--ab-line); }
+    .ab-big { font: 900 clamp(110px, 17vw, 240px)/1.15 "Be Vietnam Pro", sans-serif; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .35); text-align: center; }
+    .ab-mission { background: #0d0d0d; border-block: 1px solid var(--ab-line); padding: 110px 0; overflow: hidden; }
+    .ab-mission .ab-text { max-width: 70ch; }
+    .ab-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
+    .ab-numbers > div { border-top: 2px solid #fff; padding-top: 16px; display: grid; gap: 8px; }
+    .ab-numbers b { font: 400 clamp(52px, 6vw, 80px)/1 "Anton", sans-serif; color: #fff; }
+    .ab-numbers span { color: var(--ab-ink-2); font-size: 15px; line-height: 1.6; }
+    .ab-how { padding: 100px 0 40px; }
+    .ab-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .ab-card { border: 1px solid var(--ab-line); border-radius: 22px; padding: 28px 24px; background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015)); display: grid; align-content: start; gap: 12px; min-height: 250px; }
+    .ab-card-n { font: 400 30px/1 "Anton", sans-serif; color: var(--ab-ink-3); }
+    .ab-card h3 { margin: 8px 0 0; font-size: 22px; font-weight: 900; color: #fff; line-height: 1.3; }
+    .ab-card p { margin: 0; color: var(--ab-ink-2); font-size: 16px; line-height: 1.8; }
+    .ab-gear { padding: 80px 0 100px; }
+    .ab-prods { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .ab-prods a { display: grid; gap: 10px; color: #fff; text-decoration: none; }
+    .ab-prod-pic { display: block; aspect-ratio: 1; border-radius: 16px; background: var(--ab-paper); overflow: hidden; transition: transform .3s ease; }
+    .ab-prod-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .ab-prods a:hover .ab-prod-pic { transform: translateY(-4px); }
+    .ab-prod-name { font-weight: 800; font-size: 15px; line-height: 1.4; }
+    .ab-prod-sub { font-size: 12px; color: var(--ab-ink-3); direction: ltr; unicode-bidi: isolate; margin-top: -6px; }
+    .ab-chars { background: #0d0d0d; border-block: 1px solid var(--ab-line); padding: 90px 0 0; overflow: hidden; }
+    .ab-chars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+    .ab-chars-text { padding-bottom: 90px; }
+    .ab-link { display: inline-flex; margin-top: 30px; padding: 15px 28px; border-radius: 999px; background: #fff; color: #131313; font-weight: 800; font-size: 16px; text-decoration: none; transition: transform .2s ease; }
+    .ab-link:hover { transform: scale(1.04); }
+    /* Character reference 2.1: Dheeb on the viewer's left and Sakhr on the right in every language. */
+    .ab-chars-art { direction: ltr; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 0; }
+    .ab-ch { margin: 0; position: relative; }
+    .ab-ch img { width: 100%; height: auto; display: block; mix-blend-mode: lighten; }
+    .ab-ch figcaption { position: absolute; bottom: 18px; left: 50%; translate: -50% 0; font: 400 22px/1 "Anton", sans-serif; letter-spacing: .06em; color: #fff; background: rgba(0, 0, 0, .55); padding: 8px 14px; border-radius: 999px; }
+    html[lang="ar"] .ab-ch figcaption { font-family: "Be Vietnam Pro", sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 0; }
+    .ab-cta { text-align: center; padding: 120px 0 130px; }
+    .ab-cta .ab-text { margin-inline: auto; }
+    .ab-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
+    .ab-cta-row > a { padding: 18px 36px !important; }
+    @media (max-width: 1023px) {
+      .ab-cards { grid-template-columns: repeat(2, 1fr); }
+      .ab-prods { grid-template-columns: repeat(3, 1fr); }
     }
-
-    body {
-      background-color: #131313;
-      color: #e5e2e1;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      overflow-x: hidden;
+    @media (max-width: 899px) {
+      .ab-page { padding-top: 96px !important; }
+      .ab-hero { grid-template-columns: 1fr; gap: 34px; padding: 20px 0 64px; }
+      .ab-hero-art { transform: rotate(-1.5deg); padding: 10px; }
+      .ab-name { grid-template-columns: 1fr; gap: 6px; padding: 56px 0; }
+      .ab-big { font-size: 34vw; text-align: start; line-height: 1.15; }
+      .ab-mission { padding: 72px 0; }
+      .ab-numbers { gap: 12px; margin-top: 40px; }
+      .ab-numbers span { font-size: 13px; }
+      .ab-how { padding: 64px 0 24px; }
+      .ab-gear { padding: 56px 0 72px; }
+      .ab-chars { padding-top: 64px; }
+      .ab-chars-grid { grid-template-columns: 1fr; gap: 10px; }
+      .ab-chars-text { padding-bottom: 0; }
+      .ab-chars-art { width: min(100%, 460px); margin-inline: auto; }
+      .ab-cta { padding: 80px 0 96px; }
+      .ab-cta-row > a { width: 100%; }
     }
-
-    .glass-panel {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .text-glow {
-      text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ABOUT VALUE CARDS POLISH */
-    body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018)) !important;
-      border: 1px solid rgba(255, 255, 255, 0.13) !important;
-      border-radius: 22px !important;
-      padding: 34px !important;
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease !important;
-    }
-
-    body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255, 255, 255, 0.28) !important;
-      background: rgba(255, 255, 255, 0.05) !important;
-    }
-
-    body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel .material-symbols-outlined {
-      width: 54px !important;
-      height: 54px !important;
-      border-radius: 16px !important;
-      background: rgba(255, 255, 255, 0.06) !important;
-      border: 1px solid rgba(255, 255, 255, 0.11) !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      margin-bottom: 24px !important;
-      font-size: 30px !important;
-    }
-
-    body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel h3,
-    body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel .font-headline-md {
-      font-size: 30px !important;
-      line-height: 1.2 !important;
-      margin-bottom: 12px !important;
-    }
-
-    body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel p {
-      font-size: 18px !important;
-      line-height: 1.85 !important;
-    }
-
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel {
-      text-align: right !important;
-    }
-
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel h3,
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel .font-headline-md {
-      font-family: "Be Vietnam Pro", sans-serif !important;
-      font-size: 32px !important;
-      font-weight: 1000 !important;
-    }
-
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(4) .glass-panel p {
-      font-size: 20px !important;
-      line-height: 2 !important;
-      font-weight: 600 !important;
-    }
-
-    /* ABOUT ARABIC HERO SUBTITLE BOOST */
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(1) p {
-      font-size: clamp(22px, 3vw, 34px) !important;
-      line-height: 1.7 !important;
-      font-weight: 900 !important;
-      max-width: 900px !important;
-    }
-
-    /* ABOUT ARABIC SECTION TITLES BOOST */
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(3) .font-label-caps,
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(5) .font-label-caps {
-      font-size: 22px !important;
-      line-height: 1.7 !important;
-      font-weight: 1000 !important;
-      letter-spacing: 0 !important;
-    }
-
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(3) h2 {
-      font-family: "Be Vietnam Pro", sans-serif !important;
-      font-size: clamp(46px, 6vw, 82px) !important;
-      line-height: 1.18 !important;
-      font-weight: 1000 !important;
-    }
-
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(5) h3 {
-      font-family: "Be Vietnam Pro", sans-serif !important;
-      font-size: clamp(42px, 6vw, 76px) !important;
-      line-height: 1.2 !important;
-      font-weight: 1000 !important;
-    }
-
-    html[dir="rtl"] body:has(#wathba-about-page-translation) main section:nth-of-type(6) h2 {
-      font-family: "Be Vietnam Pro", sans-serif !important;
-      font-size: clamp(42px, 6vw, 76px) !important;
-      line-height: 1.2 !important;
-      font-weight: 1000 !important;
+    @media (max-width: 560px) {
+      .ab-cards { grid-template-columns: 1fr; }
+      .ab-card { min-height: 0; padding: 22px 20px; }
+      .ab-prods { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .ab-numbers { grid-template-columns: 1fr; }
+      .ab-numbers > div { grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+      .ab-numbers b { font-size: 52px; min-width: 70px; }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/shared-ui.min.css?v=496ed9dac8b5" />
-<script type="module" defer src="assets/js/performance.js?v=496ed9dac8b5"></script>
+  <link rel="stylesheet" href="assets/css/shared-ui.min.css?v=310c7a6abfe6" />
+<script type="module" defer src="assets/js/performance.js?v=310c7a6abfe6"></script>
 <!-- WATHBA_LANGUAGE_ALTERNATES_START -->
 <link rel="alternate" hreflang="ar" href="https://wathba-rosy.vercel.app/about.html">
 <link rel="alternate" hreflang="en" href="https://wathba-rosy.vercel.app/about-en.html">
@@ -194,102 +154,61 @@
       <div class="wathba-nav-empty"></div>
     </div>
   </nav>
-  <main class="pt-32" id="wathbaMain" tabindex="-1">
-    <!-- Section 1: Hero -->
-    <section class="relative h-screen flex items-center justify-center overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <img alt="صورة توضيحية لليدين تمسكان بحلقات جمباز خشبية" class="w-full h-full object-cover opacity-90 scale-105"
+  <main class="pt-32 ab-page" id="wathbaMain" tabindex="-1">
+    <section class="ab-hero ab-wrap">
+      <div class="ab-hero-text">
+        <span class="ab-eyebrow"><!-- WATHBA_COPY:about-009:START -->من نحن<!-- WATHBA_COPY:about-009:END --></span>
+        <h1 class="ab-h1"><!-- WATHBA_COPY:about-007:START -->عن وثبة<!-- WATHBA_COPY:about-007:END --></h1>
+        <p class="ab-lede"><!-- WATHBA_COPY:about-008:START -->وثبة علامة معدات كاليستنكس من عمّان، الأردن: عقلة حائط، ديب بار، باراليتس، متوازي وحلقات جمباز للبيت والخارج، وأكاديمية تعلّمك كيف تتدرّب عليها بالطريقة الصحيحة.<!-- WATHBA_COPY:about-008:END --></p>
+      </div>
+      <figure class="ab-hero-art"><!-- WATHBA_COPY:about-010:START --><img src="assets/images/drawings/pullup-800-v6.webp" srcset="assets/images/drawings/pullup-800-v6.webp 800w, assets/images/drawings/pullup-1600-v6.webp 1600w" sizes="(max-width: 899px) 92vw, 44vw" width="800" height="600" alt="مخطط عقلة الحائط من وثبة بمقاساتها" loading="eager" fetchpriority="high" decoding="async"><!-- WATHBA_COPY:about-010:END --></figure>
+    </section>
 
-          src="assets/images/site/685df9e33e98.webp" loading="lazy" width="512" height="512" decoding="async" srcset="assets/images/optimized/d9dc5cb36d04-480.webp 480w, assets/images/site/685df9e33e98.webp 512w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw">
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/40 to-background"></div>
-      </div>
-      <div class="relative z-10 text-center px-6 wathba-ar-text">
-        <h1
-          class="font-display-hero text-display-hero text-primary uppercase leading-none tracking-tighter text-glow reveal"><!-- WATHBA_COPY:about-007:START -->عن وثبة<!-- WATHBA_COPY:about-007:END --></h1>
-        <p class="font-label-caps text-label-caps text-on-surface-variant mt-8 tracking-[0.3em] reveal delay-200"><!-- WATHBA_COPY:about-008:START -->معدات كاليستنكس لمن يسعى للقوة والتحكم والتطور<!-- WATHBA_COPY:about-008:END --></p>
+    <section class="ab-name ab-wrap">
+      <span class="ab-big" aria-hidden="true">وثبة</span>
+      <div>
+        <span class="ab-eyebrow"><!-- WATHBA_COPY:about-011:START -->الاسم<!-- WATHBA_COPY:about-011:END --></span>
+        <h2 class="ab-h2"><!-- WATHBA_COPY:about-012:START -->وثبة تعني القفزة للأمام<!-- WATHBA_COPY:about-012:END --></h2>
+        <p class="ab-text"><!-- WATHBA_COPY:about-013:START -->الوثبة في العربية قفزة قوية إلى الأمام. وهذا ما نريده لكل من يتدرّب بوزن جسمه: خطوة واضحة في كل مرة، من أول تعلّق على العقلة إلى أول L-sit وأول ديبس كامل.<!-- WATHBA_COPY:about-013:END --></p>
       </div>
     </section>
-    <!-- Section 2: Brand Story -->
-    <section class="py-32 px-16 max-w-container-max mx-auto wathba-ar-text">
-      <div class="grid md:grid-cols-12 gap-16 items-center">
-        <div class="md:col-span-5 reveal">
-          <h2 class="font-headline-lg text-headline-lg text-primary uppercase mb-8"><!-- WATHBA_COPY:about-009:START -->الحرفة<!-- WATHBA_COPY:about-009:END --></h2>
-          <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed"><!-- WATHBA_COPY:about-010:START -->بدأت WATHBA من فكرة بسيطة: معدات كاليسثنكس قوية وعملية وتليق باللاعب الجاد. نحن لا نبيع أدوات فقط، بل نساعدك تبني مساحة تدريب تخدم هدفك وتطورك.<!-- WATHBA_COPY:about-010:END --></p>
-          <p class="font-body-md text-body-md text-on-surface-variant mt-6 leading-relaxed opacity-80"><!-- WATHBA_COPY:about-011:START -->نركز على الثبات، جودة الخامات، وراحة الاستخدام. كل عقلة، بار، حلقة، أو جهاز يتم اختياره وتصميمه ليخدم التدريب الحقيقي اليومي، سواء في البيت أو الخارج أو النادي.<!-- WATHBA_COPY:about-011:END --></p>
-        </div>
-        <div class="md:col-span-7 relative reveal delay-300">
-          <div
-            class="aspect-[4/3] bg-surface-container-low overflow-hidden rounded-xl border border-outline-variant/20">
-            <img alt="صورة توضيحية لسطح مقبض معدني" class="w-full h-full object-cover grayscale"
 
-              src="assets/images/site/459bc04c89c0.webp" loading="lazy" width="512" height="512" decoding="async" srcset="assets/images/optimized/7d9ffe659dc5-480.webp 480w, assets/images/site/459bc04c89c0.webp 512w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw">
-          </div>
-          <!-- Data Block Overlay -->
-          <div class="absolute -bottom-8 -left-8 glass-panel p-8 rounded-xl reveal delay-500">
-            <div class="font-headline-md text-headline-md text-primary leading-tight"><!-- WATHBA_COPY:about-012:START -->100%<br>جاهزة للتدريب<!-- WATHBA_COPY:about-012:END --></div>
-            <div class="font-label-caps text-label-caps text-on-surface-variant mt-2 uppercase"><!-- WATHBA_COPY:about-013:START -->مصممة للاستخدام الحقيقي<!-- WATHBA_COPY:about-013:END --></div>
-          </div>
-        </div>
+    <section class="ab-mission">
+      <div class="ab-wrap">
+        <span class="ab-eyebrow"><!-- WATHBA_COPY:about-014:START -->مهمتنا<!-- WATHBA_COPY:about-014:END --></span>
+        <h2 class="ab-h2 ab-h2-xl"><!-- WATHBA_COPY:about-015:START -->معدات تعرفها<br>قبل أن تطلبها.<!-- WATHBA_COPY:about-015:END --></h2>
+        <p class="ab-text"><!-- WATHBA_COPY:about-016:START -->نريد أن يكون الكاليستنكس سهل البدء في البيت أو في الخارج. لذلك نرسم كل منتج بالمقاسات التي تهمك، ونكتب أدلة تبدأ بالخلاصة وتستند إلى مصادر فتحناها وتحققنا منها، ونجيب عن أسئلتك مباشرة عبر واتساب.<!-- WATHBA_COPY:about-016:END --></p>
+        <div class="ab-numbers"><!-- WATHBA_COPY:about-017:START --><div><b>14</b><span>دليل تدريب بالعربية والإنجليزية</span></div><div><b>32</b><span>مصدرًا فتحناه وتحققنا منه</span></div><div><b>2</b><span>قياسان لعقلة الحائط: Home 60 وSkill 90</span></div><!-- WATHBA_COPY:about-017:END --></div>
       </div>
     </section>
-    <!-- Section 3: Mission -->
-    <section class="bg-surface-container-lowest py-40 overflow-hidden wathba-ar-text">
-      <div class="max-w-container-max mx-auto px-16 relative">
-        <div class="absolute -right-20 top-1/2 -translate-y-1/2 opacity-5 pointer-events-none">
-          <span class="font-display-hero text-display-hero text-primary leading-none select-none">STRENGTH</span>
-        </div>
-        <div class="max-w-3xl reveal">
-          <span class="font-label-caps text-label-caps text-primary mb-4 block"><!-- WATHBA_COPY:about-014:START -->مهمتنا<!-- WATHBA_COPY:about-014:END --></span>
-          <h2 class="font-headline-lg text-headline-lg text-primary uppercase leading-tight mb-12"><!-- WATHBA_COPY:about-015:START -->هندسة الإمكانات <br> البشرية.<!-- WATHBA_COPY:about-015:END --></h2>
-          <div class="h-1 w-24 bg-primary mb-12"></div>
-          <p class="font-body-lg text-body-lg text-on-surface leading-loose"><!-- WATHBA_COPY:about-016:START -->هدف WATHBA هو مساعدة الرياضيين على بناء القوة، التحكم، والثقة من خلال معدات كاليسثنكس موثوقة. نركز على التصميم العملي، الخامات القوية، والدعم المباشر حتى يختار كل شخص التجهيز المناسب لهدفه.<!-- WATHBA_COPY:about-016:END --></p>
-        </div>
-      </div>
-    </section>
-    <!-- Section 4: Core Values -->
-    <section class="py-32 px-16 max-w-container-max mx-auto wathba-ar-text">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Strength -->
-        <div class="glass-panel p-10 flex flex-col justify-between min-h-[320px] reveal">
-          <div class="font-headline-md text-headline-md text-primary uppercase"><!-- WATHBA_COPY:about-017:START -->القوة<!-- WATHBA_COPY:about-017:END --></div>
-          <p class="font-body-md text-body-md text-on-surface-variant"><!-- WATHBA_COPY:about-018:START -->معدات تتحمل التمرين الجاد والاستخدام المتكرر.<!-- WATHBA_COPY:about-018:END --></p>
-        </div>
-        <!-- Control -->
-        <div class="glass-panel p-10 flex flex-col justify-between min-h-[320px] reveal delay-100">
-          <div class="font-headline-md text-headline-md text-primary uppercase"><!-- WATHBA_COPY:about-019:START -->التحكم<!-- WATHBA_COPY:about-019:END --></div>
-          <p class="font-body-md text-body-md text-on-surface-variant"><!-- WATHBA_COPY:about-020:START -->تصميم يساعدك على القبضة، التوازن، والتحكم بالحركة.<!-- WATHBA_COPY:about-020:END --></p>
-        </div>
-        <!-- Progress -->
-        <div class="glass-panel p-10 flex flex-col justify-between min-h-[320px] reveal delay-200">
-          <div class="font-headline-md text-headline-md text-primary uppercase"><!-- WATHBA_COPY:about-021:START -->التطور<!-- WATHBA_COPY:about-021:END --></div>
-          <p class="font-body-md text-body-md text-on-surface-variant"><!-- WATHBA_COPY:about-022:START -->معدات تناسب المبتدئ والمتوسط والمتقدم وتساعده يتقدم خطوة بخطوة.<!-- WATHBA_COPY:about-022:END --></p>
-        </div>
-        <!-- Build Quality -->
-        <div class="glass-panel p-10 flex flex-col justify-between min-h-[320px] reveal delay-300">
-          <div class="font-headline-md text-headline-md text-primary uppercase"><!-- WATHBA_COPY:about-023:START -->جودة التصنيع<!-- WATHBA_COPY:about-023:END --></div>
-          <p class="font-body-md text-body-md text-on-surface-variant"><!-- WATHBA_COPY:about-024:START -->خامات قوية وتفاصيل عملية لتدريب طويل المدى.<!-- WATHBA_COPY:about-024:END --></p>
-        </div>
-      </div>
-    </section>
-    <!-- Section 5: Visual Showcase -->
-    <section class="relative py-20 px-4 md:px-0 reveal wathba-ar-text">
-      <div class="w-full aspect-[21/9] overflow-hidden">
-        <img alt="صورة توضيحية لمساحة تدريب داخلية" class="w-full h-full object-cover brightness-90"
 
-          src="assets/images/site/9f72c660958b.webp" loading="lazy" width="512" height="512" decoding="async" srcset="assets/images/optimized/39f3d44a3287-480.webp 480w, assets/images/site/9f72c660958b.webp 512w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw">
-        <div class="absolute inset-0 flex items-center justify-center">
-          <div class="text-center px-4">
-            <div class="font-label-caps text-label-caps text-primary tracking-[0.5em] mb-4"><!-- WATHBA_COPY:about-025:START -->المساحة<!-- WATHBA_COPY:about-025:END --></div>
-            <h3 class="font-headline-lg text-headline-lg text-primary uppercase"><!-- WATHBA_COPY:about-026:START -->حيث تلتقي القوة بالجمال<!-- WATHBA_COPY:about-026:END --></h3>
-          </div>
+    <section class="ab-wrap ab-how">
+      <span class="ab-eyebrow"><!-- WATHBA_COPY:about-018:START -->كيف نعمل<!-- WATHBA_COPY:about-018:END --></span>
+      <div class="ab-cards"><article class="ab-card"><span class="ab-card-n">01</span><h3><!-- WATHBA_COPY:about-019:START -->مخطط لكل منتج<!-- WATHBA_COPY:about-019:END --></h3><p><!-- WATHBA_COPY:about-020:START -->الارتفاع والبروز والطول والقطر على المخطط قبل الطلب، لتعرف إن كانت القطعة تناسب مساحتك.<!-- WATHBA_COPY:about-020:END --></p></article><article class="ab-card"><span class="ab-card-n">02</span><h3><!-- WATHBA_COPY:about-021:START -->أرقام كما هي<!-- WATHBA_COPY:about-021:END --></h3><p><!-- WATHBA_COPY:about-022:START -->عقلة الحائط بذراع 60 أو 90 سم، وبروزها عن وجه الحائط 63 أو 93 سم. نكتب القياس الحقيقي، لا رقمًا تقريبيًا.<!-- WATHBA_COPY:about-022:END --></p></article><article class="ab-card"><span class="ab-card-n">03</span><h3><!-- WATHBA_COPY:about-023:START -->أكاديمية بمصادر<!-- WATHBA_COPY:about-023:END --></h3><p><!-- WATHBA_COPY:about-024:START -->أدلة فيها سلّم تدرّج يخبرك متى تنتقل، وجدول أسبوعي، ومصادر مرقّمة.<!-- WATHBA_COPY:about-024:END --></p></article><article class="ab-card"><span class="ab-card-n">04</span><h3><!-- WATHBA_COPY:about-039:START -->طلب مباشر<!-- WATHBA_COPY:about-039:END --></h3><p><!-- WATHBA_COPY:about-040:START -->اسأل عن القياس والسعر، واطلب كل القطع برسالة واتساب واحدة.<!-- WATHBA_COPY:about-040:END --></p></article></div>
+    </section>
+
+    <section class="ab-wrap ab-gear">
+      <span class="ab-eyebrow"><!-- WATHBA_COPY:about-033:START -->معداتنا<!-- WATHBA_COPY:about-033:END --></span>
+      <h2 class="ab-h2"><!-- WATHBA_COPY:about-034:START -->للبيت والخارج<!-- WATHBA_COPY:about-034:END --></h2>
+      <ul class="ab-prods"><!-- WATHBA_COPY:about-035:START --><li><a href="equipment-wall-pull-up-bar.html"><span class="ab-prod-pic"><img src="assets/images/products/wall-pull-up-bar/drawing-card.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></span><span class="ab-prod-name">عقلة حائط</span><span class=ab-prod-sub>Home 60 · Skill 90</span></a></li><li><a href="equipment-wall-mounted-dip-bars.html"><span class="ab-prod-pic"><img src="assets/images/products/wall-mounted-dip-bars/drawing-card.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></span><span class="ab-prod-name">ديب بار حائط</span></a></li><li><a href="equipment-steel-wood-parallettes.html"><span class="ab-prod-pic"><img src="assets/images/products/steel-wood-parallettes/drawing-card.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></span><span class="ab-prod-name">باراليتس حديد بمقبض خشب</span></a></li><li><a href="equipment-full-wooden-parallettes.html"><span class="ab-prod-pic"><img src="assets/images/products/full-wooden-parallettes/drawing-card.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></span><span class="ab-prod-name">باراليتس خشب كامل</span></a></li><li><a href="equipment-gymnastic-rings.html"><span class="ab-prod-pic"><img src="assets/images/products/gymnastic-rings/drawing-card.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></span><span class="ab-prod-name">حلقات جمباز</span></a></li><li><a href="category-parallel-bars.html"><span class="ab-prod-pic"><img src="assets/images/products/freestanding-parallel-bars-small/drawing-card.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></span><span class="ab-prod-name">متوازي حديد أرضي</span></a></li><!-- WATHBA_COPY:about-035:END --></ul>
+    </section>
+
+    <section class="ab-chars">
+      <div class="ab-wrap ab-chars-grid">
+        <div class="ab-chars-text">
+          <span class="ab-eyebrow"><!-- WATHBA_COPY:about-025:START -->شخصيات وثبة<!-- WATHBA_COPY:about-025:END --></span>
+          <h2 class="ab-h2 ab-h2-xl"><!-- WATHBA_COPY:about-026:START -->ذيب وصخر<!-- WATHBA_COPY:about-026:END --></h2>
+          <p class="ab-text"><!-- WATHBA_COPY:about-027:START -->شخصيتا وثبة. ترافقانك في أدلة الأكاديمية، من أول خطوة في الكاليستنكس حتى المهارات الأصعب.<!-- WATHBA_COPY:about-027:END --></p>
+          <a class="ab-link" href="academy.html"><!-- WATHBA_COPY:about-028:START -->ادخل الأكاديمية<!-- WATHBA_COPY:about-028:END --></a>
         </div>
+        <div class="ab-chars-art"><!-- WATHBA_COPY:about-036:START --><figure class="ab-ch ab-ch-dheeb"><img src="assets/images/characters/dheeb-standing-noglow-768.webp" width="768" height="1152" alt="ذيب على اليسار" loading="lazy" decoding="async"><figcaption>ذيب</figcaption></figure><figure class="ab-ch ab-ch-sakhr"><img src="assets/images/characters/sakhr-stretch-noglow-768.webp" width="768" height="1152" alt="صخر على اليمين" loading="lazy" decoding="async"><figcaption>صخر</figcaption></figure><!-- WATHBA_COPY:about-036:END --></div>
       </div>
     </section>
-    <!-- Section 6: Final CTA -->
-    <section class="py-40 px-16 text-center max-w-container-max mx-auto reveal wathba-ar-text">
-      <h2 class="font-headline-lg text-headline-lg text-primary uppercase mb-6"><!-- WATHBA_COPY:about-027:START -->جهّز رحلتك<!-- WATHBA_COPY:about-027:END --></h2>
-      <p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto"><!-- WATHBA_COPY:about-028:START -->احكِ لنا مستواك، المساحة المتوفرة، وهدفك التدريبي. نساعدك تختار معدات WATHBA المناسبة عبر واتساب.<!-- WATHBA_COPY:about-028:END --></p>
-      <div class="flex flex-col md:flex-row justify-center gap-6">
+
+    <section class="ab-wrap ab-cta">
+      <h2 class="ab-h2 ab-h2-xl"><!-- WATHBA_COPY:about-037:START -->جهّز مساحتك<!-- WATHBA_COPY:about-037:END --></h2>
+      <p class="ab-text"><!-- WATHBA_COPY:about-038:START -->أخبرنا بمستواك والمساحة المتوفرة وهدفك التدريبي، ونساعدك تختار القطع المناسبة عبر واتساب.<!-- WATHBA_COPY:about-038:END --></p>
+      <div class="ab-cta-row">
         <!-- WATHBA_COPY:about-029:START --><a class="bg-primary text-on-primary font-headline-md text-label-caps py-6 px-12 rounded-full uppercase transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-3"
           href="products.html"><!-- WATHBA_COPY:about-029:END --><!-- WATHBA_COPY:about-030:START -->تصفح المنتجات<!-- WATHBA_COPY:about-030:END --></a>
         <!-- WATHBA_COPY:about-031:START --><a class="bg-[#25D366] text-white font-headline-md text-label-caps py-6 px-12 rounded-full uppercase transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-3"
@@ -398,39 +317,12 @@
       </div>
     </footer>
   <!-- WATHBA_SLOT:wathbaFooter:END --></div>
-  <script>
-    // Micro-interactions and Scroll Reveal
-    const observerOptions = {
-      threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal').forEach(el => {
-      observer.observe(el);
-    });
-
-    // Parallax effect for hero
-    window.addEventListener('scroll', () => {
-      const scrolled = window.pageYOffset;
-      const heroImage = document.querySelector('section img');
-      if (heroImage) {
-        heroImage.style.transform = `translateY(${scrolled * 0.1}px) scale(1.05)`;
-      }
-    });
-  </script>
   <!-- WATHBA_ABOUT_PAGE_TRANSLATION_START -->
   <script id="wathba-about-page-translation"></script>
   <!-- WATHBA_ABOUT_PAGE_TRANSLATION_END -->
-  <script defer src="assets/js/config.min.js?v=496ed9dac8b5"></script>
-  <script defer src="assets/js/products-data.min.js?v=496ed9dac8b5"></script>
-  <script defer src="assets/js/shared-ui.min.js?v=496ed9dac8b5"></script>
+  <script defer src="assets/js/config.min.js?v=310c7a6abfe6"></script>
+  <script defer src="assets/js/products-data.min.js?v=310c7a6abfe6"></script>
+  <script defer src="assets/js/shared-ui.min.js?v=310c7a6abfe6"></script>
 </body>
 
 </html>

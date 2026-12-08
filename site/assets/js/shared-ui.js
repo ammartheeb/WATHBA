@@ -385,7 +385,7 @@ function wathbaRenderMobileMenu() {
     return `
             <div class="wathba-mobile-category-card" data-wathba-cat="${group.key}">
               <a href="${window.WathbaStructure.categoryUrl(group.key, lang)}" class="wathba-mobile-category-pill">
-                <span>${wathbaMenuGroupLabel(group)}</span>${lang === "ar" && group.en ? `<span class="wathba-pill-en" lang="en" dir="ltr">— ${group.en}</span>` : ""}
+                <span>${wathbaMenuGroupLabel(group)}</span>${lang === "ar" && group.en ? `<span class="wathba-pill-dash" aria-hidden="true">—</span><span class="wathba-pill-en" lang="en" dir="ltr">${group.en}</span>` : ""}
               </a>
 
               <div class="wathba-mobile-category-products">
@@ -1140,7 +1140,7 @@ Quantity: ${item.qty}`;
               <div class="wathba-cart-item-top">
                 <div class="wathba-cart-item-thumb">
                   ${cartThumb(item) ? `<img src="${cartThumb(item).src}" alt="" width="64" height="64" loading="lazy" decoding="async"${cartThumb(item).drawing ? " data-wathba-drawing" : ""}>` : ""}
-                  <span class="wathba-cart-item-index">${index + 1}</span>
+                  ${item.qty > 1 ? `<span class="wathba-cart-item-qty" aria-label="${txt("عدد القطع", "Pieces")}: ${item.qty}">×${item.qty}</span>` : ""}
                 </div>
 
                 <div class="wathba-cart-item-info">
@@ -1449,10 +1449,31 @@ Quantity: ${item.qty}`;
       pending.add(element);
       observer.observe(element);
     });
-    if (!pending.size) return;
-    window.addEventListener("scroll", checkVisible, {passive: true});
     window.addEventListener("beforeprint", revealAll);
     if (motion && motion.addEventListener) motion.addEventListener("change", () => { if (motion.matches) revealAll(); });
+    if (pending.size) window.addEventListener("scroll", checkVisible, {passive: true});
+    // Content drawn by scripts after load (the product grid, filtered results, home product cards) joins in
+    // too; only what is still below the screen when it appears is hidden.
+    if (typeof MutationObserver !== "function") return;
+    new MutationObserver((records) => {
+      if (motion && motion.matches) return;
+      const fresh = [];
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node.nodeType !== 1 || node.matches(SKIP) || node.closest(".wathba-sr-hide")) return;
+        if (getComputedStyle(node).position === "fixed") return;
+        if (node.matches(UNITS) || (node.parentElement && isRow(node.parentElement) && node.offsetHeight >= 40)) fresh.push(node);
+        else collect(node, fresh);
+      }));
+      const limit = window.innerHeight;
+      fresh.forEach((element) => {
+        if (pending.has(element) || element.getBoundingClientRect().top < limit) return;
+        element.classList.add("wathba-sr-hide");
+        if (element.matches("img,picture,figure,iframe")) element.classList.add("wathba-sr-media");
+        pending.add(element);
+        observer.observe(element);
+      });
+      if (pending.size) window.addEventListener("scroll", checkVisible, {passive: true});
+    }).observe(document.querySelector("main") || document.body, {childList: true, subtree: true});
   }
 
   document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0));

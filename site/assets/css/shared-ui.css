@@ -4791,12 +4791,13 @@ img[data-wathba-drawing] { object-fit: contain !important; background: #f1efea; 
   color: color-mix(in srgb, var(--wathba-cat) 35%, #fff);
 }
 
-/* WATHBA CART THUMBNAILS (owner, 2026-12-08): each line shows the product picture with its number on the corner. */
+/* WATHBA CART THUMBNAILS (owner, 2026-12-08): each line shows the product picture; a ×N badge on its corner gives the
+   number of pieces when there is more than one (the 1 2 3 line numbers were removed the same day). */
 .wathba-cart-item-top, html[dir="rtl"] .wathba-cart-item-top { grid-template-columns: 64px 1fr 36px !important; align-items: center !important; }
 .wathba-cart-item-thumb { position: relative; width: 64px; height: 64px; border-radius: 14px; background: #f1efea; overflow: visible; }
 .wathba-cart-item-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
-.wathba-cart-item-thumb .wathba-cart-item-index { position: absolute; top: -7px; inset-inline-start: -7px; width: 24px !important; height: 24px !important;
-  border-radius: 999px !important; font-size: 12px !important; box-shadow: 0 0 0 3px #151515; }
+.wathba-cart-item-qty { position: absolute; top: -6px; inset-inline-start: -6px; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px;
+  display: grid; place-items: center; background: #fff; color: #000; font: 800 12px/1 "Be Vietnam Pro", sans-serif; direction: ltr; box-shadow: 0 0 0 3px #111; }
 .wathba-cart-item-thumb img[data-wathba-drawing] { object-fit: contain; }
 
 /* Phone menu, Arabic pages (owner, 2026-12-08): the English category name sits on the left after a dash. */
@@ -4826,3 +4827,47 @@ section:has(> #categoryFilters) { padding-top: 0 !important; padding-bottom: 0 !
 #categoryFilters > button { flex: none; white-space: nowrap; padding: 10px 18px !important; scroll-snap-align: start; }
 section:has(> #allProducts) { padding-top: 0 !important; }
 }
+
+/* WATHBA COMPACT PHONE CART (owner, 2026-12-08): a full-width bottom sheet like big shopping apps; lines are
+   flat rows (picture, name, price, stepper) and the footer keeps notes, total, WhatsApp order and clear cart. */
+@media (max-width: 768px) {
+  html .wathba-cart-drawer .wathba-cart-panel { top: auto !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100% !important; max-width: none !important;
+    height: auto !important; max-height: 90dvh !important; border-radius: 22px 22px 0 0 !important; border-width: 1px 0 0 !important; display: flex !important; flex-direction: column !important;
+    transform: translateY(105%) !important; }
+  html .wathba-cart-drawer.open .wathba-cart-panel { transform: translateY(0) !important; }
+  html .wathba-cart-drawer .wathba-cart-backdrop { display: block !important; position: absolute; inset: 0; background: rgba(0, 0, 0, .55); }
+  html .wathba-cart-panel::before { content: ""; position: absolute; top: 7px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: rgba(255, 255, 255, .22); }
+  html .wathba-cart-panel .wathba-cart-header { padding: 18px 16px 10px !important; align-items: center !important; }
+  html .wathba-cart-panel .wathba-cart-header strong { display: none !important; }
+  html .wathba-cart-panel .wathba-cart-header h2 { font-size: 18px !important; margin: 0 !important; }
+  html .wathba-cart-panel .wathba-cart-header p { font-size: 12px !important; margin: 3px 0 0 !important; }
+  html .wathba-cart-panel .wathba-cart-close { width: 34px !important; min-width: 34px !important; height: 34px !important; }
+  html .wathba-cart-panel .wathba-cart-body { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; padding: 0 16px !important; gap: 0 !important; }
+  html .wathba-cart-panel .wathba-cart-item { background: none !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .09) !important; border-radius: 0 !important; box-shadow: none !important; padding: 12px 0 !important; }
+  html .wathba-cart-panel .wathba-cart-item:last-child { border-bottom: 0 !important; }
+  html .wathba-cart-panel .wathba-cart-item-top { grid-template-columns: 72px 1fr 28px !important; gap: 12px !important; align-items: start !important; }
+  html .wathba-cart-panel .wathba-cart-item-thumb { width: 72px; height: 72px; border-radius: 12px; }
+  html .wathba-cart-panel .wathba-cart-item-thumb img { border-radius: 12px; }
+  html .wathba-cart-panel .wathba-cart-item-info h3 { font-size: 15px !important; margin: 2px 0 3px !important; line-height: 1.3 !important; }
+  html .wathba-cart-panel .wathba-cart-item-info p { font-size: 12px !important; margin: 0 !important; }
+  html .wathba-cart-panel .wathba-cart-remove { width: 28px !important; min-width: 28px !important; height: 28px !important; background: transparent !important; border: 0 !important; opacity: .6; }
+  html .wathba-cart-panel .wathba-cart-remove .material-symbols-outlined { font-size: 18px !important; }
+  html .wathba-cart-panel .wathba-cart-item-bottom { margin-top: -26px !important; padding-inline-start: 84px !important; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 8px !important; }
+  html .wathba-cart-panel .wathba-cart-item-bottom strong { font-size: 13px !important; padding: 0 !important; background: none !important; border: 0 !important; min-height: 0 !important; color: #fff !important; }
+  html .wathba-cart-panel .wathba-cart-stepper { height: 32px !important; padding: 2px !important; gap: 2px !important; border-radius: 999px !important; }
+  html .wathba-cart-panel .wathba-cart-stepper button { width: 28px !important; height: 28px !important; min-width: 28px !important; }
+  html .wathba-cart-panel .wathba-cart-stepper .material-symbols-outlined { font-size: 16px !important; }
+  html .wathba-cart-panel .wathba-cart-stepper b { min-width: 22px !important; font-size: 14px !important; }
+  html .wathba-cart-panel .wathba-cart-footer { display: grid !important; grid-template-columns: auto 1fr !important; gap: 8px 10px !important; align-items: center !important;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)) !important; border-top: 1px solid rgba(255, 255, 255, .1) !important; }
+  html .wathba-cart-panel .wathba-cart-footer > * { margin: 0 !important; }
+  html .wathba-cart-panel .wathba-cart-notes-toggle, html .wathba-cart-panel .wathba-cart-notes, html .wathba-cart-panel .wathba-cart-clear { grid-column: 1 / -1 !important; }
+  html .wathba-cart-panel .wathba-cart-notes-toggle { min-height: 38px !important; height: 38px !important; font-size: 13px !important; border-radius: 12px !important; }
+  html .wathba-cart-panel .wathba-cart-summary { display: grid !important; gap: 2px !important; padding: 0 2px !important; background: none !important; border: 0 !important; min-height: 0 !important; }
+  html .wathba-cart-panel .wathba-cart-summary span { font-size: 11px !important; }
+  html .wathba-cart-panel .wathba-cart-summary strong { font-size: 17px !important; white-space: nowrap; }
+  html .wathba-cart-panel .wathba-cart-order { min-height: 50px !important; height: 50px !important; font-size: 15px !important; border-radius: 999px !important; width: 100% !important; }
+  html .wathba-cart-panel .wathba-cart-clear { min-height: 30px !important; height: 30px !important; background: none !important; border: 0 !important; font-size: 12px !important; text-decoration: underline; text-underline-offset: 3px; }
+}
+/* Phone menu: the dash sits in the middle between the Arabic and English names. */
+.wathba-mobile-menu .wathba-pill-dash { flex: 1 1 auto; text-align: center; opacity: .45; font-weight: 400; }
