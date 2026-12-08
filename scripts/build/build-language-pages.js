@@ -86,6 +86,14 @@ function finalizeLanguageLinks() {
     const lang = file.endsWith('-en.html') ? 'en' : 'ar';
     html = localizedLinks(html, lang);
     html = html.replace(/<(nav|header)\b[\s\S]*?<\/\1>/g, fragment => fragment.replace(/class="(hidden md:flex[^"]*)"/g, (_, classes) => `class="${classes.includes('wathba-desktop-links') ? classes : classes + ' wathba-desktop-links'}"`));
+    // Desktop nav: a FAQ link after About on every page (owner, 2026-12-08), rebuilt each time in the page's language.
+    html = html.replace(/<div class="[^"]*wathba-desktop-links[^"]*">[\s\S]*?<\/div>/, links => {
+      links = links.replace(/\s*<a\b[^>]*data-wathba-faq-nav[^>]*>[\s\S]*?<\/a>/g, '');
+      return links.replace(/(<a\b([^>]*?)href="about(?:-en)?\.html"[^>]*>[\s\S]*?<\/a>)/, (about, _, attrs) => {
+        const cls = (attrs.match(/class="([^"]*)"/) || [])[1] || '';
+        return `${about}\n          <a class="${cls}" data-wathba-faq-nav href="${routes.pageFile('faq.html', lang)}">${lang === 'ar' ? 'الأسئلة الشائعة' : 'FAQ'}</a>`;
+      });
+    });
     if (!html.includes('src="assets/js/language.js')) html = html.replace(/(<script src="assets\/js\/tailwind-config\.js[^>]*><\/script>)/, '$1\n    <script src="assets/js/language.js"></script>');
     if (!html.includes('src="assets/js/site-structure.js')) html = html.replace(/(<script src="assets\/js\/language\.js[^>]*><\/script>)/, '$1\n    <script src="assets/js/site-structure.js"></script>');
     if (routes.isPage(file)) {

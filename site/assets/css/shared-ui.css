@@ -4886,3 +4886,12 @@ html[dir="rtl"] #productsHeading { direction: rtl !important; text-align: right 
 @media (max-width: 768px) {
   .wathba-products-grid .product-card .flex.justify-between.items-start > * { text-align: start !important; }
 }
+
+/* WHATSAPP GLYPH EVERYWHERE (owner, 2026-12-08): every WhatsApp button uses the same Simple Icons glyph (CC0). */
+.wathba-footer-wa-svg { display: inline-flex; align-items: center; justify-content: center; }
+.wathba-footer-wa-svg svg { width: 100%; height: 100%; display: block; }
+.wathba-wa-glyph { display: inline-flex; width: 22px; height: 22px; flex: none; }
+.wathba-wa-glyph svg { width: 100%; height: 100%; display: block; }
+.wathba-mobile-social-link.wathba-social-whatsapp { display: inline-flex !important; align-items: center !important; gap: 8px !important; background: #25d366 !important; border-color: #25d366 !important; }
+.wathba-mobile-social-link.wathba-social-whatsapp svg { width: 18px; height: 18px; flex: none; }
+.wathba-cart-order { gap: 10px !important; }
