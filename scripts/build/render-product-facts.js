@@ -8,7 +8,7 @@ function render(product, lang) {
   const intro = entry.rows.length
     ? (ar ? 'القياسات التالية مرجعية للتصميم؛ نؤكد قياسات القطعة النهائية وتجهيزها قبل تثبيت الطلب.' : 'These are design reference dimensions; final item dimensions and configuration are confirmed before an order is agreed.')
     : (ar ? 'تحدد القياسات والخامات والخيارات حسب الموديل أو التصميم المطلوب. تواصل معنا لتأكيد تفاصيل القطعة قبل الطلب.' : 'Dimensions, materials and options depend on the requested model or design. Contact us to confirm the actual item before ordering.');
-  const rows = entry.rows.map(r => `<div class="wathba-spec-row"><dt>${escape(r.label[lang])}</dt><dd><bdi>${escape(r.value[lang])}</bdi></dd></div>`).join('\n');
+  const rows = entry.rows.map(r => `<div class="wathba-spec-row"><dt>${escape(r.label[lang])}</dt><dd><bdi dir="${ar ? 'rtl' : 'ltr'}">${escape(r.value[lang])}</bdi></dd></div>`).join('\n');
   const state = entry.commerce.availability;
   const states = {
     InStock:['متوفر','In stock'],OutOfStock:['غير متوفر','Out of stock'],PreOrder:['طلب مسبق','Pre-order'],BackOrder:['طلب مع انتظار التوريد','Back order'],

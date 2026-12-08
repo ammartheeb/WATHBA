@@ -1,0 +1,132 @@
+/* Shared layout for the About, Contact and FAQ pages (ab-* / pg-*). Text starts on the reading side. */
+/* About page, rebuilt 2026-12-08 (owner): text starts on the reading side (right in Arabic, left in English). */
+.ab-page { --ab-ink: #f2efee; --ab-ink-2: #c4c7c8; --ab-ink-3: #8f9293; --ab-line: rgba(255, 255, 255, .1); --ab-paper: #f1efea; color: var(--ab-ink); text-align: start; }
+html[dir="rtl"] .ab-page { text-align: right; }
+html[dir="ltr"] .ab-page { text-align: left; }
+.ab-wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.ab-eyebrow { display: inline-block; font: 600 13px/1 "Be Vietnam Pro", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--ab-ink-3); margin-bottom: 18px; }
+html[dir="rtl"] .ab-eyebrow { letter-spacing: 0; font-size: 15px; font-weight: 800; }
+.ab-h1 { font: 400 clamp(64px, 11vw, 150px)/.92 "Anton", sans-serif; text-transform: uppercase; letter-spacing: -.01em; margin: 0; color: #fff; }
+html[dir="rtl"] .ab-h1 { font-family: "Be Vietnam Pro", sans-serif; font-weight: 900; line-height: 1.1; letter-spacing: 0; }
+.ab-h2 { font: 400 clamp(36px, 5vw, 64px)/1 "Anton", sans-serif; text-transform: uppercase; margin: 0 0 22px; color: #fff; }
+.ab-h2-xl { font-size: clamp(44px, 7vw, 96px); }
+html[dir="rtl"] .ab-h2 { font-family: "Be Vietnam Pro", sans-serif; font-weight: 900; line-height: 1.25; }
+.ab-text, .ab-lede { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.8; color: var(--ab-ink-2); max-width: 62ch; margin: 0; }
+.ab-lede { margin-top: 26px; color: var(--ab-ink); }
+html[dir="rtl"] .ab-text, html[dir="rtl"] .ab-lede { line-height: 2; font-weight: 500; }
+.ab-page section { position: relative; }
+.ab-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 48px 0 96px; }
+.ab-hero-art { margin: 0; background: var(--ab-paper); border-radius: 6px; padding: 14px; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9); transform: rotate(-2deg); }
+.ab-hero-art img { width: 100%; height: auto; display: block; }
+.ab-name { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; padding: 72px 0; border-top: 1px solid var(--ab-line); }
+.ab-big { font: 900 clamp(110px, 17vw, 240px)/1.15 "Be Vietnam Pro", sans-serif; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .35); text-align: center; }
+.ab-mission { background: #0d0d0d; border-block: 1px solid var(--ab-line); padding: 110px 0; overflow: hidden; }
+.ab-mission .ab-text { max-width: 70ch; }
+.ab-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
+.ab-numbers > div { border-top: 2px solid #fff; padding-top: 16px; display: grid; gap: 8px; }
+.ab-numbers b { font: 400 clamp(52px, 6vw, 80px)/1 "Anton", sans-serif; color: #fff; }
+.ab-numbers span { color: var(--ab-ink-2); font-size: 15px; line-height: 1.6; }
+.ab-how { padding: 100px 0 40px; }
+.ab-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ab-card { border: 1px solid var(--ab-line); border-radius: 22px; padding: 28px 24px; background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015)); display: grid; align-content: start; gap: 12px; min-height: 250px; }
+.ab-card-n { font: 400 30px/1 "Anton", sans-serif; color: var(--ab-ink-3); }
+.ab-card h3 { margin: 8px 0 0; font-size: 22px; font-weight: 900; color: #fff; line-height: 1.3; }
+.ab-card p { margin: 0; color: var(--ab-ink-2); font-size: 16px; line-height: 1.8; }
+.ab-gear { padding: 80px 0 100px; }
+.ab-prods { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.ab-prods a { display: grid; gap: 10px; color: #fff; text-decoration: none; }
+.ab-prod-pic { display: block; aspect-ratio: 1; border-radius: 16px; background: var(--ab-paper); overflow: hidden; transition: transform .3s ease; }
+.ab-prod-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ab-prods a:hover .ab-prod-pic { transform: translateY(-4px); }
+.ab-prod-name { font-weight: 800; font-size: 15px; line-height: 1.4; }
+.ab-prod-sub { font-size: 12px; color: var(--ab-ink-3); direction: ltr; unicode-bidi: isolate; margin-top: -6px; }
+.ab-chars { background: #0d0d0d; border-block: 1px solid var(--ab-line); padding: 90px 0 0; overflow: hidden; }
+.ab-chars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+.ab-chars-text { padding-bottom: 90px; }
+.ab-link { display: inline-flex; margin-top: 30px; padding: 15px 28px; border-radius: 999px; background: #fff; color: #131313; font-weight: 800; font-size: 16px; text-decoration: none; transition: transform .2s ease; }
+.ab-link:hover { transform: scale(1.04); }
+/* Character reference 2.1: Dheeb on the viewer's left and Sakhr on the right in every language. */
+.ab-chars-art { direction: ltr; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 0; }
+.ab-ch { margin: 0; position: relative; }
+.ab-ch img { width: 100%; height: auto; display: block; mix-blend-mode: lighten; }
+.ab-ch figcaption { position: absolute; bottom: 18px; left: 50%; translate: -50% 0; font: 400 22px/1 "Anton", sans-serif; letter-spacing: .06em; color: #fff; background: rgba(0, 0, 0, .55); padding: 8px 14px; border-radius: 999px; }
+html[lang="ar"] .ab-ch figcaption { font-family: "Be Vietnam Pro", sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 0; }
+.ab-cta { text-align: center; padding: 120px 0 130px; }
+.ab-cta .ab-text { margin-inline: auto; }
+.ab-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
+.ab-cta-row > a { padding: 18px 36px !important; }
+@media (max-width: 1023px) {
+  .ab-cards { grid-template-columns: repeat(2, 1fr); }
+  .ab-prods { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 899px) {
+  .ab-page { padding-top: 96px !important; }
+  .ab-hero { grid-template-columns: 1fr; gap: 34px; padding: 20px 0 64px; }
+  .ab-hero-art { transform: rotate(-1.5deg); padding: 10px; }
+  .ab-name { grid-template-columns: 1fr; gap: 6px; padding: 56px 0; }
+  .ab-big { font-size: 34vw; text-align: start; line-height: 1.15; }
+  .ab-mission { padding: 72px 0; }
+  .ab-numbers { gap: 12px; margin-top: 40px; }
+  .ab-numbers span { font-size: 13px; }
+  .ab-how { padding: 64px 0 24px; }
+  .ab-gear { padding: 56px 0 72px; }
+  .ab-chars { padding-top: 64px; }
+  .ab-chars-grid { grid-template-columns: 1fr; gap: 10px; }
+  .ab-chars-text { padding-bottom: 0; }
+  .ab-chars-art { width: min(100%, 460px); margin-inline: auto; }
+  .ab-cta { padding: 80px 0 96px; }
+  .ab-cta-row > a { width: 100%; }
+}
+@media (max-width: 560px) {
+  .ab-cards { grid-template-columns: 1fr; }
+  .ab-card { min-height: 0; padding: 22px 20px; }
+  .ab-prods { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .ab-numbers { grid-template-columns: 1fr; }
+  .ab-numbers > div { grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+  .ab-numbers b { font-size: 52px; min-width: 70px; }
+}
+
+/* Contact and FAQ pages (2026-12-08): same system as the About page. */
+.pg-head { padding: 40px 0 64px; }
+.pg-start { justify-content: flex-start !important; margin-top: 30px !important; align-items: center; }
+.pg-wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 800; font-size: 17px; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+.pg-wa-btn:hover { background: #1ebe5b; transform: scale(1.03); }
+.pg-wa-ico { width: 24px; height: 24px; flex: none; }
+.pg-ghost-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; transition: background .2s ease; }
+.pg-ghost-btn:hover { background: rgba(255, 255, 255, .08); }
+.pg-phone { color: var(--ab-ink-2); font: 600 17px/1 "Be Vietnam Pro", sans-serif; text-decoration: none; unicode-bidi: isolate; }
+.pg-ways { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 16px; padding-bottom: 96px; }
+.ab-page .pg-card-h { margin: 8px 0 0 !important; font-size: 22px !important; line-height: 1.3 !important; font-weight: 900; color: #fff; }
+.pg-card-link { color: #fff; font-weight: 700; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; justify-self: start; unicode-bidi: isolate; }
+.pg-social-card .wathba-contact-social-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pg-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.pg-tips-h { margin: 34px 0 10px; color: #fff; font-size: 17px; font-weight: 800; }
+.pg-tips { margin: 0; padding-inline-start: 20px; color: var(--ab-ink-2); line-height: 2; font-size: 16px; list-style: disc; }
+.pg-form { display: grid; gap: 8px; padding: 30px; border: 1px solid var(--ab-line); border-radius: 22px; background: #151515; }
+.pg-form label { font-size: 14px; font-weight: 700; color: var(--ab-ink-2); margin-top: 10px; }
+.pg-form input, .pg-form textarea { width: 100%; background: #0d0d0d; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 14px 16px; color: #fff; font-size: 16px; font-family: inherit; resize: vertical; }
+.pg-form input:focus, .pg-form textarea:focus { outline: 2px solid #fff; outline-offset: 1px; border-color: transparent; }
+.pg-form [aria-invalid] { border-color: rgba(255, 90, 90, .85); }
+html[dir="rtl"] .pg-form input[dir="ltr"] { text-align: right; }
+.pg-form button { margin-top: 18px; min-height: 54px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 800; font-size: 17px; border: 0; cursor: pointer; }
+.pg-form-note { margin: 6px 0 0; min-height: 1.4em; font-size: 14px; color: var(--ab-ink-2); }
+.pg-faq { padding-bottom: 40px; max-width: 900px; }
+.ab-page .pg-faq-title { margin: 46px 0 14px !important; line-height: 1.4 !important; font-size: 15px !important; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ab-ink-3); }
+html[dir="rtl"] .ab-page .pg-faq-title { letter-spacing: 0; font-size: 17px !important; }
+.pg-faq .academy-faq { border-top: 1px solid var(--ab-line); }
+.pg-faq details { border-bottom: 1px solid var(--ab-line); }
+.pg-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 22px 0; font-size: clamp(18px, 2vw, 22px); font-weight: 800; color: #fff; line-height: 1.5; }
+.pg-faq summary::-webkit-details-marker { display: none; }
+.pg-faq summary::after { content: "+"; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); display: grid; place-items: center; font: 400 22px/1 "Be Vietnam Pro", sans-serif; transition: transform .25s ease; }
+.pg-faq details[open] summary::after { transform: rotate(45deg); }
+.pg-faq details p { margin: 0 0 24px; color: var(--ab-ink-2); font-size: 17px; line-height: 1.9; max-width: 70ch; }
+.pg-faq details a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 899px) {
+  .pg-head { padding: 16px 0 40px; }
+  .pg-ways { grid-template-columns: 1fr; padding-bottom: 56px; }
+  .pg-form-grid { grid-template-columns: 1fr; gap: 30px; }
+  .pg-form { padding: 22px 18px; }
+  .pg-start .pg-wa-btn { width: 100%; }
+  .pg-start { flex-direction: column; align-items: stretch !important; }
+  .pg-phone { text-align: center; }
+}

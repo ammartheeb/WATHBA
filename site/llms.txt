@@ -20,6 +20,8 @@
 - [Learn calisthenics by goal and equipment | WATHBA Academy](https://wathba-rosy.vercel.app/academy-en.html): WATHBA Academy: calisthenics guides from zero, a weekly plan, home training, pull-ups, push-ups and handstands, all backed by reliable sources.
 - [عن وثبة | معدات الكاليستنكس في الأردن](https://wathba-rosy.vercel.app/about.html): تعرّف على وثبة ومعدات الكاليستنكس للمنزل والمساحات التدريبية في الأردن، وكيفية طلب تجهيزات تناسب هدفك ومساحتك.
 - [About WATHBA | Calisthenics Equipment in Jordan](https://wathba-rosy.vercel.app/about-en.html): Learn about WATHBA, our approach to calisthenics equipment in Jordan and how to choose a home or custom training setup for your space and goals.
+- [الأسئلة الشائعة | وثبة لمعدات الكاليستنكس في الأردن](https://wathba-rosy.vercel.app/faq.html): أجوبة قصيرة عن الطلب من وثبة والأسعار ومقاسات عقلة الحائط والمتوازي وديب بار الحائط وحلقات الجمباز، ومن أين تبدأ التدريب.
+- [FAQ | WATHBA Calisthenics Equipment in Jordan](https://wathba-rosy.vercel.app/faq-en.html): Short answers about ordering from WATHBA, prices, the sizes of the wall pull-up bar, parallel bars, wall dip bars and gymnastic rings, and where to start training.
 - [تواصل مع وثبة | معدات الكاليستنكس في الأردن](https://wathba-rosy.vercel.app/contact.html): تواصل مع وثبة في الأردن للاستفسار عن عقلة الحائط والباراليتس والمتوازي وتجهيزات الكاليستنكس حسب الطلب عبر واتساب.
 - [Contact WATHBA | Calisthenics Equipment in Jordan](https://wathba-rosy.vercel.app/contact-en.html): Contact WATHBA in Jordan on WhatsApp to ask about calisthenics equipment, dimensions, product options, prices and custom training setups.
 

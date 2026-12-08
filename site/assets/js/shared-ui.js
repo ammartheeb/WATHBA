@@ -7,6 +7,7 @@ const WATHBA_SHARED_TRANSLATIONS = {
     navAcademy: "Academy",
     navAbout: "About",
     navContact: "Contact",
+    navFaq: "FAQ",
     whatsappLabel: "Chat with us",
     whatsappMessage: "Hello WATHBA, I want to ask about calisthenics equipment",
     footerText:
@@ -31,6 +32,7 @@ const WATHBA_SHARED_TRANSLATIONS = {
     navAcademy: "الأكاديمية",
     navAbout: "من نحن",
     navContact: "تواصل معنا",
+    navFaq: "الأسئلة الشائعة",
     whatsappLabel: "راسلنا",
     whatsappMessage: "مرحبا WATHBA، أريد الاستفسار عن معدات الكاليستنكس",
     footerText:
@@ -362,6 +364,7 @@ function wathbaRenderMobileMenu() {
       <a href="products.html" data-page="products">${wathbaT("navProducts")}</a>
       <a href="${wathbaAcademyUrl()}" data-page="academy">${wathbaT("navAcademy")}</a>
       <a href="about.html" data-page="about">${wathbaT("navAbout")}</a>
+      <a href="faq.html" data-page="faq">${wathbaT("navFaq")}</a>
       <a href="contact.html" data-page="contact">${wathbaT("navContact")}</a>
     </div>
 
@@ -622,6 +625,7 @@ function wathbaRenderFooter() {
             <li><a href="products.html">${wathbaT("navProducts")}</a></li>
             <li><a href="${wathbaAcademyUrl()}">${wathbaT("navAcademy")}</a></li>
             <li><a href="about.html">${wathbaT("navAbout")}</a></li>
+            <li><a href="faq.html">${wathbaT("navFaq")}</a></li>
             <li><a href="contact.html">${wathbaT("navContact")}</a></li>
           </ul>
         </div>
@@ -658,6 +662,7 @@ function wathbaTranslateDesktopNav() {
     "academy.html": wathbaT("navAcademy"),
     "academy-en.html": wathbaT("navAcademy"),
     "about.html": wathbaT("navAbout"),
+    "faq.html": wathbaT("navFaq"),
     "contact.html": wathbaT("navContact")
   };
 

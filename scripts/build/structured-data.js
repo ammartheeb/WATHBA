@@ -58,6 +58,8 @@ function graphFor(file, html, {origin, catalog, facts}) {
       author:{'@id':org},publisher:{'@id':org},mainEntityOfPage:{'@id':webpage['@id']}});
     webpage.mainEntity = {'@id':id};
     // No invented publication dates, reviewer identities, or article photographs.
+  }
+  if (faqPage(file)) {
     const faqs = visibleFaqs(html);
     if (faqs.length) graph.push({'@type':'FAQPage','@id':current + '#faq',url:current,inLanguage:lang,isPartOf:{'@id':webpage['@id']},
       mainEntity:faqs.map(f => ({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))});
@@ -73,8 +75,10 @@ function graphFor(file, html, {origin, catalog, facts}) {
 }
 
 // FAQ structured data mirrors the questions a visitor can read on the page, never hidden copy.
+// Academy guides and the FAQ page (faq.html) carry FAQPage; the FAQ page has several question groups.
+function faqPage(file) { return articlePage(file) || /^faq(?:-en)?\.html$/.test(file); }
 function visibleFaqs(html) {
-  const block = html.match(/<div class="academy-faq">([\s\S]*?)<\/div>/)?.[1] || '';
+  const block = [...html.matchAll(/<div class="academy-faq">([\s\S]*?)<\/div>/g)].map(m => m[1]).join('');
   return [...block.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
     .map(m => ({q:text(m[1]),a:text(m[2])})).filter(f => f.q && f.a);
 }
@@ -84,7 +88,7 @@ function buildStructuredData(options = {}) {
   const canonical = fs.readFileSync(path.join(root,'index.html'),'utf8').match(/rel="canonical" href="(https:\/\/[^/]+)/)?.[1];
   const origin = validOrigin(options.origin || process.env.WATHBA_SITE_URL || canonical || identity.origin);
   const catalog = loadCatalog(root), facts = JSON.parse(fs.readFileSync(path.join(__dirname,'../../content/product-facts.json'),'utf8'));
-  const files = fs.readdirSync(root).filter(f => /^(index|products|about|contact|academy(?:-[a-z-]+)?|equipment-[a-z0-9-]+|category-[a-z0-9-]+)(?:-en)?\.html$/.test(f)).sort();
+  const files = fs.readdirSync(root).filter(f => /^(index|products|about|contact|faq|academy(?:-[a-z-]+)?|equipment-[a-z0-9-]+|category-[a-z0-9-]+)(?:-en)?\.html$/.test(f)).sort();
   const counts = {};
   for (const file of files) {
     const location = path.join(root,file);
@@ -111,5 +115,5 @@ function buildStructuredData(options = {}) {
   return {origin,pages:files.length,counts,pending};
 }
 function langByline(file) { return file.endsWith('-en.html') ? 'Prepared by WATHBA Academy' : 'إعداد أكاديمية وثبة'; }
-module.exports = {buildStructuredData,graphFor,validOrigin,loadCatalog,articlePage,visibleFaqs};
+module.exports = {buildStructuredData,graphFor,validOrigin,loadCatalog,articlePage,faqPage,visibleFaqs};
 if (require.main === module) console.log(JSON.stringify(buildStructuredData({origin:process.argv[2]}),null,2));

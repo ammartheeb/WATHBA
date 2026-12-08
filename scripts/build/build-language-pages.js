@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const routes = require('../../site/assets/js/language.js');
 const copy = require('../../content/page-translations.json');
 const root = path.resolve(__dirname, '../../site');
-const cores = ['index', 'products', 'about', 'contact'];
+const cores = ['index', 'products', 'about', 'contact', 'faq'];
 const metadata = {
   index: {
     ar: ['معدات الكاليستنكس في الأردن | وثبة WATHBA', 'اكتشف معدات الكاليستنكس من وثبة في الأردن: عقلة حائط، باراليتس، متوازي، حلقات وتجهيزات مخصصة. تعلّم التمارين واختر المعدات المناسبة لهدفك.'],
@@ -19,6 +19,10 @@ const metadata = {
   about: {
     ar: ['عن وثبة | معدات الكاليستنكس في الأردن', 'تعرّف على وثبة ومعدات الكاليستنكس للمنزل والمساحات التدريبية في الأردن، وكيفية طلب تجهيزات تناسب هدفك ومساحتك.'],
     en: ['About WATHBA | Calisthenics Equipment in Jordan', 'Learn about WATHBA, our approach to calisthenics equipment in Jordan and how to choose a home or custom training setup for your space and goals.']
+  },
+  faq: {
+    ar: ['الأسئلة الشائعة | وثبة لمعدات الكاليستنكس في الأردن', 'أجوبة قصيرة عن الطلب من وثبة والأسعار ومقاسات عقلة الحائط والمتوازي وديب بار الحائط وحلقات الجمباز، ومن أين تبدأ التدريب.'],
+    en: ['FAQ | WATHBA Calisthenics Equipment in Jordan', 'Short answers about ordering from WATHBA, prices, the sizes of the wall pull-up bar, parallel bars, wall dip bars and gymnastic rings, and where to start training.']
   },
   contact: {
     ar: ['تواصل مع وثبة | معدات الكاليستنكس في الأردن', 'تواصل مع وثبة في الأردن للاستفسار عن عقلة الحائط والباراليتس والمتوازي وتجهيزات الكاليستنكس حسب الطلب عبر واتساب.'],

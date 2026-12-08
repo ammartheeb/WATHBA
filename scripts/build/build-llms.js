@@ -25,12 +25,12 @@ function buildLlms(options = {}) {
   const url = file => origin + (file === 'index.html' ? '/' : '/' + file);
   const files = fs.readdirSync(root).filter(f => f.endsWith('.html') && f !== 'product.html').sort();
   const groups = [
-    ['Main pages / الصفحات الرئيسية', f => /^(index|about|contact|products|academy)(-en)?\.html$/.test(f)],
+    ['Main pages / الصفحات الرئيسية', f => /^(index|about|contact|faq|products|academy)(-en)?\.html$/.test(f)],
     ['Academy guides / أدلة أكاديمية وثبة', f => /^academy-(?!en\.html$)[a-z-]+\.html$/.test(f)],
     ['Equipment categories / أقسام المعدات', f => f.startsWith('category-')],
     ['Equipment / المعدات', f => f.startsWith('equipment-')]
   ];
-  const first = ['index.html','products.html','academy.html','about.html','contact.html'];
+  const first = ['index.html','products.html','academy.html','about.html','faq.html','contact.html'];
   const rank = base => { const i = first.indexOf(base); return (i < 0 ? 9 : i) + base; };
   const order = f => [rank(f.replace(/-en\.html$/,'.html')), f.endsWith('-en.html') ? 1 : 0];
   const sorted = list => list.sort((a,b) => { const [x,i] = order(a), [y,j] = order(b); return x === y ? i - j : x < y ? -1 : 1; });

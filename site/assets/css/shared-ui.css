@@ -4871,3 +4871,18 @@ section:has(> #allProducts) { padding-top: 0 !important; }
 }
 /* Phone menu: the dash sits in the middle between the Arabic and English names. */
 .wathba-mobile-menu .wathba-pill-dash { flex: 1 1 auto; text-align: center; opacity: .45; font-weight: 400; }
+
+/* Product cards on phones (owner, 2026-12-08, round 2): no shadow halo around the size chips (it drew a grey
+   band across the drawing), and the name sits on its own line above the category instead of being squeezed beside it. */
+@media (max-width: 768px) {
+  html body #homeFeaturedProducts .home-product-overlay, html body .wathba-products-grid .product-overlay,
+  html body #homeFeaturedProducts .home-product-overlay *, html body .wathba-products-grid .product-overlay *,
+  html[data-wathba-lang] body #homeFeaturedProducts .home-product-overlay span, html[data-wathba-lang] body .wathba-products-grid .product-overlay span { box-shadow: none !important; filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .wathba-products-grid .product-card .flex.justify-between.items-start { flex-direction: column !important; align-items: stretch !important; gap: 4px !important; }
+  .wathba-products-grid .product-card h2 { width: 100% !important; }
+}
+/* Arabic product headings that use the display-hero class read right to left like the rest of the page. */
+html[dir="rtl"] #productsHeading { direction: rtl !important; text-align: right !important; }
+@media (max-width: 768px) {
+  .wathba-products-grid .product-card .flex.justify-between.items-start > * { text-align: start !important; }
+}

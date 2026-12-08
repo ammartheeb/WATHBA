@@ -335,110 +335,6 @@
     "ar": "تواصل معنا",
     "en": "Contact"
   },
-  "contact-007": {
-    "ar": "أداء بلا تنازل",
-    "en": "UNCOMPROMISING PERFORMANCE"
-  },
-  "contact-008": {
-    "ar": "جهّز مساحة<br>تدريبك",
-    "en": "LET’S BUILD<br>YOUR SETUP"
-  },
-  "contact-009": {
-    "ar": "دعم مباشر",
-    "en": "Instant Support"
-  },
-  "contact-010": {
-    "ar": "تواصل معنا مباشرة عبر واتساب، واحكِ لنا عن المنتج أو المساحة أو التجهيز الذي تريده، وسنساعدك بالاختيار والتفاصيل.",
-    "en": "Connect with our equipment specialists directly. We offer personalized quotes and technical consultations via WhatsApp."
-  },
-  "contact-011": {
-    "ar": "<a class=\"wathba-contact-wa-hero\" href=\"https://wa.me/962791752349?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20WATHBA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D8%A7%D9%84%D9%8A%D8%B3%D8%AA%D9%86%D9%83%D8%B3\" data-wathba-whatsapp-link target=\"_blank\"\n                rel=\"noopener noreferrer\">",
-    "en": "<a class=\"wathba-contact-wa-hero\" href=\"https://wa.me/962791752349?text=Hello%20WATHBA%2C%20I%20want%20to%20ask%20about%20calisthenics%20equipment\" data-wathba-whatsapp-link target=\"_blank\"\n                rel=\"noopener noreferrer\">"
-  },
-  "contact-012": {
-    "ar": "راسلنا واتساب",
-    "en": "CHAT ON WHATSAPP"
-  },
-  "contact-013": {
-    "ar": "تفاصيل<br>الاستفسار",
-    "en": "INQUIRY<br>DETAILS"
-  },
-  "contact-014": {
-    "ar": "اكتب لنا ما الذي تبحث عنه: تجهيز منزلي، عقلة، متوازي، حلقات، أو مساحة كاليسثنكس كاملة. سنساعدك تختار الأنسب حسب هدفك والمساحة المتوفرة.",
-    "en": "Tell us about your space and goals. Whether you're building a home gym or a professional calisthenics park, we've got the expertise to guide you."
-  },
-  "contact-015": {
-    "ar": "\n          <div class=\"space-y-2 group\">\n            <label for=\"contactName\" class=\"font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors\">الاسم الكامل</label>\n            <input id=\"contactName\" name=\"name\" required=\"\" autocomplete=\"name\" class=\"w-full bg-transparent border-b border-outline-variant py-4 font-headline-md text-headline-md uppercase placeholder:text-surface-variant transition-all focus:border-primary\" placeholder=\"اكتب اسمك\" type=\"text\">\n          </div>\n\n          <div class=\"space-y-2 group\">\n            <label for=\"contactPhone\" class=\"font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors\">رقم الهاتف</label>\n            <input id=\"contactPhone\" name=\"phone\" required=\"\" autocomplete=\"tel\" class=\"w-full bg-transparent border-b border-outline-variant py-4 font-headline-md text-headline-md uppercase placeholder:text-surface-variant transition-all focus:border-primary\" placeholder=\"+962\" type=\"tel\">\n          </div>\n\n          <div class=\"space-y-2 group\">\n            <label for=\"contactMessage\" class=\"font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors\">الرسالة / تفاصيل المعدات</label>\n            <textarea id=\"contactMessage\" name=\"message\" required=\"\" class=\"w-full bg-transparent border-b border-outline-variant py-4 font-headline-md text-headline-md uppercase placeholder:text-surface-variant transition-all focus:border-primary resize-none\" placeholder=\"ما المنتج أو التجهيز الذي تبحث عنه؟\" rows=\"4\"></textarea>\n          </div>\n        <div class=\"wathba-contact-final-note\" style=\"display: none; margin-top: 18px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.14); font-size: 14px; line-height: 1.6;\"></div>",
-    "en": "\n          <div class=\"space-y-2 group\">\n            <label for=\"contactName\" class=\"font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors\">FULL NAME</label>\n            <input id=\"contactName\" name=\"name\" required=\"\" autocomplete=\"name\" class=\"w-full bg-transparent border-b border-outline-variant py-4 font-headline-md text-headline-md uppercase placeholder:text-surface-variant transition-all focus:border-primary\" placeholder=\"YOUR NAME\" type=\"text\">\n          </div>\n\n          <div class=\"space-y-2 group\">\n            <label for=\"contactPhone\" class=\"font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors\">PHONE NUMBER</label>\n            <input id=\"contactPhone\" name=\"phone\" required=\"\" autocomplete=\"tel\" class=\"w-full bg-transparent border-b border-outline-variant py-4 font-headline-md text-headline-md uppercase placeholder:text-surface-variant transition-all focus:border-primary\" placeholder=\"+962\" type=\"tel\">\n          </div>\n\n          <div class=\"space-y-2 group\">\n            <label for=\"contactMessage\" class=\"font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors\">MESSAGE / EQUIPMENT SPECS</label>\n            <textarea id=\"contactMessage\" name=\"message\" required=\"\" class=\"w-full bg-transparent border-b border-outline-variant py-4 font-headline-md text-headline-md uppercase placeholder:text-surface-variant transition-all focus:border-primary resize-none\" placeholder=\"WHAT ARE YOU LOOKING FOR?\" rows=\"4\"></textarea>\n          </div>\n        <div class=\"wathba-contact-final-note\" style=\"display: none; margin-top: 18px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.14); font-size: 14px; line-height: 1.6;\"></div>"
-  },
-  "contact-016": {
-    "ar": "رقم الواتساب",
-    "en": "WHATSAPP NUMBER"
-  },
-  "contact-017": {
-    "ar": "language",
-    "en": "language"
-  },
-  "contact-018": {
-    "ar": "تابعنا",
-    "en": "Follow Us"
-  },
-  "contact-019": {
-    "ar": "\n        <div class=\"wathba-contact-social-list\">\n          \n            <a href=\"https://www.instagram.com/wathba.calisthenics/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>Instagram</span>\n              <strong>@wathba.calisthenics</strong>\n            </a>\n          \n            <a href=\"https://www.tiktok.com/@wathba.calisthenics?is_from_webapp=1&amp;sender_device=pc\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>TikTok</span>\n              <strong>@wathba.calisthenics</strong>\n            </a>\n          \n            <a href=\"https://www.facebook.com/profile.php?id=61591296419542\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>Facebook</span>\n              <strong>WATHBA Calisthenics</strong>\n            </a>\n          \n        </div>\n      ",
-    "en": "\n        <div class=\"wathba-contact-social-list\">\n          \n            <a href=\"https://www.instagram.com/wathba.calisthenics/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>Instagram</span>\n              <strong>@wathba.calisthenics</strong>\n            </a>\n          \n            <a href=\"https://www.tiktok.com/@wathba.calisthenics?is_from_webapp=1&amp;sender_device=pc\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>TikTok</span>\n              <strong>@wathba.calisthenics</strong>\n            </a>\n          \n            <a href=\"https://www.facebook.com/profile.php?id=61591296419542\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>Facebook</span>\n              <strong>WATHBA Calisthenics</strong>\n            </a>\n          \n        </div>\n      "
-  },
-  "contact-020": {
-    "ar": "الموقع",
-    "en": "LOCATION"
-  },
-  "contact-021": {
-    "ar": "عمّان، الأردن",
-    "en": "AMMAN, JORDAN"
-  },
-  "contact-022": {
-    "ar": "التواصل",
-    "en": "GET IN TOUCH"
-  },
-  "contact-023": {
-    "ar": "راسلنا عبر واتساب",
-    "en": "Message us on WhatsApp"
-  },
-  "contact-024": {
-    "ar": "الأسئلة الشائعة",
-    "en": "FREQUENTLY ASKED"
-  },
-  "contact-025": {
-    "ar": "كيف أطلب؟",
-    "en": "HOW DO I ORDER?"
-  },
-  "contact-026": {
-    "ar": "كل الطلبات تتم عبر واتساب. أرسل لنا المنتج المطلوب، وسنؤكد لك التوفر والتفاصيل والسعر.",
-    "en": "All orders are handled through WhatsApp. Send us the product you want, and we will confirm availability, details, and price."
-  },
-  "contact-027": {
-    "ar": "هل الأسعار ثابتة؟",
-    "en": "ARE PRICES FIXED?"
-  },
-  "contact-028": {
-    "ar": "بعض المنتجات تعتمد على القياس والخامة والتجهيز المطلوب. نؤكد السعر النهائي عبر واتساب قبل أي طلب.",
-    "en": "Some products depend on size, material, and custom setup. We confirm the final price through WhatsApp before any order."
-  },
-  "contact-029": {
-    "ar": "هل يمكن عمل تجهيزات مخصصة؟",
-    "en": "DO YOU MAKE CUSTOM SETUPS?"
-  },
-  "contact-030": {
-    "ar": "نعم، يمكننا المساعدة في تجهيزات منزلية، خارجية، متوازي، عقلات، وأجهزة كاليسثنكس حسب المساحة المتوفرة.",
-    "en": "Yes. We can help with home setups, outdoor bars, multi rigs, and custom calisthenics spaces depending on your area."
-  },
-  "contact-031": {
-    "ar": "هل يمكن تخصيص المعدات؟",
-    "en": "CAN I CUSTOMIZE EQUIPMENT?"
-  },
-  "contact-032": {
-    "ar": "نعم، يمكن تخصيص بعض المعدات حسب القياس، الارتفاع، الشكل، والمساحة المتوفرة. أرسل لنا التفاصيل عبر واتساب.",
-    "en": "Yes. Equipment can be customized by size, height, layout, and available space. Send us your requirements through WhatsApp."
-  },
   "index-039": {
     "ar": "<span class=\"ws-frag ws-k-ar\" dir=\"auto\" style=\"--x:-30vw;--y:-28vh;--tx:-6vw;--ty:-14vh;--r:-4deg;--s:1;--z:0.9;--fs:2.4vw\">عقلة حائط</span><span class=\"ws-frag ws-k-pill solid\" dir=\"auto\" style=\"--x:-39vw;--y:4vh;--tx:-4vw;--ty:2vh;--r:-8deg;--s:1.1;--z:1.2\">Home 60</span><span class=\"ws-frag ws-k-ar\" dir=\"auto\" style=\"--x:41vw;--y:20vh;--tx:6vw;--ty:10vh;--r:-3deg;--s:1;--z:0.5;--fs:2.6vw\">عمّان</span><span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:-17vw;--y:33vh;--tx:-2vw;--ty:12vh;--r:4deg;--s:1;--z:1;--fs:2.8vw\">63 CM</span><span class=\"ws-frag ws-k-pill\" dir=\"auto\" style=\"--x:21vw;--y:37vh;--tx:4vw;--ty:14vh;--r:10deg;--s:1.1;--z:1.3\">Skill 90</span><span class=\"ws-frag ws-k-mono wide-only\" dir=\"auto\" style=\"--x:-44vw;--y:-12vh;--tx:-7vw;--ty:-4vh;--r:0deg;--s:1;--z:0.3\">STEEL · WOOD</span><span class=\"ws-frag ws-k-ar\" dir=\"auto\" style=\"--x:10vw;--y:-40vh;--tx:1vw;--ty:-11vh;--r:-2deg;--s:1;--z:0.6;--fs:1.5vw\">باراليتس بمقبض خشب</span><span class=\"ws-frag ws-k-mono wide-only\" dir=\"auto\" style=\"--x:-9vw;--y:-43vh;--tx:-3vw;--ty:-16vh;--r:2deg;--s:1;--z:0.35\">AMMAN · JORDAN</span><span class=\"ws-frag ws-k-outline\" dir=\"auto\" style=\"--x:39vw;--y:3vh;--tx:5vw;--ty:1vh;--r:-6deg;--s:1;--z:0.8;--fs:2.4vw\">DIPS</span><span class=\"ws-frag ws-k-ar\" dir=\"auto\" style=\"--x:-27vw;--y:23vh;--tx:-5vw;--ty:8vh;--r:3deg;--s:1;--z:0.7;--fs:1.8vw\">حلقات جمباز</span><span class=\"ws-frag ws-k-pill solid\" dir=\"auto\" style=\"--x:6vw;--y:42vh;--tx:0vw;--ty:16vh;--r:-5deg;--s:1.1;--z:1.1\">L-sit</span><span class=\"ws-frag ws-k-mono\" dir=\"auto\" style=\"--x:25vw;--y:29vh;--tx:4vw;--ty:9vh;--r:2deg;--s:1;--z:0.4\">ARM 60 · 90 CM</span><span class=\"ws-frag ws-k-ar wide-only\" dir=\"auto\" style=\"--x:-44vw;--y:38vh;--tx:-6vw;--ty:15vh;--r:-7deg;--s:1;--z:0.8;--fs:2vw\">مونكي بار</span><span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:44vw;--y:38vh;--tx:6vw;--ty:13vh;--r:-4deg;--s:1;--z:1;--fs:2.4vw\">93 CM</span><span class=\"ws-frag ws-k-ar\" dir=\"auto\" style=\"--x:-38vw;--y:-38vh;--tx:-5vw;--ty:-13vh;--r:4deg;--s:1;--z:0.5;--fs:1.7vw\">متوازي أرضي</span><span class=\"ws-frag ws-k-mono wide-only\" dir=\"auto\" style=\"--x:-26vw;--y:43vh;--tx:-3vw;--ty:16vh;--r:0deg;--s:1;--z:0.3\">WALL · FLOOR · RINGS</span><span class=\"ws-frag ws-k-display wide-only\" dir=\"auto\" style=\"--x:30vw;--y:45vh;--tx:5vw;--ty:17vh;--r:-2deg;--s:1;--z:0.6;--fs:1.6vw\">HANDSTAND</span><span class=\"ws-frag ws-k-pill\" dir=\"auto\" style=\"--x:-13vw;--y:-33vh;--tx:-2vw;--ty:-10vh;--r:7deg;--s:1.1;--z:1.2\">البلانش</span>",
     "en": "<span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:-30vw;--y:-28vh;--tx:-6vw;--ty:-14vh;--r:-4deg;--s:1;--z:0.9;--fs:2.4vw\">Wall bar</span><span class=\"ws-frag ws-k-pill solid\" dir=\"auto\" style=\"--x:-39vw;--y:4vh;--tx:-4vw;--ty:2vh;--r:-8deg;--s:1.1;--z:1.2\">Home 60</span><span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:41vw;--y:20vh;--tx:6vw;--ty:10vh;--r:-3deg;--s:1;--z:0.5;--fs:2.6vw\">Amman</span><span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:-17vw;--y:33vh;--tx:-2vw;--ty:12vh;--r:4deg;--s:1;--z:1;--fs:2.8vw\">63 CM</span><span class=\"ws-frag ws-k-pill\" dir=\"auto\" style=\"--x:21vw;--y:37vh;--tx:4vw;--ty:14vh;--r:10deg;--s:1.1;--z:1.3\">Skill 90</span><span class=\"ws-frag ws-k-mono wide-only\" dir=\"auto\" style=\"--x:-44vw;--y:-12vh;--tx:-7vw;--ty:-4vh;--r:0deg;--s:1;--z:0.3\">STEEL · WOOD</span><span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:10vw;--y:-40vh;--tx:1vw;--ty:-11vh;--r:-2deg;--s:1;--z:0.6;--fs:1.5vw\">Wood-grip parallettes</span><span class=\"ws-frag ws-k-mono wide-only\" dir=\"auto\" style=\"--x:-9vw;--y:-43vh;--tx:-3vw;--ty:-16vh;--r:2deg;--s:1;--z:0.35\">AMMAN · JORDAN</span><span class=\"ws-frag ws-k-outline\" dir=\"auto\" style=\"--x:39vw;--y:3vh;--tx:5vw;--ty:1vh;--r:-6deg;--s:1;--z:0.8;--fs:2.4vw\">DIPS</span><span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:-27vw;--y:23vh;--tx:-5vw;--ty:8vh;--r:3deg;--s:1;--z:0.7;--fs:1.8vw\">Gymnastic rings</span><span class=\"ws-frag ws-k-pill solid\" dir=\"auto\" style=\"--x:6vw;--y:42vh;--tx:0vw;--ty:16vh;--r:-5deg;--s:1.1;--z:1.1\">L-sit</span><span class=\"ws-frag ws-k-mono\" dir=\"auto\" style=\"--x:25vw;--y:29vh;--tx:4vw;--ty:9vh;--r:2deg;--s:1;--z:0.4\">ARM 60 · 90 CM</span><span class=\"ws-frag ws-k-display wide-only\" dir=\"auto\" style=\"--x:-44vw;--y:38vh;--tx:-6vw;--ty:15vh;--r:-7deg;--s:1;--z:0.8;--fs:2vw\">Monkey bars</span><span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:44vw;--y:38vh;--tx:6vw;--ty:13vh;--r:-4deg;--s:1;--z:1;--fs:2.4vw\">93 CM</span><span class=\"ws-frag ws-k-display\" dir=\"auto\" style=\"--x:-38vw;--y:-38vh;--tx:-5vw;--ty:-13vh;--r:4deg;--s:1;--z:0.5;--fs:1.7vw\">Floor bars</span><span class=\"ws-frag ws-k-mono wide-only\" dir=\"auto\" style=\"--x:-26vw;--y:43vh;--tx:-3vw;--ty:16vh;--r:0deg;--s:1;--z:0.3\">WALL · FLOOR · RINGS</span><span class=\"ws-frag ws-k-display wide-only\" dir=\"auto\" style=\"--x:30vw;--y:45vh;--tx:5vw;--ty:17vh;--r:-2deg;--s:1;--z:0.6;--fs:1.6vw\">HANDSTAND</span><span class=\"ws-frag ws-k-pill\" dir=\"auto\" style=\"--x:-13vw;--y:-33vh;--tx:-2vw;--ty:-10vh;--r:7deg;--s:1.1;--z:1.2\">Planche</span>"
@@ -542,5 +438,153 @@
   "about-040": {
     "ar": "اسأل عن القياس والسعر، واطلب كل القطع برسالة واتساب واحدة.",
     "en": "Ask about size and price, then order every piece in one WhatsApp message."
+  },
+  "faq-001": {
+    "ar": "الرئيسية",
+    "en": "Home"
+  },
+  "faq-002": {
+    "ar": "المنتجات",
+    "en": "Products"
+  },
+  "faq-003": {
+    "ar": "<a class=\"font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors\"\n            href=\"academy.html\">",
+    "en": "<a class=\"font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors\"\n            href=\"academy-en.html\">"
+  },
+  "faq-004": {
+    "ar": "الأكاديمية",
+    "en": "Academy"
+  },
+  "faq-005": {
+    "ar": "من نحن",
+    "en": "About"
+  },
+  "faq-006": {
+    "ar": "تواصل معنا",
+    "en": "Contact"
+  },
+  "faq-007": {
+    "ar": "مساعدة",
+    "en": "HELP"
+  },
+  "faq-008": {
+    "ar": "الأسئلة الشائعة",
+    "en": "FAQ"
+  },
+  "faq-009": {
+    "ar": "أجوبة قصيرة عن الطلب والمقاسات والتدريب. ما لم تجد جوابه هنا، اسألنا مباشرة على واتساب.",
+    "en": "Short answers about ordering, sizes and training. If your question is not here, ask us directly on WhatsApp."
+  },
+  "faq-010": {
+    "ar": "الطلب والأسعار",
+    "en": "Ordering and prices"
+  },
+  "faq-011": {
+    "ar": "<details>\n<summary>كيف أطلب من وثبة؟</summary>\n<p>أضف القطع التي تريدها إلى السلة، ثم اضغط «اطلب الآن عبر واتساب» فتصلنا كلها برسالة واحدة. ويمكنك أيضًا مراسلتنا مباشرة على واتساب.</p>\n</details>\n<details>\n<summary>هل الأسعار ثابتة؟</summary>\n<p>بعض المنتجات يعتمد سعرها على القياس والخامة والتجهيز المطلوب، لذلك نؤكد السعر النهائي عبر واتساب قبل تثبيت أي طلب.</p>\n</details>\n<details>\n<summary>ما الذي أسأل عنه قبل الطلب؟</summary>\n<p>اسألنا عن السعر النهائي، والتوفر، والألوان والتخصيص، ومدة التجهيز، وهل يشمل الطلب التركيب.</p>\n</details>\n<details>\n<summary>هل يمكن تخصيص المعدات؟</summary>\n<p>نعم، يمكن تخصيص بعض المعدات حسب القياس والارتفاع والشكل والمساحة المتوفرة. أرسل لنا التفاصيل عبر واتساب.</p>\n</details>\n<details>\n<summary>أين أنتم؟</summary>\n<p>وثبة في عمّان، الأردن، والطلبات والاستفسارات كلها عبر واتساب.</p>\n</details>\n",
+    "en": "<details>\n<summary>How do I order from WATHBA?</summary>\n<p>Add the pieces you want to the cart, then tap “Order now on WhatsApp” and they all reach us in one message. You can also message us directly on WhatsApp.</p>\n</details>\n<details>\n<summary>Are prices fixed?</summary>\n<p>Some products are priced by size, material and the setup you need, so we confirm the final price on WhatsApp before any order is agreed.</p>\n</details>\n<details>\n<summary>What should I ask before ordering?</summary>\n<p>Ask us about the final price, availability, colours and customisation, lead time, and whether installation is included.</p>\n</details>\n<details>\n<summary>Can equipment be customised?</summary>\n<p>Yes. Some equipment can be customised by size, height, layout and the space you have. Send us the details on WhatsApp.</p>\n</details>\n<details>\n<summary>Where are you?</summary>\n<p>WATHBA is in Amman, Jordan, and all orders and questions go through WhatsApp.</p>\n</details>\n"
+  },
+  "faq-012": {
+    "ar": "المقاسات والمنتجات",
+    "en": "Sizes and products"
+  },
+  "faq-013": {
+    "ar": "<details>\n<summary>ما الفرق بين Home 60 وSkill 90؟</summary>\n<p>التصميم نفسه والفرق في الذراع: Home 60 بذراع 60 سم وبروز 63 سم من وجه الحائط، وSkill 90 بذراع 90 سم وبروز 93 سم، أي مسافة أكبر بين المسكة والحائط.</p>\n</details>\n<details>\n<summary>هل تركب عقلة الحائط على أي حائط؟</summary>\n<p>تثبت على حائط مناسب بعد فحصه واختيار نظام التثبيت بحسب مادته، ونحدد نطاق التركيب معك عند الطلب.</p>\n</details>\n<details>\n<summary>كم ارتفاع المتوازي الأرضي؟</summary>\n<p>الموديل الصغير اسمه 40 سم وارتفاعه مع القاعدة 43.6 سم، والكبير اسمه 100 سم وارتفاعه مع القاعدة 103.6 سم، قبل الربل. وتنفك الماسورة عن القاعدة للنقل.</p>\n</details>\n<details>\n<summary>كم يبرز ديب بار الحائط عن الحائط؟</summary>\n<p>ماسورة المسكة بطول 70 سم وتبرز 73 سم من وجه الحائط، مع فراغ أمامي لليد نحو 33 سم لكل جهة.</p>\n</details>\n<details>\n<summary>ما قياس حلقات الجمباز؟</summary>\n<p>قطرها الداخلي 18 سم وقطر القبضة 2.8 سم، وهي من أبلكاش البتولا مع حزام بطول 5 م لكل حلقة.</p>\n</details>\n<details>\n<summary>هل تذكرون حدّ التحمل؟</summary>\n<p>لا. وزن القطعة وحدّ التحمل غير معلنين حاليًا، ولا نعتمد رقم تحمل دون اختبار موثّق للمنتج الفعلي وطريقة تثبيته.</p>\n</details>\n",
+    "en": "<details>\n<summary>What is the difference between Home 60 and Skill 90?</summary>\n<p>Same design; the arm is the difference. Home 60 has a 60 cm arm and stands 63 cm off the wall face, Skill 90 has a 90 cm arm and stands 93 cm off it, giving more room between the grip and the wall.</p>\n</details>\n<details>\n<summary>Does the wall pull-up bar fit any wall?</summary>\n<p>It is mounted to a suitable wall after the wall is inspected and anchors are chosen for its material; we agree the installation scope with you when you order.</p>\n</details>\n<details>\n<summary>How tall are the freestanding parallel bars?</summary>\n<p>The small model is called 40 cm and stands 43.6 cm with its base; the large one is called 100 cm and stands 103.6 cm, before rubber feet. The frame comes off the base for transport.</p>\n</details>\n<details>\n<summary>How far do the wall-mounted dip bars stick out?</summary>\n<p>The 70 cm grip tube projects 73 cm from the wall face, with about 33 cm of front hand clearance on each side.</p>\n</details>\n<details>\n<summary>What size are the gymnastic rings?</summary>\n<p>18 cm internal diameter and a 2.8 cm grip, made of birch plywood, with a 5 m strap for each ring.</p>\n</details>\n<details>\n<summary>Do you publish a load rating?</summary>\n<p>No. Item weight and load rating are not published yet; we do not state a load rating without documented testing of the actual item and its mounting.</p>\n</details>\n"
+  },
+  "faq-014": {
+    "ar": "التدريب والأكاديمية",
+    "en": "Training and the academy"
+  },
+  "faq-015": {
+    "ar": "<details>\n<summary>من أين أبدأ إذا كنت مبتدئًا؟</summary>\n<p>ابدأ بدليل <a href=\"academy-beginner.html\">كاليستنكس للمبتدئين</a> في الأكاديمية: يبدأ بالخلاصة، وفيه سلّم تدرّج يخبرك متى تنتقل، وجدول أسبوعي.</p>\n</details>\n<details>\n<summary>هل معلومات الأكاديمية موثوقة؟</summary>\n<p>كل معلومة في الأدلة مربوطة بمصدر مرقّم فتحناه وتحققنا منه، وما لا يقوله أي مصدر مكتوب على أنه قاعدة عملية من وثبة.</p>\n</details>\n",
+    "en": "<details>\n<summary>Where do I start as a beginner?</summary>\n<p>Start with the <a href=\"academy-beginner.html\">calisthenics for beginners</a> guide in the academy: it starts with the answer, has a progression ladder that tells you when to move on, and a weekly plan.</p>\n</details>\n<details>\n<summary>Can I trust the academy information?</summary>\n<p>Every claim in the guides is tied to a numbered source we opened and checked, and anything no source says is labelled as a WATHBA working rule.</p>\n</details>\n"
+  },
+  "faq-016": {
+    "ar": "لم تجد جوابك؟",
+    "en": "Still have a question?"
+  },
+  "faq-017": {
+    "ar": "راسلنا على واتساب، أو اكتب سؤالك في صفحة التواصل.",
+    "en": "Message us on WhatsApp, or write your question on the contact page."
+  },
+  "faq-018": {
+    "ar": "<a class=\"pg-wa-btn\" href=\"https://wa.me/962791752349?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20WATHBA%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D8%A7%D9%84%D9%8A%D8%B3%D8%AA%D9%86%D9%83%D8%B3.\" data-wathba-whatsapp-link target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"pg-wa-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg><span>راسلنا على واتساب</span></a><a class=\"pg-ghost-btn\" href=\"contact.html\">صفحة التواصل</a>",
+    "en": "<a class=\"pg-wa-btn\" href=\"https://wa.me/962791752349?text=Hello%20WATHBA%2C%20I%20have%20a%20question%20about%20calisthenics%20equipment.\" data-wathba-whatsapp-link target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"pg-wa-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg><span>Message us on WhatsApp</span></a><a class=\"pg-ghost-btn\" href=\"contact.html\">Contact page</a>"
+  },
+  "contact-007": {
+    "ar": "تواصل معنا",
+    "en": "CONTACT"
+  },
+  "contact-008": {
+    "ar": "تواصل مع وثبة",
+    "en": "Talk to WATHBA"
+  },
+  "contact-009": {
+    "ar": "أسرع طريقة للوصول إلينا هي واتساب. أخبرنا بالمنتج أو المساحة أو التجهيز الذي تريده، ونساعدك في الاختيار والتفاصيل.",
+    "en": "WhatsApp is the fastest way to reach us. Tell us the product, space or setup you have in mind, and we will help you choose and sort out the details."
+  },
+  "contact-010": {
+    "ar": "<a class=\"pg-wa-btn\" href=\"https://wa.me/962791752349?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20WATHBA%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B9%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D8%A7%D9%84%D9%8A%D8%B3%D8%AA%D9%86%D9%83%D8%B3\" data-wathba-whatsapp-link target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"pg-wa-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg><span>راسلنا على واتساب</span></a>",
+    "en": "<a class=\"pg-wa-btn\" href=\"https://wa.me/962791752349?text=Hello%20WATHBA%2C%20I%20want%20to%20ask%20about%20calisthenics%20equipment\" data-wathba-whatsapp-link target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"pg-wa-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg><span>Message us on WhatsApp</span></a>"
+  },
+  "contact-011": {
+    "ar": "واتساب",
+    "en": "WhatsApp"
+  },
+  "contact-012": {
+    "ar": "الطلبات والأسعار والتجهيزات المخصصة كلها هنا.",
+    "en": "Orders, prices and custom setups all happen here."
+  },
+  "contact-013": {
+    "ar": "الموقع",
+    "en": "Location"
+  },
+  "contact-014": {
+    "ar": "عمّان، الأردن.",
+    "en": "Amman, Jordan."
+  },
+  "contact-015": {
+    "ar": "تابعنا",
+    "en": "Follow us"
+  },
+  "contact-016": {
+    "ar": "\n        <div class=\"wathba-contact-social-list\">\n          \n            <a href=\"https://www.instagram.com/wathba.calisthenics/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>Instagram</span>\n              <strong>@wathba.calisthenics</strong>\n            </a>\n          \n            <a href=\"https://www.tiktok.com/@wathba.calisthenics?is_from_webapp=1&amp;sender_device=pc\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>TikTok</span>\n              <strong>@wathba.calisthenics</strong>\n            </a>\n          \n            <a href=\"https://www.facebook.com/profile.php?id=61591296419542\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>Facebook</span>\n              <strong>WATHBA Calisthenics</strong>\n            </a>\n          \n        </div>\n      ",
+    "en": "\n        <div class=\"wathba-contact-social-list\">\n          \n            <a href=\"https://www.instagram.com/wathba.calisthenics/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>Instagram</span>\n              <strong>@wathba.calisthenics</strong>\n            </a>\n          \n            <a href=\"https://www.tiktok.com/@wathba.calisthenics?is_from_webapp=1&amp;sender_device=pc\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>TikTok</span>\n              <strong>@wathba.calisthenics</strong>\n            </a>\n          \n            <a href=\"https://www.facebook.com/profile.php?id=61591296419542\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wathba-contact-social-pill\">\n              <span>Facebook</span>\n              <strong>WATHBA Calisthenics</strong>\n            </a>\n          \n        </div>\n      "
+  },
+  "contact-017": {
+    "ar": "اكتب طلبك",
+    "en": "YOUR REQUEST"
+  },
+  "contact-018": {
+    "ar": "نرسله لك جاهزًا على واتساب",
+    "en": "We turn it into a WhatsApp message"
+  },
+  "contact-019": {
+    "ar": "اكتب اسمك ورقمك وما تحتاجه، وسيفتح واتساب برسالة جاهزة ترسلها لنا.",
+    "en": "Write your name, number and what you need, and WhatsApp opens with a ready message for you to send."
+  },
+  "contact-020": {
+    "ar": "حتى نجيبك أسرع، اذكر:",
+    "en": "To get a faster answer, mention:"
+  },
+  "contact-021": {
+    "ar": "<li>اسم المنتج وقياسه، مثل Home 60 أو Skill 90.</li><li>مكان التركيب ومادة الحائط إن كانت القطعة تثبت على حائط.</li><li>المساحة المتوفرة عندك.</li><li>مستواك وهدفك التدريبي.</li>",
+    "en": "<li>The product and its size, such as Home 60 or Skill 90.</li><li>Where it goes and the wall material, if the piece mounts on a wall.</li><li>The space you have.</li><li>Your level and training goal.</li>"
+  },
+  "contact-022": {
+    "ar": "<label for=\"contactName\">الاسم</label><input id=\"contactName\" name=\"name\" required autocomplete=\"name\" placeholder=\"اكتب اسمك\" type=\"text\"><label for=\"contactPhone\">رقم الهاتف</label><input id=\"contactPhone\" name=\"phone\" required autocomplete=\"tel\" placeholder=\"+962\" type=\"tel\" dir=\"ltr\"><label for=\"contactMessage\">ما الذي تحتاجه؟</label><textarea id=\"contactMessage\" name=\"message\" required rows=\"4\" placeholder=\"المنتج، القياس، المساحة...\"></textarea><button type=\"submit\">أرسل عبر واتساب</button><p class=\"pg-form-note\" role=\"status\" aria-live=\"polite\"></p>",
+    "en": "<label for=\"contactName\">Name</label><input id=\"contactName\" name=\"name\" required autocomplete=\"name\" placeholder=\"Your name\" type=\"text\"><label for=\"contactPhone\">Phone number</label><input id=\"contactPhone\" name=\"phone\" required autocomplete=\"tel\" placeholder=\"+962\" type=\"tel\" dir=\"ltr\"><label for=\"contactMessage\">What do you need?</label><textarea id=\"contactMessage\" name=\"message\" required rows=\"4\" placeholder=\"Product, size, space...\"></textarea><button type=\"submit\">Send on WhatsApp</button><p class=\"pg-form-note\" role=\"status\" aria-live=\"polite\"></p>"
+  },
+  "contact-023": {
+    "ar": "عندك سؤال سريع؟",
+    "en": "A quick question?"
+  },
+  "contact-024": {
+    "ar": "جمعنا أكثر الأسئلة عن الطلب والمقاسات والتدريب في صفحة واحدة.",
+    "en": "We gathered the most common questions about ordering, sizes and training on one page."
+  },
+  "contact-025": {
+    "ar": "الأسئلة الشائعة",
+    "en": "Read the FAQ"
   }
 }

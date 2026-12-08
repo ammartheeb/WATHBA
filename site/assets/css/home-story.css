@@ -327,16 +327,16 @@ html:has([data-ws-story]) { overflow-y: auto !important; }
 }
 
 /* Hero buttons, round 3 (owner, 2026-12-08): Browse is bigger; WhatsApp and Start Learning get the same idea,
-   a picture behind the words that moves on tap. WhatsApp: brand green with a large faint logo. Learning: Sakhr
+   a picture behind the words that moves on tap. WhatsApp (2026-12-08, round 4): the official look, brand green with the white WhatsApp glyph (Simple Icons, CC0) before the word. Learning: Sakhr
    faint behind the words on the viewer's right in both languages (white ink on dark, screen blend; file untouched). */
 .ws-cta > a.ws-browse { padding: 16px 34px !important; font-size: 19px !important; min-height: 58px; }
 .ws-cta > a[data-wathba-whatsapp-link], .ws-cta > a[data-home-hero-academy-link] { position: relative; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent; }
 .ws-cta > a[data-wathba-whatsapp-link] > *, .ws-cta > a[data-home-hero-academy-link] > * { position: relative; z-index: 1; }
-.ws-cta > a[data-wathba-whatsapp-link] { background: #25d366 !important; border-color: #25d366 !important; color: #062912 !important; }
+.ws-cta > a[data-wathba-whatsapp-link] { background: #25d366 !important; border-color: #25d366 !important; color: #fff !important; font-weight: 700; justify-content: center; gap: 10px !important; }
 .ws-cta > a[data-wathba-whatsapp-link]:hover { background: #2ee070 !important; }
-.ws-cta > a[data-wathba-whatsapp-link]::before { content: ''; position: absolute; z-index: 0; width: 40px; height: 40px; inset-inline-end: 12px; top: 50%; margin-top: -20px;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413Z%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; opacity: .42; transform: rotate(-14deg); transition: transform .3s ease; pointer-events: none; }
-.ws-cta > a[data-wathba-whatsapp-link]:hover::before { transform: rotate(-4deg) scale(1.06); }
+.ws-cta > a[data-wathba-whatsapp-link]::before { content: ''; position: relative; z-index: 1; flex: none; width: 24px; height: 24px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413Z%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; transition: transform .25s ease; pointer-events: none; }
+.ws-cta > a[data-wathba-whatsapp-link]:hover::before { transform: scale(1.1); }
 .ws-cta > a[data-home-hero-academy-link] { background: #121212 !important; }
 .ws-cta > a[data-home-hero-academy-link]::before { content: ''; position: absolute; z-index: 0; top: 0; bottom: 0; right: 0; width: 46%; pointer-events: none;
   background: url('../images/characters/sakhr-stretch-noglow-512.webp') 40% 11% / auto 330% no-repeat;
@@ -344,13 +344,13 @@ html:has([data-ws-story]) { overflow-y: auto !important; }
 .ws-cta > a[data-home-hero-academy-link]:hover::before { transform: translateY(-5%); opacity: .62; }
 .ws-cta > a.is-tapped[data-wathba-whatsapp-link]::before { animation: ws-wa-pop .5s ease; }
 .ws-cta > a.is-tapped[data-home-hero-academy-link]::before { animation: ws-leap .5s cubic-bezier(.3, .7, .4, 1); opacity: .75; }
-@keyframes ws-wa-pop { 0% { transform: rotate(-14deg); } 30% { transform: rotate(8deg) scale(1.25); } 55% { transform: rotate(-10deg) scale(1.1); } 80% { transform: rotate(4deg) scale(1.15); } 100% { transform: rotate(-14deg); } }
+@keyframes ws-wa-pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 70% { transform: scale(.92); } 100% { transform: scale(1); } }
 @media (max-width: 899px) {
   /* Round 4 (owner, 2026-12-08): the three buttons side by side in one row; browse first and a little wider. */
   .ws-cta { display: grid !important; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; width: 100%; }
   .ws-cta > a { justify-content: center; text-align: center; white-space: nowrap; padding: 10px 6px !important; font-size: 14px !important; min-height: 52px; gap: 6px !important; }
   .ws-cta > a.ws-browse { order: -1; padding: 10px 8px !important; font-size: 15px !important; min-height: 52px; }
-  .ws-cta > a[data-wathba-whatsapp-link]::before { width: 30px; height: 30px; margin-top: -15px; inset-inline-end: 4px; }
+  .ws-cta > a[data-wathba-whatsapp-link]::before { width: 20px; height: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ws-cta > a::before { animation: none !important; transition: none !important; }
@@ -358,3 +358,4 @@ html:has([data-ws-story]) { overflow-y: auto !important; }
 body.ws-cta-in-view .whatsapp-widget, body.ws-cta-in-view #sharedWhatsApp { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity .25s ease, visibility 0s .25s; }
 @media (max-width: 380px) { .ws-cta > a { font-size: 13px !important; padding: 10px 4px !important; } .ws-cta > a.ws-browse { font-size: 13.5px !important; } }
 .whatsapp-widget { transition: opacity .25s ease; }
+.ws-cta > a[data-wathba-whatsapp-link] .material-symbols-outlined { display: none !important; }
