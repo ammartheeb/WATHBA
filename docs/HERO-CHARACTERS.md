@@ -1,5 +1,7 @@
 # WATHBA homepage characters
 
+**2026-12-10:** the owner asked to replace both images with the approved v3.2 master (`يوتيوب/وضعيات الشخصيات/وضعيات الشخصيات/مرجع ذيب وصخر المعتمد.png` in the manufacturing docs repo, 1536×1024 on green), which shows the same two poses. Each figure is cut from it, the green is turned to black by taking the red and blue channels (a grey ink pixel on green reads (c·v, c·v + (1−c)·G, c·v), so red and blue are the figure already composited on black), scaled 1.2× onto a 1024×1536 canvas with the feet at y 1382 (Dheeb's right edge at x 690, Sakhr's left edge at x 200 so the gap between the bodies stays about 140 stage pixels), and saved as `dheeb-v32-*.webp` / `sakhr-v32-*.webp` (1024 lossless, 768/512 quality 93). The rig joints in `home-hero.js` were measured again on these files and the tap split is 0.405. The sections below describe the 2.0 images, now in `legacy/characters-v2/`; the motion rules are unchanged.
+
 Updated 2026-10-23 after Ammar explicitly approved the rebuilt shared character style and requested the matching UI. Updated 2026-11-11 after Ammar asked for Dheeb and Sakhr to be separated and animated as characters rather than shown as one picture or video, then asked the same day to remove the glow behind them and to make the motion livelier, as if both had just finished training.
 
 ## Artwork and identity

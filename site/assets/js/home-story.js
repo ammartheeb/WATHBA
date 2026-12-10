@@ -27,6 +27,30 @@
     li.style.setProperty("--i", i);
     li.style.setProperty("--tilt", tilts[i % tilts.length]);
   });
+  /* The deck is driven straight from the scroll (owner, 2026-12-10: on iPhone the sheets flew off on a
+     fast swipe and stuttered on a slow one). Each sheet gets its own transform, written only when it
+     changes, with no CSS transition chasing the finger and no custom property on the whole section
+     (that restyled every image in it on each frame). */
+  var ltr = build ? getComputedStyle(build).direction === "ltr" : false;
+  var fly = ltr ? 118 : -118, flyR = ltr ? 12 : -12;
+  var sheetState = sheets.map(function () { return ""; });
+  var track = build && build.querySelector(".ws-track span");
+  var meter = choose && choose.querySelector(".ws-meter span");
+  var lastTrack = "", lastMeter = "";
+  function placeSheets(f) {
+    for (var i = 0; i < n; i++) {
+      var off = i < n - 1 ? Math.min(1, Math.max(0, f - i)) : 0;
+      var t = "translateX(" + (off * fly).toFixed(2) + "%) translateY(calc(" + ((i - f) * -9).toFixed(2) + "px + " +
+        (off * -4).toFixed(2) + "%)) rotate(" + (off * flyR + parseFloat(tilts[i % tilts.length])).toFixed(2) + "deg)";
+      var o = Math.min(1, Math.max(0, 1 - off * 1.5)).toFixed(3);
+      var key = t + o;
+      if (key === sheetState[i]) continue;
+      sheetState[i] = key;
+      sheets[i].style.transform = t;
+      sheets[i].style.opacity = o;
+      sheets[i].style.visibility = o === "0.000" ? "hidden" : "";
+    }
+  }
   if (build) build.style.setProperty("--n", n);
   var all = build && build.querySelector("[data-ws-all]");
   if (all) all.textContent = String(n).padStart(2, "0");
@@ -46,19 +70,19 @@
       var r = s.getBoundingClientRect();
       if (r.bottom < -vh || r.top > vh * 2) continue;
       var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-      s.style.setProperty("--p", p.toFixed(4));
+      if (s === hero) s.style.setProperty("--p", p.toFixed(4));
       if (s === choose) {
         var step = p < 0.5 ? "0" : "1";
         if (choose.dataset.step !== step) choose.dataset.step = step;
+        var m = "scaleX(" + p.toFixed(3) + ")";
+        if (meter && m !== lastMeter) { lastMeter = m; meter.style.transform = m; }
       }
       if (s === build && n) {
         var f = Math.min(n - 1, p * (n - 0.4));
-        build.style.setProperty("--step-f", f.toFixed(3));
-        for (var i = 0; i < n; i++) {
-          sheets[i].style.setProperty("--off", i < n - 1 ? Math.min(1, Math.max(0, f - i)).toFixed(3) : 0);
-        }
+        placeSheets(f);
         var on = Math.min(n - 1, Math.floor(f + 0.2));
-        build.style.setProperty("--dp", (f / (n - 1)).toFixed(3));
+        var tr = "scaleX(" + (f / (n - 1)).toFixed(3) + ")";
+        if (track && tr !== lastTrack) { lastTrack = tr; track.style.transform = tr; }
         if (on !== current) {
           current = on;
           index.forEach(function (li, j) { li.classList.toggle("on", j === on); });
@@ -133,7 +157,10 @@
     var label = img ? img.alt : "";
     dialog.querySelector(".bar span").textContent = label;
     big.alt = label;
-    big.src = el.getAttribute("data-ws-full");
+    var full = el.getAttribute("data-ws-full");
+    // The hero sheet sits outside the copy markers: English pages open the English twin.
+    if (en && full.indexOf("-en-") < 0) full = full.replace(/(drawings\/[a-z0-9]+)-(\d+-v\d+\.webp)$/, "$1-en-$2");
+    big.src = full;
     dialog.showModal();
   }
   // Browse button: Dheeb leaps, then the products page opens (plain link without JS, reduced motion or a modified click).

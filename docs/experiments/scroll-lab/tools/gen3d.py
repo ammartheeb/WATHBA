@@ -5,11 +5,14 @@ Usage: python3 gen3d.py OUTDIR  -> OUTDIR/<name>.html (rendered by render.js)
        python3 gen3d.py OUTDIR --cards  -> square 1200 x 1200 card versions: the product and its
        dimension lines only (no title, specs strip, notes or insets), used as product-card images.
        Add --en (with or without --cards) for the English pages: every Arabic text in English, Latin fonts,
-       left-to-right specs strip. Untranslated Arabic stops the script."""
+       left-to-right specs strip. Untranslated Arabic stops the script.
+       python3 gen3d.py OUTDIR --plain  -> square 1200 x 1200, the product only: no dimensions or text
+       (the homepage hero, 2026-12-10)."""
 import math, os, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'svg3'
-CARD = '--cards' in sys.argv[2:]
+PLAIN = '--plain' in sys.argv[2:]
+CARD = '--cards' in sys.argv[2:] or PLAIN
 EN = '--en' in sys.argv[2:]
 EN_TEXT = {
     'ارتفاع الصغير': 'Small height', 'ارتفاع الكبير': 'Large height', 'الارتفاع': 'Height',
@@ -158,6 +161,7 @@ def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;')
 
 def render(sc, W, H, model, ar, en, specs, idx, area=None, legend=None, extra=''):
     if CARD: W, H, area, legend, extra = 1200, 1200, CARD_AREA, None, ''
+    if PLAIN: sc.dims, area = [], (90, 90, 1110, 1110)
     ax0, ay0, ax1, ay1 = area or (110, 250, W-110, H-300)
     pts = [sc.proj(p) for _, ps, *_ in sc.faces for p in ps]
     for p0, p1, off, *_ in sc.dims:

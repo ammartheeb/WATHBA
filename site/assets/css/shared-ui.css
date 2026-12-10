@@ -4895,3 +4895,36 @@ html[dir="rtl"] #productsHeading { direction: rtl !important; text-align: right 
 .wathba-mobile-social-link.wathba-social-whatsapp { display: inline-flex !important; align-items: center !important; gap: 8px !important; background: #25d366 !important; border-color: #25d366 !important; }
 .wathba-mobile-social-link.wathba-social-whatsapp svg { width: 18px; height: 18px; flex: none; }
 .wathba-cart-order { gap: 10px !important; }
+
+/* =====================================================
+   WATHBA SECTION RHYTHM (owner, 2026-12-10)
+   Smaller black gaps between sections on every page. The homepage story scenes
+   (.ws-hero, .ws-choose, .ws-build) keep their own sticky layout and are left alone.
+===================================================== */
+@media (max-width: 768px) {
+  main > section:not(.ws-hero):not(.ws-choose):not(.ws-build) {
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
+  }
+  main .academy-section { padding-block: 28px !important; }
+  main .academy-hero { padding-bottom: 28px !important; }
+  html[dir] #relatedProductsRoot { margin-top: 0 !important; }
+  main .wathba-equipment-sources { padding-bottom: 24px !important; }
+  main .pg-faq-title:first-of-type { margin-top: 12px !important; }
+  #relatedProductsRoot > section.mt-32 { margin-top: 20px !important; }
+  .wathba-featured-heading { margin-bottom: 36px !important; }
+}
+@media (min-width: 769px) {
+  main > section.py-32 { padding-top: 80px !important; padding-bottom: 80px !important; }
+  main > section.ws-academy { padding-top: 72px !important; }
+  main .academy-section { padding-block: 44px !important; }
+  #relatedProductsRoot > section.mt-32 { margin-top: 72px !important; }
+  main .ab-hero { padding-bottom: 64px !important; }
+  main .ab-name { padding-block: 52px !important; }
+  main .ab-mission { padding-block: 72px !important; }
+  main .ab-how { padding-top: 64px !important; }
+  main .ab-gear { padding-bottom: 64px !important; }
+  main .ab-chars { padding-top: 60px !important; }
+  main .ab-chars-text { padding-bottom: 60px !important; }
+  main .ab-cta { padding-block: 72px 84px !important; }
+}

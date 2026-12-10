@@ -18,26 +18,26 @@
     ? ['إيقاف حركة الشخصيات', 'تشغيل حركة الشخصيات']
     : ['Pause character animation', 'Play character animation'];
   const TAU = Math.PI * 2, WIDTH = 1024, HEIGHT = 1536;
-  // Joints measured on the approved 1024×1536 originals; L and R are the viewer's left and right.
+  // Joints measured on the 1024×1536 cut-outs of the approved v3.2 master (2026-12-10); L and R are the viewer's left and right.
   // breath = seconds per breath; tap = moves a tap or click starts, in turn.
   const rigs = [
     {
-      ground: [470, 1330], waist: [520, 565], neck: [540, 335], top: [550, 150],
-      shoulderL: [375, 380], elbowL: [330, 590], handL: [372, 805],
-      shoulderR: [605, 385], elbowR: [642, 572], handR: [676, 825],
-      hipL: [455, 650], hipR: [598, 650], ankleL: [362, 1290], ankleR: [565, 1225],
+      ground: [421, 1351], waist: [498, 631], neck: [488, 382], top: [493, 262],
+      shoulderL: [325, 439], elbowL: [282, 593], handL: [306, 814],
+      shoulderR: [570, 439], elbowR: [608, 593], handR: [656, 814],
+      hipL: [402, 727], hipR: [565, 727], ankleL: [277, 1294], ankleR: [527, 1303],
       breath: 1.7, phase: 0, rest: 0, cooldown: 2.5, tap: ['shake', 'nod']
     },
     {
-      ground: [450, 1320], waist: [510, 575], neck: [495, 345], top: [450, 155],
-      shoulderL: [372, 372], elbowL: [590, 390], handL: [945, 372],
-      shoulderR: [640, 425], elbowR: [618, 522], handR: [588, 298],
-      hipL: [405, 650], hipR: [615, 650], ankleL: [325, 1275], ankleR: [563, 1230],
+      ground: [457, 1361], waist: [514, 641], neck: [476, 372], top: [486, 262],
+      shoulderL: [380, 440], elbowL: [649, 459], handL: [898, 449],
+      shoulderR: [601, 478], elbowR: [663, 622], handR: [615, 416],
+      hipL: [428, 747], hipR: [601, 747], ankleL: [294, 1313], ankleR: [620, 1313],
       breath: 1.55, phase: 1.1, rest: -0.35, cooldown: 2.5, tap: ['stretch', 'regrip']
     }
   ];
   // The stage gap between the two bodies, used to decide which character a tap belongs to.
-  const split = 0.467;
+  const split = 0.405;
   let elapsed = 0, previousTime = null, previousPaint = -Infinity, frame = 0;
   let inView = !('IntersectionObserver' in window), paused = false, failed = false, ready = false;
   let pageActive = true, pointer = null;

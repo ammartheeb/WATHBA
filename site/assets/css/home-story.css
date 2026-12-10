@@ -35,10 +35,10 @@
 @media (min-width: 900px) { .ws-hero { height: 220vh; } }
 .ws-hero .ws-stage {
   --e: clamp(0, (var(--p, 0) - .03) / .5, 1);
-  --pw: min(56vw, 29svh);
+  --pw: min(64vw, 33svh);
   --pt: calc(var(--ws-nav) + 40vw + var(--pw) * .52 + 30px);
 }
-@media (min-width: 900px) { .ws-hero .ws-stage { --pw: min(30vw, 58svh); --ring: 1.75; --pt: calc(50% + var(--ws-nav) * .35); } }
+@media (min-width: 900px) { .ws-hero .ws-stage { --pw: min(34vw, 64svh); --ring: 1.75; --pt: calc(50% + var(--ws-nav) * .35); } }
 
 .ws-guides { position: absolute; inset: 0; pointer-events: none; color: var(--ws-graphite); direction: ltr; }
 .ws-guides span { position: absolute; background: currentColor; }
@@ -90,6 +90,10 @@
 .ws-hl-m { position: absolute; inset-inline: var(--ws-gutter); top: calc(var(--ws-nav) + 10px); font: 400 14.5vw/.9 var(--ws-display); direction: ltr; text-align: left; margin: 0; }
 .ws-hl-m .ws-sub { font-size: 17px; color: var(--ws-ink-2); margin-top: 10px; }
 [dir="rtl"] .ws-hl-m .ws-sub { text-align: right; }
+/* Arabic phone hero (owner, 2026-12-10): ENGINEERED FOR POWER on the left, the Arabic line facing it on the right. */
+[dir="rtl"] .ws-hero .ws-hl-m { display: flex; align-items: center; justify-content: space-between; gap: 12px; direction: ltr !important; text-align: left !important; }
+[dir="rtl"] .ws-hero .ws-hl-m .ws-hl-m-t { flex: none; }
+[dir="rtl"] .ws-hero .ws-hl-m .ws-sub { direction: rtl !important; text-align: right !important; margin-top: 0 !important; max-width: 8.5em; padding-bottom: .35em; }
 @media (max-width: 899px) { .ws-hl { display: none; } }
 @media (min-width: 900px) { .ws-hl-m { display: none; } }
 
@@ -114,7 +118,7 @@
 .ws-choose .ws-stage { display: grid; align-content: center; gap: 20px; padding-top: calc(var(--ws-nav) + 8px); padding-bottom: 20px; }
 @media (min-width: 900px) { .ws-choose .ws-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6vw; } }
 .ws-choose-copy { min-width: 0; display: grid; gap: 18px; }
-.ws-numeral { display: flex; align-items: flex-end; gap: 14px; justify-content: flex-end; }
+.ws-numeral { display: flex; align-items: flex-end; gap: 14px; justify-content: flex-start; }
 [dir="rtl"] .ws-numeral { flex-direction: row-reverse; justify-content: flex-start; }
 .ws-numeral b { font: 400 clamp(84px, 13vw, 220px)/.82 var(--ws-display); font-variant-numeric: tabular-nums; display: inline-grid; direction: ltr; }
 .ws-numeral b span { grid-area: 1/1; transition: opacity .35s var(--ws-ease), transform .45s var(--ws-ease); }
@@ -149,7 +153,7 @@
 .ws-deck { position: relative; list-style: none; margin: 0 !important; padding: 0 !important; height: var(--deck-h); }
 .ws-deck li { position: absolute; inset: 0; margin: auto; width: min(100%, calc(var(--deck-h) * 1.333)); height: fit-content;
   transform: translateX(calc(var(--off, 0) * var(--fly))) translateY(calc((var(--i) - var(--step-f, 0)) * -9px + var(--off, 0) * -4%)) rotate(calc(var(--off, 0) * var(--fly-r) + var(--tilt, 0deg)));
-  opacity: clamp(0, calc(1 - var(--off, 0) * 1.5), 1); transition: transform .45s var(--ws-ease), opacity .35s; z-index: calc(20 - var(--i)); }
+  opacity: clamp(0, calc(1 - var(--off, 0) * 1.5), 1); z-index: calc(20 - var(--i)); will-change: transform, opacity; backface-visibility: hidden; }
 .ws-deck figure { margin: 0; }
 .ws-deck .ws-paper { background: var(--ws-paper); border-radius: 3px; box-shadow: var(--ws-shadow); aspect-ratio: 4/3; overflow: hidden; cursor: zoom-in; }
 .ws-deck img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -168,7 +172,7 @@
 .ws-count > span { font: 400 17px/1 var(--ws-display); letter-spacing: .06em; direction: ltr; color: var(--ws-ink-3); }
 .ws-count b { font-weight: 400; color: var(--ws-ink); }
 .ws-track { height: 2px; background: var(--ws-line-2); border-radius: 2px; overflow: hidden; }
-.ws-track span { display: block; height: 100%; background: var(--ws-ink); transform-origin: right; transform: scaleX(var(--dp, 0)); transition: transform .3s var(--ws-ease); }
+.ws-track span { display: block; height: 100%; background: var(--ws-ink); transform-origin: right; transform: scaleX(0); }
 [dir="ltr"] .ws-track span { transform-origin: left; }
 .ws-index { display: none; }
 @media (max-width: 899px) {
@@ -292,7 +296,7 @@ html:has([data-ws-story]) { overflow-y: auto !important; }
 }
 /* Short phones (iPhone SE and similar): smaller headline and drawing so the drawing clears the text block. */
 @media (max-width: 899px) and (max-height: 760px) {
-  .ws-hero .ws-stage { --pw: min(46vw, 25svh); --pt: calc(var(--ws-nav) + 31vw + var(--pw) * .52 + 22px); }
+  .ws-hero .ws-stage { --pw: min(54vw, 29svh); --pt: calc(var(--ws-nav) + 31vw + var(--pw) * .52 + 22px); }
   .ws-hero .ws-hl-m { font-size: 11.5vw !important; }
   .ws-hero .ws-hl-m .ws-sub { font-size: 15px !important; margin-top: 6px; }
   .ws-hero-foot p { font-size: 14px !important; line-height: 1.45 !important; }
@@ -339,7 +343,7 @@ html:has([data-ws-story]) { overflow-y: auto !important; }
 .ws-cta > a[data-wathba-whatsapp-link]:hover::before { transform: rotate(-4deg) scale(1.06); }
 .ws-cta > a[data-home-hero-academy-link] { background: #121212 !important; }
 .ws-cta > a[data-home-hero-academy-link]::before { content: ''; position: absolute; z-index: 0; top: 0; bottom: 0; right: 0; width: 46%; pointer-events: none;
-  background: url('../images/characters/sakhr-stretch-noglow-512.webp') 40% 11% / auto 330% no-repeat;
+  background: url('../images/characters/sakhr-v32-512.webp') 40% 11% / auto 330% no-repeat;
   mix-blend-mode: screen; opacity: .5; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), opacity .25s ease; }
 .ws-cta > a[data-home-hero-academy-link]:hover::before { transform: translateY(-5%); opacity: .62; }
 .ws-cta > a.is-tapped[data-wathba-whatsapp-link]::before { animation: ws-wa-pop .5s ease; }
