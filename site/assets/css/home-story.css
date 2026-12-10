@@ -38,7 +38,7 @@
   --pw: min(64vw, 33svh);
   --pt: calc(var(--ws-nav) + 40vw + var(--pw) * .52 + 30px);
 }
-@media (min-width: 900px) { .ws-hero .ws-stage { --pw: min(34vw, 64svh); --ring: 1.75; --pt: calc(50% + var(--ws-nav) * .35); } }
+@media (min-width: 900px) { .ws-hero .ws-stage { --pw: min(30vw, 58svh); --ring: 1.75; --pt: calc(50% + var(--ws-nav) * .35); } }
 
 .ws-guides { position: absolute; inset: 0; pointer-events: none; color: var(--ws-graphite); direction: ltr; }
 .ws-guides span { position: absolute; background: currentColor; }
@@ -76,6 +76,7 @@
 
 .ws-hero-page { position: absolute; top: var(--pt); left: 50%; width: var(--pw); aspect-ratio: 1; max-width: 100%; border-radius: 3px; background: var(--ws-paper); box-shadow: var(--ws-shadow); overflow: hidden; margin: 0; cursor: zoom-in;
   transform: translate(-50%, -50%) scale(calc(.62 + var(--e) * .38)) rotate(calc((1 - var(--e)) * -5deg)); transition: transform .45s var(--ws-ease); }
+.ws-hero-page picture { display: contents; }
 .ws-hero-page img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ws-hero-page::after { content: ""; position: absolute; inset: 0; background: var(--ws-paper); opacity: calc(.55 - var(--e) * .55); pointer-events: none; }
 
@@ -91,9 +92,11 @@
 .ws-hl-m .ws-sub { font-size: 17px; color: var(--ws-ink-2); margin-top: 10px; }
 [dir="rtl"] .ws-hl-m .ws-sub { text-align: right; }
 /* Arabic phone hero (owner, 2026-12-10): ENGINEERED FOR POWER on the left, the Arabic line facing it on the right. */
+@media (max-width: 899px) {
 [dir="rtl"] .ws-hero .ws-hl-m { display: flex; align-items: center; justify-content: space-between; gap: 12px; direction: ltr !important; text-align: left !important; }
 [dir="rtl"] .ws-hero .ws-hl-m .ws-hl-m-t { flex: none; }
 [dir="rtl"] .ws-hero .ws-hl-m .ws-sub { direction: rtl !important; text-align: right !important; margin-top: 0 !important; max-width: 8.5em; padding-bottom: .35em; }
+}
 @media (max-width: 899px) { .ws-hl { display: none; } }
 @media (min-width: 900px) { .ws-hl-m { display: none; } }
 
@@ -118,7 +121,9 @@
 .ws-choose .ws-stage { display: grid; align-content: center; gap: 20px; padding-top: calc(var(--ws-nav) + 8px); padding-bottom: 20px; }
 @media (min-width: 900px) { .ws-choose .ws-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6vw; } }
 .ws-choose-copy { min-width: 0; display: grid; gap: 18px; }
-.ws-numeral { display: flex; align-items: flex-end; gap: 14px; justify-content: flex-start; }
+.ws-numeral { display: flex; align-items: flex-end; gap: 14px; justify-content: flex-end; }
+/* English phones (owner, 2026-12-10): the big numbers sit on the left. */
+@media (max-width: 899px) { .ws-numeral { justify-content: flex-start; } }
 [dir="rtl"] .ws-numeral { flex-direction: row-reverse; justify-content: flex-start; }
 .ws-numeral b { font: 400 clamp(84px, 13vw, 220px)/.82 var(--ws-display); font-variant-numeric: tabular-nums; display: inline-grid; direction: ltr; }
 .ws-numeral b span { grid-area: 1/1; transition: opacity .35s var(--ws-ease), transform .45s var(--ws-ease); }
@@ -154,6 +159,8 @@
 .ws-deck li { position: absolute; inset: 0; margin: auto; width: min(100%, calc(var(--deck-h) * 1.333)); height: fit-content;
   transform: translateX(calc(var(--off, 0) * var(--fly))) translateY(calc((var(--i) - var(--step-f, 0)) * -9px + var(--off, 0) * -4%)) rotate(calc(var(--off, 0) * var(--fly-r) + var(--tilt, 0deg)));
   opacity: clamp(0, calc(1 - var(--off, 0) * 1.5), 1); z-index: calc(20 - var(--i)); will-change: transform, opacity; backface-visibility: hidden; }
+/* Desktop keeps the eased deck it had; phones follow the finger directly (iPhone lag, 2026-12-10). */
+@media (min-width: 900px) { .ws-deck li { transition: transform .45s var(--ws-ease), opacity .35s; } .ws-track span { transition: transform .3s var(--ws-ease); } }
 .ws-deck figure { margin: 0; }
 .ws-deck .ws-paper { background: var(--ws-paper); border-radius: 3px; box-shadow: var(--ws-shadow); aspect-ratio: 4/3; overflow: hidden; cursor: zoom-in; }
 .ws-deck img { width: 100%; height: 100%; object-fit: cover; display: block; }

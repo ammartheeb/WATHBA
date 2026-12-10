@@ -4898,7 +4898,7 @@ html[dir="rtl"] #productsHeading { direction: rtl !important; text-align: right 
 
 /* =====================================================
    WATHBA SECTION RHYTHM (owner, 2026-12-10)
-   Smaller black gaps between sections on every page. The homepage story scenes
+   Smaller black gaps between sections on every page, phones only (the owner's notes were all on the phone). The homepage story scenes
    (.ws-hero, .ws-choose, .ws-build) keep their own sticky layout and are left alone.
 ===================================================== */
 @media (max-width: 768px) {
@@ -4914,17 +4914,4 @@ html[dir="rtl"] #productsHeading { direction: rtl !important; text-align: right 
   #relatedProductsRoot > section.mt-32 { margin-top: 20px !important; }
   .wathba-featured-heading { margin-bottom: 36px !important; }
 }
-@media (min-width: 769px) {
-  main > section.py-32 { padding-top: 80px !important; padding-bottom: 80px !important; }
-  main > section.ws-academy { padding-top: 72px !important; }
-  main .academy-section { padding-block: 44px !important; }
-  #relatedProductsRoot > section.mt-32 { margin-top: 72px !important; }
-  main .ab-hero { padding-bottom: 64px !important; }
-  main .ab-name { padding-block: 52px !important; }
-  main .ab-mission { padding-block: 72px !important; }
-  main .ab-how { padding-top: 64px !important; }
-  main .ab-gear { padding-bottom: 64px !important; }
-  main .ab-chars { padding-top: 60px !important; }
-  main .ab-chars-text { padding-bottom: 60px !important; }
-  main .ab-cta { padding-block: 72px 84px !important; }
-}
+
