@@ -423,7 +423,7 @@ function renderProductDetails() {
         <a class="wathba-academy-detail-link" href="${getAcademyGuide(product.id, currentLang)}">
           <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
           <span>${currentLang === "ar" ? "كيف أتدرّب بهذه المعدّة؟ اقرأ دليل أكاديمية وثبة" : "How do I train with this equipment? Read the WATHBA Academy guide"}</span>
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true">↗︎</span>
         </a>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 pt-16 border-t border-outline-variant/10">
